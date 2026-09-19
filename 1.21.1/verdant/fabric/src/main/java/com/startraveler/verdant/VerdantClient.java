@@ -125,6 +125,8 @@ public class VerdantClient implements ClientModInitializer {
         );
         BlockEntityRenderers.register(BlockEntityTypeRegistry.OVERGROWN_SPAWNER.get(), OvergrownSpawnerRenderer::new);
 
+
+
         SpecialModelRenderers.ID_MAPPER.put(
                 Constants.id("verdant_conduit"),
                 VerdantConduitSpecialRenderer.Unbaked.MAP_CODEC

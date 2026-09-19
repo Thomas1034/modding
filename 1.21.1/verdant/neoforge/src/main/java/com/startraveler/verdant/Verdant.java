@@ -106,6 +106,7 @@ public class Verdant {
             FlammablesRegistry.init(((FireBlock) Blocks.FIRE)::setFlammable);
             DispenserBehaviors.init();
             CommonClass.addCakeCandles();
+            com.startraveler.rootbound.CommonClass.maxConverterNeighborUpdates = 0;
         });
     }
 

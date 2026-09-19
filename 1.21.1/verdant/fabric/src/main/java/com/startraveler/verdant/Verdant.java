@@ -103,6 +103,7 @@ public class Verdant implements ModInitializer {
 
 
         CommonClass.addCakeCandles();
+        com.startraveler.rootbound.CommonClass.maxConverterNeighborUpdates = 0;
 
         Rootbound.initializeWoodSets(WoodSets.WOOD_SETS);
     }

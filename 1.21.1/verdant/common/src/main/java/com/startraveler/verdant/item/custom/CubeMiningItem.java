@@ -77,14 +77,13 @@ public class CubeMiningItem extends Item {
                                 0f
                         ) || otherDestroySpeed <= 0) {
                             if (miningEntity instanceof ServerPlayer player) {
-                                // TODO Causes infinite recursion since it calls this method again.
                                 Services.BLOCK_EVENT_HELPER.fire(
                                         serverLevel,
                                         player.gameMode(),
                                         player,
                                         positionToMine,
                                         otherState,
-                                        (lambdaServerLevel, lambdaGameMode, lambdaPlayer, lambdaPos, lambdaState) -> level.destroyBlock(
+                                        (_, _, lambdaPlayer, lambdaPos, _) -> level.destroyBlock(
                                                 lambdaPos,
                                                 true,
                                                 lambdaPlayer,

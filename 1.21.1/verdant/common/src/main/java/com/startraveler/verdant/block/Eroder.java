@@ -16,6 +16,7 @@
  */
 package com.startraveler.verdant.block;
 
+import com.startraveler.rootbound.CommonClass;
 import com.startraveler.rootbound.blocktransformer.BlockTransformer;
 import com.startraveler.verdant.registry.BlockTransformerRegistry;
 import net.minecraft.core.BlockPos;
@@ -54,7 +55,7 @@ public interface Eroder {
         // Block states are cached, allowing slight efficiency to avoid setting a redundant state.
         if (state != newState && newState != null) {
             // Set the block iff it changed and is not null.
-            level.setBlock(pos, newState, Block.UPDATE_CLIENTS);
+            level.setBlock(pos, newState, Block.UPDATE_CLIENTS, CommonClass.maxConverterNeighborUpdates);
             // Return true since erosion succeeded.
             return true;
         }

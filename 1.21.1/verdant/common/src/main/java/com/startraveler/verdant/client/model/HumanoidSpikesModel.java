@@ -18,7 +18,6 @@ import java.util.function.Function;
 
 public class HumanoidSpikesModel<T extends HumanoidRenderState> extends HumanoidModel<T> {
 
-
     @SuppressWarnings("unused")
     public HumanoidSpikesModel(ModelPart root) {
         super(root);
