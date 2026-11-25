@@ -34,9 +34,9 @@ public class FeatureSetDefinitions {
         entries.add(configured(registry, Rarity.UNCOMMON, JSONFeatures.MIXED_BUSHES));
         entries.add(configured(registry, Rarity.UNCOMMON, JSONFeatures.STINKING_BLOSSOM_FLOOR));
         entries.add(configured(registry, Rarity.UNCOMMON, VegetationFeatures.VINES));
-        entries.add(configured(registry, Rarity.VERY_UNCOMMON, JSONFeatures.RUE));
         entries.add(configured(registry, Rarity.VERY_UNCOMMON, JSONFeatures.WILD_CASSAVA));
         entries.add(configured(registry, Rarity.VERY_UNCOMMON, JSONFeatures.WILD_UBE));
+        entries.add(configured(registry, Rarity.EXTREMELY_UNCOMMON, JSONFeatures.RUE));
         entries.add(configured(registry, Rarity.EXTREMELY_UNCOMMON, JSONFeatures.MOSS_CARPET_PATCH));
         entries.add(configured(registry, Rarity.EXTREMELY_UNCOMMON, JSONFeatures.BLEEDING_HEART));
         entries.add(configured(registry, Rarity.EXTREMELY_UNCOMMON, JSONFeatures.MIXED_MUSHROOMS));
@@ -65,14 +65,15 @@ public class FeatureSetDefinitions {
         List<FeatureSet.Entry> entries = new ArrayList<>();
         HolderGetter<ConfiguredFeature<?, ?>> registry = bootstrap.lookup(Registries.CONFIGURED_FEATURE);
 
-        entries.add(configured(registry, Rarity.COMMON, JSONFeatures.HANGING_ROOTS));
-        entries.add(configured(registry, Rarity.COMMON, JSONFeatures.VINES_CEILING));
+        entries.add(configured(registry, Rarity.VERY_COMMON, JSONFeatures.HANGING_ROOTS));
+        entries.add(configured(registry, Rarity.VERY_COMMON, JSONFeatures.VINES_CEILING));
         entries.add(configured(registry, Rarity.VERY_UNCOMMON, JSONFeatures.GLOW_LICHEN_CEILING));
-        entries.add(configured(registry, Rarity.RARE, JSONFeatures.STRANGLER_TENDRIL_CEILING));
-        entries.add(configured(registry, Rarity.VERY_RARE, JSONFeatures.POISON_IVY_CEILING));
-        entries.add(configured(registry, Rarity.EXTREMELY_RARE, JSONFeatures.STINKING_BLOSSOM_CEILING));
+        entries.add(configured(registry, Rarity.EXTREMELY_UNCOMMON, JSONFeatures.STRANGLER_TENDRIL_CEILING));
+        entries.add(configured(registry, Rarity.RARE, JSONFeatures.POISON_IVY_CEILING));
+        entries.add(configured(registry, Rarity.VERY_RARE, JSONFeatures.STINKING_BLOSSOM_CEILING));
         entries.add(configured(registry, Rarity.EXTREMELY_RARE, CaveFeatures.SPORE_BLOSSOM));
         entries.add(configured(registry, Rarity.EXTREMELY_RARE, CaveFeatures.CAVE_VINE));
+
         return new FeatureSet(entries, FeatureSetRegistry.HANGING);
     }
 

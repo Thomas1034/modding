@@ -41,9 +41,6 @@ public class PoseCopyingHumanoidModel<T extends HumanoidRenderState> extends Hum
             to.xRot = from.xRot;
             to.yRot = from.yRot;
             to.zRot = from.zRot;
-
-            // to.skipDraw = from.skipDraw;
-            // to.visible = from.visible;
         }
     }
 }

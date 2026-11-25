@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "verdant:block/test_clock",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "verdant:block/test_clock"
+    },
+    "facing=south": {
+      "model": "verdant:block/test_clock",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "verdant:block/test_clock",
+      "y": 270
+    }
+  }
+}

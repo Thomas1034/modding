@@ -557,11 +557,16 @@ public class VerdantModelProvider extends ModelProvider {
                         ))))));
     }
 
+
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
 
         this.blockModels = blockModels;
         this.itemModels = itemModels;
+
+        blockModels.createHorizontallyRotatedBlock(
+                BlockRegistry.TEST_CLOCK.get(), TexturedModel.ORIENTABLE
+        );
 
         simpleBlockWithItem(BlockRegistry.OVERGROWN_SPAWNER.get());
 
@@ -712,15 +717,17 @@ public class VerdantModelProvider extends ModelProvider {
                 CassavaCropBlock.AGE,
                 IntStream.range(0, CassavaCropBlock.MAX_AGE + 1).toArray()
         );
-        createPlantWithDefaultItem(
+
+        createOverlaidPlantWithDefaultItem(
                 BlockRegistry.WILD_CASSAVA.get(),
                 BlockRegistry.POTTED_WILD_CASSAVA.get(),
-                BlockModelGenerators.PlantType.NOT_TINTED
+                VerdantPlantType.OVERLAID_TINTED
         );
-        createPlantWithDefaultItem(
+
+        createOverlaidPlantWithDefaultItem(
                 BlockRegistry.WILD_UBE.get(),
                 BlockRegistry.POTTED_WILD_UBE.get(),
-                BlockModelGenerators.PlantType.NOT_TINTED
+                VerdantPlantType.OVERLAID_TINTED
         );
 
         createCropBlock(

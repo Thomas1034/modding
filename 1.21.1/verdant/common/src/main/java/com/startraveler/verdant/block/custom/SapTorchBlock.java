@@ -6,11 +6,12 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.TorchBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
 public class SapTorchBlock extends TorchBlock {
+    public static final int FIREFLY_CHANCE = 8;
+
     public SapTorchBlock(SimpleParticleType particleType, Properties properties) {
         super(particleType, properties);
     }
@@ -21,7 +22,7 @@ public class SapTorchBlock extends TorchBlock {
         double y = (double) pos.getY() + 0.7;
         double z = (double) pos.getZ() + (double) 0.5F;
         level.addParticle(ParticleTypes.SMOKE, x, y, z, 0.0F, 0.0F, 0.0F);
-        if (random.nextInt(16) == 0) {
+        if (random.nextInt(FIREFLY_CHANCE) == 0) {
             level.addParticle(this.flameParticle, x, y + 0.425, z, 0.0F, 0.0F, 0.0F);
         }
     }

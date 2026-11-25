@@ -7,9 +7,10 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.WallTorchBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
+
+import static com.startraveler.verdant.block.custom.SapTorchBlock.FIREFLY_CHANCE;
 
 public class SapWallTorchBlock extends WallTorchBlock {
     public SapWallTorchBlock(SimpleParticleType particleType, Properties properties) {
@@ -35,7 +36,7 @@ public class SapWallTorchBlock extends WallTorchBlock {
                 0.0F
         );
 
-        if (random.nextInt(16) == 0) {
+        if (random.nextInt(FIREFLY_CHANCE) == 0) {
             level.addParticle(
                     this.flameParticle,
                     centerX + horizontalOffset * (double) antifacingDirection.getStepX(),

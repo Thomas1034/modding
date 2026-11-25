@@ -2,12 +2,27 @@
   "entries": [
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:oozing_heart_pool",
-      "weight": 1
+      "configured_feature": "minecraft:large_fern",
+      "weight": 200
     },
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:tall_bushes",
+      "configured_feature": "minecraft:tall_grass",
+      "weight": 200
+    },
+    {
+      "type": "rootbound:configured_feature",
+      "configured_feature": "verdant:stinking_blossom_floor",
+      "weight": 50
+    },
+    {
+      "type": "rootbound:configured_feature",
+      "configured_feature": "verdant:blueweed",
+      "weight": 2
+    },
+    {
+      "type": "rootbound:configured_feature",
+      "configured_feature": "verdant:mixed_bushes",
       "weight": 50
     },
     {
@@ -17,23 +32,13 @@
     },
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "minecraft:grass_jungle",
-      "weight": 200
-    },
-    {
-      "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:moss_carpet_patch",
-      "weight": 10
-    },
-    {
-      "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:stinking_blossom_floor",
-      "weight": 50
-    },
-    {
-      "type": "rootbound:configured_feature",
       "configured_feature": "minecraft:bush",
       "weight": 200
+    },
+    {
+      "type": "rootbound:configured_feature",
+      "configured_feature": "verdant:lilies",
+      "weight": 2
     },
     {
       "type": "rootbound:configured_feature",
@@ -42,13 +47,33 @@
     },
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "minecraft:tall_grass",
+      "configured_feature": "minecraft:grass",
       "weight": 200
     },
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:bleeding_heart",
+      "configured_feature": "verdant:coffee",
+      "weight": 5
+    },
+    {
+      "type": "rootbound:configured_feature",
+      "configured_feature": "verdant:oozing_heart_pool",
+      "weight": 1
+    },
+    {
+      "type": "rootbound:configured_feature",
+      "configured_feature": "verdant:rue",
       "weight": 10
+    },
+    {
+      "type": "rootbound:configured_feature",
+      "configured_feature": "verdant:orchids",
+      "weight": 2
+    },
+    {
+      "type": "rootbound:configured_feature",
+      "configured_feature": "verdant:wild_cassava",
+      "weight": 25
     },
     {
       "type": "rootbound:configured_feature",
@@ -62,8 +87,8 @@
     },
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:wild_cassava",
-      "weight": 25
+      "configured_feature": "verdant:mixed_mushrooms",
+      "weight": 10
     },
     {
       "type": "rootbound:configured_feature",
@@ -72,53 +97,8 @@
     },
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "minecraft:large_fern",
+      "configured_feature": "minecraft:grass_jungle",
       "weight": 200
-    },
-    {
-      "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:snapleaf",
-      "weight": 1
-    },
-    {
-      "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:rue",
-      "weight": 25
-    },
-    {
-      "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:mixed_bushes",
-      "weight": 50
-    },
-    {
-      "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:coffee",
-      "weight": 5
-    },
-    {
-      "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:orchids",
-      "weight": 2
-    },
-    {
-      "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:wild_ube",
-      "weight": 25
-    },
-    {
-      "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:mixed_mushrooms",
-      "weight": 10
-    },
-    {
-      "type": "rootbound:configured_feature",
-      "configured_feature": "minecraft:grass",
-      "weight": 100
-    },
-    {
-      "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:lilies",
-      "weight": 2
     },
     {
       "type": "rootbound:configured_feature",
@@ -127,18 +107,23 @@
     },
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "minecraft:dry_grass",
-      "weight": 2
+      "configured_feature": "verdant:tall_bushes",
+      "weight": 50
     },
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:mango_sapling",
-      "weight": 2
+      "configured_feature": "verdant:wild_ube",
+      "weight": 25
     },
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:blueweed",
-      "weight": 2
+      "configured_feature": "verdant:moss_carpet_patch",
+      "weight": 10
+    },
+    {
+      "type": "rootbound:configured_feature",
+      "configured_feature": "verdant:snapleaf",
+      "weight": 1
     },
     {
       "type": "rootbound:configured_feature",
@@ -147,8 +132,23 @@
     },
     {
       "type": "rootbound:configured_feature",
+      "configured_feature": "verdant:bleeding_heart",
+      "weight": 10
+    },
+    {
+      "type": "rootbound:configured_feature",
+      "configured_feature": "verdant:mango_sapling",
+      "weight": 2
+    },
+    {
+      "type": "rootbound:configured_feature",
+      "configured_feature": "minecraft:dry_grass",
+      "weight": 2
+    },
+    {
+      "type": "rootbound:configured_feature",
       "configured_feature": "minecraft:grass",
-      "weight": 200
+      "weight": 100
     }
   ],
   "name": "verdant:above_ground"

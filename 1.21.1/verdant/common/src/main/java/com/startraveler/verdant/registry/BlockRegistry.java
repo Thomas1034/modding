@@ -59,6 +59,7 @@ public class BlockRegistry {
             Constants.MOD_ID
     );
 
+    public static final RegistryObject<Block, Block> TEST_CLOCK;
     public static final RegistryObject<Block, SpreadingRootsBlock> VERDANT_ROOTED_DIRT;
     public static final RegistryObject<Block, SpreadingRootsBlock> VERDANT_GRASS_DIRT;
     public static final RegistryObject<Block, SpreadingRootsBlock> VERDANT_ROOTED_MUD;
@@ -87,10 +88,10 @@ public class BlockRegistry {
     public static final RegistryObject<Block, Block> FUSED_GRAVEL;
     public static final RegistryObject<Block, StranglerVineBlock> STRANGLER_VINE;
     public static final RegistryObject<Block, LeafyStranglerVineBlock> LEAFY_STRANGLER_VINE;
-    public static final RegistryObject<Block, Block> STRANGLER_LEAVES;
-    public static final RegistryObject<Block, Block> POISON_STRANGLER_LEAVES;
-    public static final RegistryObject<Block, Block> THORNY_STRANGLER_LEAVES;
-    public static final RegistryObject<Block, Block> WILTED_STRANGLER_LEAVES;
+    public static final RegistryObject<Block, StranglerLeavesBlock> STRANGLER_LEAVES;
+    public static final RegistryObject<Block, PoisonStranglerLeavesBlock> POISON_STRANGLER_LEAVES;
+    public static final RegistryObject<Block, ThornyStranglerLeavesBlock> THORNY_STRANGLER_LEAVES;
+    public static final RegistryObject<Block, LeavesBlock> WILTED_STRANGLER_LEAVES;
     public static final RegistryObject<Block, Block> ROTTEN_WOOD;
     public static final RegistryObject<Block, Block> STRANGLER_TENDRIL;
     public static final RegistryObject<Block, Block> STRANGLER_TENDRIL_PLANT;
@@ -168,7 +169,7 @@ public class BlockRegistry {
     public static final RegistryObject<Block, HangingLadderBlock> ROPE_LADDER;
     public static final RegistryObject<Block, AloeCropBlock> SMALL_ALOE;
     public static final RegistryObject<Block, AloeCropBlock> LARGE_ALOE;
-    public static final RegistryObject<Block, Block> SCREE;
+    public static final RegistryObject<Block, FallingBlock> SCREE;
     public static final RegistryObject<Block, Block> PACKED_SCREE;
     public static final RegistryObject<Block, Block> FUSED_SCREE;
     public static final RegistryObject<Block, Block> GRUS;
@@ -204,13 +205,16 @@ public class BlockRegistry {
     public static final RegistryObject<Block, Block> TERRACOTTA_BOMB_PILE;
     public static final RegistryObject<Block, Block> SAP_LANTERN;
     public static final RegistryObject<Block, Block> SAP_TORCH;
-    public static final RegistryObject<Block, Block> SAP_WALL_TORCH;
-    public static final RegistryObject<Block, Block> SAP_FIRE;
+    public static final RegistryObject<Block, SapWallTorchBlock> SAP_WALL_TORCH;
+    public static final RegistryObject<Block, SapFireBlock> SAP_FIRE;
     public static final RegistryObject<Block, Block> DEAD_MOSS_BLOCK;
-    public static final RegistryObject<Block, Block> DEAD_MOSS_CARPET;
-    // public static final RegistryObject<Block, Block> ROPE_LADDER;
+    public static final RegistryObject<Block, CarpetBlock> DEAD_MOSS_CARPET;
 
     static {
+        TEST_CLOCK = registerBlockWithItem(
+                "test_clock", () -> new GlazedTerracottaBlock(
+                        properties(Blocks.OAK_PLANKS, "test_clock").lightLevel(_ -> 3))
+        );
         VERDANT_ROOTED_DIRT = registerBlockWithItem(
                 "verdant_rooted_dirt", () -> new SpreadingRootsBlock(
                         BlockProperties.VERDANT_ROOTS.setId(id("verdant_rooted_dirt")),

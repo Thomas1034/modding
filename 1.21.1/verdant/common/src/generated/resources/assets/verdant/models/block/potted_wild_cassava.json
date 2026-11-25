@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/flower_pot_cross",
+  "parent": "verdant:block/tinted_flower_pot_overlaid_cross",
   "textures": {
+    "overlay": "verdant:block/wild_cassava_overlay",
     "plant": "verdant:block/wild_cassava"
   }
 }

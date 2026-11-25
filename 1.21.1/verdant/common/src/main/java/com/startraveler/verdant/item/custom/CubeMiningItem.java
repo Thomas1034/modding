@@ -41,17 +41,12 @@ public class CubeMiningItem extends Item {
                 float centerDestroySpeed = state.getDestroySpeed(serverLevel, pos);
                 boolean centerIsCorrectForDrops = thisTool.isCorrectForDrops(state);
 
-                if ((centerMiningSpeed > thisTool.defaultMiningSpeed() && centerIsCorrectForDrops) || Mth.equal(
-                        centerDestroySpeed,
+                if ((centerMiningSpeed > thisTool.defaultMiningSpeed() && centerIsCorrectForDrops) || Mth.equal(centerDestroySpeed,
                         0f
                 ) || centerDestroySpeed <= 0) {
 
                     Iterable<BlockPos> positionsToMine = BlockPos.betweenClosed(
-                            pos.offset(
-                                    -miningRadius,
-                                    -miningRadius,
-                                    -miningRadius
-                            ),
+                            pos.offset(-miningRadius, -miningRadius, -miningRadius),
                             pos.offset(miningRadius, miningRadius, miningRadius)
                     );
 
@@ -72,8 +67,7 @@ public class CubeMiningItem extends Item {
                         boolean otherIsCorrectForDrops = thisTool.isCorrectForDrops(otherState);
 
 
-                        if (((otherMiningSpeed >= centerMiningSpeed || this.allowBreakingHarderBlocks) && otherIsCorrectForDrops) || Mth.equal(
-                                otherDestroySpeed,
+                        if (((otherMiningSpeed >= centerMiningSpeed || this.allowBreakingHarderBlocks) && otherIsCorrectForDrops) || Mth.equal(otherDestroySpeed,
                                 0f
                         ) || otherDestroySpeed <= 0) {
                             if (miningEntity instanceof ServerPlayer player) {

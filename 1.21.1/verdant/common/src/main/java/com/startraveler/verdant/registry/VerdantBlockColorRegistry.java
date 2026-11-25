@@ -33,7 +33,6 @@ public class VerdantBlockColorRegistry {
     }
 
     public static void init(BiConsumer<List<BlockTintSource>, Block[]> registrar) {
-        // FireBlock
         VerdantBlockColorRegistry registry = new VerdantBlockColorRegistry(registrar);
 
         registry.register(List.of(BlockTintSources.foliage()), BlockRegistry.MANGO_LEAVES.get());
@@ -63,6 +62,10 @@ public class VerdantBlockColorRegistry {
                 BlockRegistry.POTTED_BUSH.get(),
                 BlockRegistry.THORN_BUSH.get(),
                 BlockRegistry.POTTED_THORN_BUSH.get(),
+                BlockRegistry.WILD_CASSAVA.get(),
+                BlockRegistry.POTTED_WILD_CASSAVA.get(),
+                BlockRegistry.WILD_UBE.get(),
+                BlockRegistry.POTTED_WILD_UBE.get(),
                 BlockRegistry.SNAPLEAF.get()
         );
     }

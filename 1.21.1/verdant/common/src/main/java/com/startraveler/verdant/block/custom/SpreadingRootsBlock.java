@@ -144,7 +144,7 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
     // Very similar to how leaf blocks work; just changed to check for water instead of logs.
     // Also doesn't bother redirecting through an optional, to save on computational resources.
     // There's no need to make that many extra objects.
-    protected static int getDistanceAt(@NotNull BlockState state) {
+    protected static int getWaterDistanceAt(@NotNull BlockState state) {
         if (state.is(Blocks.WATER) || state.getFluidState().is(FluidTags.WATER)) {
             return 0;
         } else {
@@ -152,7 +152,7 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
         }
     }
 
-    protected static boolean isSnowySetting(@NotNull BlockState state) {
+    protected static boolean countsAsSnowAbove(@NotNull BlockState state) {
         return state.is(BlockTags.SNOW);
     }
 
@@ -202,7 +202,7 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
             return false;
         } else {
             // If it does not have fluid, then it can only be grass if the block above is not a full block.
-            return !aboveState.isCollisionShapeFullBlock(level, abovePos) || isSnowySetting(aboveState);
+            return !aboveState.isCollisionShapeFullBlock(level, abovePos) || countsAsSnowAbove(aboveState);
         }
     }
 
@@ -264,7 +264,7 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
         // Context classification.
         ContextType context = ContextType.get(aboveState, belowState);
 
-        boolean snowy = isSnowySetting(aboveState);
+        boolean snowy = countsAsSnowAbove(aboveState);
 
         // Initial activation state.
         boolean canBeActive = this.isGrassy || (this.hasAlternateWetness && (this.isWet != this.canBeWet(state)));
@@ -279,7 +279,7 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
             // Water distance propagation.
             if (distance > MIN_DISTANCE) {
 
-                distance = Math.min(distance, getDistanceAt(neighbor) + 1);
+                distance = Math.min(distance, getWaterDistanceAt(neighbor) + 1);
 
             }
 
@@ -322,7 +322,7 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
 
         // Logic is too complicated to duplicate, most likely.
         state = this.updateState(state, level, currentPos);
-        return facing == Direction.UP ? state.setValue(SNOWY, isSnowySetting(facingState)) : super.updateShape(
+        return facing == Direction.UP ? state.setValue(SNOWY, countsAsSnowAbove(facingState)) : super.updateShape(
                 state,
                 level,
                 tickAccess,
@@ -405,7 +405,7 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
                 this.defaultBlockState(),
                 serverLevel,
                 context.getClickedPos()
-        ) : this.defaultBlockState()).setValue(SNOWY, isSnowySetting(above));
+        ) : this.defaultBlockState()).setValue(SNOWY, countsAsSnowAbove(above));
     }
 
     // Very important!
@@ -443,7 +443,7 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
 
         ABOVE_GROUND(
                 "above_ground",
-                (aboveState, _) -> aboveState.isAir() || isSnowySetting(aboveState),
+                (aboveState, _) -> aboveState.isAir() || countsAsSnowAbove(aboveState),
                 Direction.UP.getUnitVec3i(),
                 () -> FeatureSetRegistry.ABOVE_GROUND
         ),

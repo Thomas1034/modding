@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cross",
+  "parent": "verdant:block/overlaid_tinted_cross",
   "textures": {
-    "cross": "verdant:block/wild_ube"
+    "cross": "verdant:block/wild_ube",
+    "overlay": "verdant:block/wild_ube_overlay"
   }
 }

@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "type": "verdant:multi_stacking",
+      "layers": [
+        "verdant:block/clock_test/bg",
+        "verdant:block/clock_test/0",
+        "verdant:block/clock_test/1",
+        "verdant:block/clock_test/2"
+      ],
+      "sprite": "verdant:block/test_clock_front"
+    },
+    {
+      "type": "verdant:multi_stacking",
+      "layers": [
+        "verdant:block/clock_test/top",
+        "verdant:block/clock_test/screen1",
+        "verdant:block/clock_test/screen2",
+        "verdant:block/clock_test/screenpt",
+        "verdant:block/clock_test/screen3"
+      ],
+      "sprite": "verdant:block/test_clock_top"
+    }
+  ]
+}

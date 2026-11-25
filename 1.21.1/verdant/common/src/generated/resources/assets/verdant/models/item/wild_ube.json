@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "verdant:block/wild_ube"
+    "layer0": "verdant:block/wild_ube",
+    "layer1": "verdant:block/wild_ube_overlay"
   }
 }

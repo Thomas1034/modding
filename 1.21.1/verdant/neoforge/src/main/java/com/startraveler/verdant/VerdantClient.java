@@ -14,6 +14,7 @@ import com.startraveler.verdant.client.model.PoseCopyingHumanoidModel;
 import com.startraveler.verdant.client.model.SkullSpiderModel;
 import com.startraveler.verdant.client.renderer.*;
 import com.startraveler.verdant.client.screen.FishTrapScreen;
+import com.startraveler.verdant.client.sprites.MultiStackingSource;
 import com.startraveler.verdant.data.*;
 import com.startraveler.verdant.registry.*;
 import com.startraveler.verdant.util.baitdata.BaitData;
@@ -84,7 +85,12 @@ public class VerdantClient {
         modBus.addListener(VerdantClient::registerTints);
         modBus.addListener(VerdantClient::addRenderLayers);
         modBus.addListener(VerdantClient::registerSpecialModelRenderers);
+        modBus.addListener(VerdantClient::registerSpriteSources);
         RootboundClient.initializeWoodSets(modBus, WoodSets.WOOD_SETS);
+    }
+
+    public static void registerSpriteSources(final RegisterSpriteSourcesEvent event) {
+        event.register(Constants.id("multi_stacking"), MultiStackingSource.CODEC);
     }
 
     public static void registerSpecialModelRenderers(final RegisterSpecialModelRendererEvent event) {

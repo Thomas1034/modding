@@ -2,17 +2,12 @@
   "entries": [
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:glow_lichen_ceiling",
-      "weight": 25
-    },
-    {
-      "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:strangler_tendril_ceiling",
+      "configured_feature": "verdant:poison_ivy_ceiling",
       "weight": 5
     },
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:stinking_blossom_ceiling",
+      "configured_feature": "minecraft:spore_blossom",
       "weight": 1
     },
     {
@@ -23,22 +18,27 @@
     {
       "type": "rootbound:configured_feature",
       "configured_feature": "verdant:vines_ceiling",
-      "weight": 100
+      "weight": 150
     },
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:poison_ivy_ceiling",
+      "configured_feature": "verdant:strangler_tendril_ceiling",
+      "weight": 10
+    },
+    {
+      "type": "rootbound:configured_feature",
+      "configured_feature": "verdant:glow_lichen_ceiling",
+      "weight": 25
+    },
+    {
+      "type": "rootbound:configured_feature",
+      "configured_feature": "verdant:stinking_blossom_ceiling",
       "weight": 2
     },
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "minecraft:spore_blossom",
-      "weight": 1
-    },
-    {
-      "type": "rootbound:configured_feature",
       "configured_feature": "verdant:hanging_roots",
-      "weight": 100
+      "weight": 150
     }
   ],
   "name": "verdant:hanging"

@@ -81,6 +81,7 @@ public class VerdantBlockLootTableProvider extends BlockLootSubProvider {
         ));
     }
 
+    @SuppressWarnings("SameParameterValue")
     protected LootTable.Builder createFruitLeavesDrops(Block leavesBlock, Block saplingBlock, Item fruit, float... chances) {
         HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
         return this.createLeavesDrops(leavesBlock, saplingBlock, chances)
@@ -117,6 +118,8 @@ public class VerdantBlockLootTableProvider extends BlockLootSubProvider {
                 .stream()
                 .map(RegistryObject::get)
                 .collect(Collectors.toSet()));
+
+        this.dropSelf(BlockRegistry.TEST_CLOCK.get());
 
         this.dropOther(BlockRegistry.OVERGROWN_SPAWNER.get(), Items.EMERALD);
 

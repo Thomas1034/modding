@@ -12,11 +12,13 @@ import com.startraveler.verdant.client.model.PoseCopyingHumanoidModel;
 import com.startraveler.verdant.client.model.SkullSpiderModel;
 import com.startraveler.verdant.client.renderer.*;
 import com.startraveler.verdant.client.screen.FishTrapScreen;
+import com.startraveler.verdant.client.sprites.MultiStackingSource;
 import com.startraveler.verdant.registry.*;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.SpriteSourceRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.EntityModelSet;
@@ -125,7 +127,7 @@ public class VerdantClient implements ClientModInitializer {
         );
         BlockEntityRenderers.register(BlockEntityTypeRegistry.OVERGROWN_SPAWNER.get(), OvergrownSpawnerRenderer::new);
 
-
+        SpriteSourceRegistry.register(Constants.id("multi_stacking"), MultiStackingSource.CODEC);
 
         SpecialModelRenderers.ID_MAPPER.put(
                 Constants.id("verdant_conduit"),

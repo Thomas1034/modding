@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "verdant:block/wild_cassava"
+    "layer0": "verdant:block/wild_cassava",
+    "layer1": "verdant:block/wild_cassava_overlay"
   }
 }

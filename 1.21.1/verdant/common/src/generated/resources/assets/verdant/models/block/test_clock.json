@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "verdant:block/test_clock_bottom",
+    "front": "verdant:block/test_clock_front",
+    "side": "verdant:block/test_clock_side",
+    "top": "verdant:block/test_clock_top"
+  }
+}
