@@ -248,6 +248,9 @@ public class VerdantClient {
             // Generate lang file
             generator.addProvider(true, new VerdantEnglishUSLanguageProvider(packOutput));
 
+            // Generate atlases
+            generator.addProvider(true, new VerdantSpriteSourceProvider(packOutput, lookupProvider));
+
             // Generate advancements
             generator.addProvider(
                     true, new AdvancementProvider(

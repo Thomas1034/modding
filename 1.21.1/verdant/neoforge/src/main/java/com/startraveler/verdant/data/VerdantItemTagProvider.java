@@ -92,12 +92,11 @@ public class VerdantItemTagProvider extends RootboundItemTagProvider {
         this.tag(Tags.Items.FOODS_BREAD).add(ItemRegistry.BITTER_BREAD.get(), ItemRegistry.GOLDEN_BREAD.get());
         this.tag(Tags.Items.FOODS_VEGETABLE)
                 .add(ItemRegistry.COOKED_CASSAVA.get(), ItemRegistry.COOKED_GOLDEN_CASSAVA.get());
-        this.tag(Tags.Items.FOODS_GOLDEN)
-                .add(
-                        ItemRegistry.GOLDEN_BREAD.get(),
-                        ItemRegistry.COOKED_GOLDEN_CASSAVA.get(),
-                        ItemRegistry.GOLDEN_MANGO.get()
-                );
+        this.tag(Tags.Items.FOODS_GOLDEN).add(
+                ItemRegistry.GOLDEN_BREAD.get(),
+                ItemRegistry.COOKED_GOLDEN_CASSAVA.get(),
+                ItemRegistry.GOLDEN_MANGO.get()
+        );
 
         this.tag(Tags.Items.FOODS).add(
                 ItemRegistry.ROASTED_COFFEE.get(),
@@ -119,11 +118,9 @@ public class VerdantItemTagProvider extends RootboundItemTagProvider {
         this.tag(VerdantTags.Items.CRAFTS_TO_ROPES)
                 .add(Items.VINE, Items.STRING, BlockRegistry.STRANGLER_TENDRIL.get().asItem());
 
-        this.tag(VerdantTags.Items.ROPES)
-                .add(ItemRegistry.ROPE.get(), ItemRegistry.TWISTED_ROPE.get());
+        this.tag(VerdantTags.Items.ROPES).add(ItemRegistry.ROPE.get(), ItemRegistry.TWISTED_ROPE.get());
 
-        this.tag(VerdantTags.Items.NETHER_VINES)
-                .add(Items.TWISTING_VINES, Items.WEEPING_VINES);
+        this.tag(VerdantTags.Items.NETHER_VINES).add(Items.TWISTING_VINES, Items.WEEPING_VINES);
 
         this.tag(ItemTags.VILLAGER_PLANTABLE_SEEDS).add(
                 ItemRegistry.CASSAVA_CUTTINGS.get(),
@@ -173,21 +170,22 @@ public class VerdantItemTagProvider extends RootboundItemTagProvider {
 
         // this.tag(ItemTags.BUNDLES).add(ItemRegistry.SACK.get());
 
-        this.tag(VerdantTags.Items.MULCH_INGREDIENTS)
-                .add(
-                        ItemRegistry.THORN.get(),
-                        Items.VINE,
-                        Items.LEAF_LITTER,
-                        Items.DRY_SHORT_GRASS,
-                        Items.DRY_TALL_GRASS,
-                        Items.SHORT_GRASS,
-                        Items.TALL_GRASS,
-                        Items.LEAF_LITTER,
-                        Items.SMALL_DRIPLEAF,
-                        Items.BIG_DRIPLEAF
-                );
+        this.tag(VerdantTags.Items.MULCH_INGREDIENTS).add(
+                ItemRegistry.THORN.get(),
+                Items.VINE,
+                Items.LEAF_LITTER,
+                Items.DRY_SHORT_GRASS,
+                Items.DRY_TALL_GRASS,
+                Items.SHORT_GRASS,
+                Items.TALL_GRASS,
+                Items.LEAF_LITTER,
+                Items.SMALL_DRIPLEAF,
+                Items.BIG_DRIPLEAF
+        );
         this.tag(VerdantTags.Items.MULCH_INGREDIENTS).addTag(ItemTags.LEAVES);
 
+        this.tag(VerdantTags.Items.NONCOMPOSTABLES_THAT_DECAY_ON_VERDANT_GROUND)
+                .add(ItemRegistry.THORN.get(), Items.STICK);
 
         this.tag(ItemTags.SHOVELS).add(ItemRegistry.EARTHMOVER.get());
         this.tag(ItemTags.SWORDS).add(ItemRegistry.COPPER_MACHETE.get());

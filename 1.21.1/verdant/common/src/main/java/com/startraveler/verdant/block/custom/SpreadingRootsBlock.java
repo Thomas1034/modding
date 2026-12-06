@@ -22,6 +22,7 @@ import com.startraveler.verdant.block.Hoeable;
 import com.startraveler.verdant.block.VerdantGrower;
 import com.startraveler.verdant.registry.BlockTransformerRegistry;
 import com.startraveler.verdant.registry.FeatureSetRegistry;
+import com.startraveler.verdant.util.VerdantTags;
 import net.minecraft.core.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -32,6 +33,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -42,6 +45,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -56,6 +60,8 @@ import java.util.List;
 import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
+// TODO make it destroy items that fall on it much more quickly, to prevent clutter (check to see if they're dropped
+// TODO by a player first, and don't decay them if they are)
 public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable, BonemealableBlock {
     public static final float ACTIVE_SPREAD_RATE = 0.25f;
     public static final float INACTIVE_SPREAD_RATE_FACTOR = 1f / 16f;
@@ -78,8 +84,10 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
     public static final BooleanProperty SNOWY = BlockStateProperties.SNOWY;
     public static final EnumProperty<@NotNull ContextType> CONTEXT = EnumProperty.create("context", ContextType.class);
+    public static final int REDUCES_LIFETIME_OF_COMPOSTABLES_TO = 300;
     // The list of offsets to spread to.
     protected static final List<int[]> OFFSETS_TO_SPREAD_TO = generateOffsetsInRadius(SPREAD_DISTANCE);
+    private static final int SETS_AGE_OF_COMPOSTABLES_TO = 6000 - REDUCES_LIFETIME_OF_COMPOSTABLES_TO;
     // These store properties of the block internally; this allows me to reuse this class
     // for six blocks (at the moment) and possibly more in the future.
     // Whether this block can swap to a "wet" version; for instance, dirt to mud.
@@ -154,6 +162,42 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
 
     protected static boolean countsAsSnowAbove(@NotNull BlockState state) {
         return state.is(BlockTags.SNOW);
+    }
+
+
+    @Override
+    public void stepOn(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState onState, @NotNull Entity entity) {
+        if (entity instanceof ItemEntity itemEntity) {
+            ItemStack stack = itemEntity.getItem();
+            if (itemEntity.getAge() < SETS_AGE_OF_COMPOSTABLES_TO) {
+                if (!(itemEntity.getOwner() instanceof Player)) {
+                    if (ComposterBlock.COMPOSTABLES.containsKey(stack.getItem()) || stack.is(VerdantTags.Items.NONCOMPOSTABLES_THAT_DECAY_ON_VERDANT_GROUND)) {
+                        itemEntity.age = SETS_AGE_OF_COMPOSTABLES_TO;
+                    }
+                }
+            }
+        }
+    }
+
+    // Handles getting the placement state. This unfortunately copies a lot of logic from the
+    // updateShape function, which I'll try to simplify now that I've got that one working.
+    @Override
+    public BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
+
+        BlockState above = context.getLevel().getBlockState(context.getClickedPos().above());
+        Level level = context.getLevel();
+        return (level instanceof ServerLevel serverLevel ? this.updateState(
+                this.defaultBlockState(),
+                serverLevel,
+                context.getClickedPos()
+        ) : this.defaultBlockState()).setValue(SNOWY, countsAsSnowAbove(above));
+    }
+
+    // Very important!
+    // Defines the properties for the block.
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.@NotNull Builder<Block, @NotNull BlockState> builder) {
+        builder.add(WATER_DISTANCE, ACTIVE, CONTEXT, SUCCESSFULLY_SPREAD, SNOWY);
     }
 
     // This handles erosion, growth, and (eventually) placing features like
@@ -392,27 +436,6 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
     @Override
     public boolean isRandomlyTicking(@NotNull BlockState state) {
         return state.getValue(ACTIVE);
-    }
-
-    // Handles getting the placement state. This unfortunately copies a lot of logic from the
-    // updateShape function, which I'll try to simplify now that I've got that one working.
-    @Override
-    public BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
-
-        BlockState above = context.getLevel().getBlockState(context.getClickedPos().above());
-        Level level = context.getLevel();
-        return (level instanceof ServerLevel serverLevel ? this.updateState(
-                this.defaultBlockState(),
-                serverLevel,
-                context.getClickedPos()
-        ) : this.defaultBlockState()).setValue(SNOWY, countsAsSnowAbove(above));
-    }
-
-    // Very important!
-    // Defines the properties for the block.
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.@NotNull Builder<Block, @NotNull BlockState> builder) {
-        builder.add(WATER_DISTANCE, ACTIVE, CONTEXT, SUCCESSFULLY_SPREAD, SNOWY);
     }
 
     protected float chanceToSpread(@NotNull BlockState state) {

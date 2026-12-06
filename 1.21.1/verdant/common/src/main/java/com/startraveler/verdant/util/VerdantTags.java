@@ -177,6 +177,8 @@ public class VerdantTags {
         public static final TagKey<Item> DART_EFFECT_BINDERS = tag("dart_effect_binders");
         public static final TagKey<Item> MULCH_INGREDIENTS = tag("mulch_ingredients");
         public static final TagKey<Item> VERDANT_SMALL_FLOWERS = tag("verdant_small_flowers");
+        public static final TagKey<Item> NONCOMPOSTABLES_THAT_DECAY_ON_VERDANT_GROUND = tag(
+                "noncompostables_that_decay_on_verdant_ground");
 
         private static TagKey<Item> tag(String name) {
             if (TAG_NAMES.contains(name)) {

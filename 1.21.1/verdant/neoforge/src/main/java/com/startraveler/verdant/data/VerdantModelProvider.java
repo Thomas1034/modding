@@ -565,6 +565,9 @@ public class VerdantModelProvider extends ModelProvider {
         this.itemModels = itemModels;
 
         blockModels.createHorizontallyRotatedBlock(
+                BlockRegistry.BOOM_BOX.get(), TexturedModel.ORIENTABLE
+        );
+        blockModels.createHorizontallyRotatedBlock(
                 BlockRegistry.TEST_CLOCK.get(), TexturedModel.ORIENTABLE
         );
 
@@ -851,7 +854,7 @@ public class VerdantModelProvider extends ModelProvider {
         wallSkullBlock(BlockRegistry.BRAMBLE_WALL_HEAD.get(), BlockRegistry.BRAMBLE_HEAD.get());
         skullBlock(BlockRegistry.BRAMBLE_HEAD.get());
 
-        blockModels.createCreakingHeart(BlockRegistry.OOZING_HEART.get());
+        oozingHeart(BlockRegistry.OOZING_HEART.get());
 
         blockModels.createNormalTorch(BlockRegistry.SAP_TORCH.get(), BlockRegistry.SAP_WALL_TORCH.get());
         blockModels.createLantern(BlockRegistry.SAP_LANTERN.get());
@@ -1300,21 +1303,17 @@ public class VerdantModelProvider extends ModelProvider {
         ));
     }
 
-
     protected void trapBlock(Block block) {
-
         blockModels.blockStateOutput.accept(createTrapBlock(block, VerdantTexturedModel.TRAP));
     }
 
 
     protected void tintedTrapBlock(Block block) {
-
         blockModels.blockStateOutput.accept(createTrapBlock(block, VerdantTexturedModel.TINTED_TRAP));
     }
 
     @SuppressWarnings("unused")
     protected void hugeAloeBlock(Block block) {
-
         blockModels.blockStateOutput.accept(createHugeAloeBlock(block, VerdantTexturedModel.HUGE_ASTERISK_FOR_ALOE));
     }
 
@@ -1324,6 +1323,79 @@ public class VerdantModelProvider extends ModelProvider {
 
                         .createWithSuffix(block, "_stage" + i, blockModels.modelOutput)
         ));
+    }
+
+
+    private void oozingHeart(Block block) {
+        var dispatch = PropertyDispatch.initial(
+                OozingHeartBlock.ATTACHED,
+                OozingHeartBlock.CHARGE,
+                BlockStateProperties.AXIS
+        );
+        TextureMapping unattachedTextures = VerdantTextureMapping.oozingHeart(block, false, 0);
+
+        MultiVariant unattachedVertical = BlockModelGenerators.plainVariant(
+                ModelTemplates.CUBE_COLUMN.createWithSuffix(
+                        block,
+                        "_unattached",
+                        unattachedTextures,
+                        blockModels.modelOutput
+                )
+        );
+        MultiVariant unattachedHorizontal = BlockModelGenerators.plainVariant(
+                ModelTemplates.CUBE_COLUMN_HORIZONTAL.createWithSuffix(
+                        block,
+                        "_horizontal_unattached",
+                        unattachedTextures,
+                        blockModels.modelOutput
+                )
+        );
+
+        for (int charge = 0; charge <= 8; charge++) {
+            dispatch.select(false, charge, Direction.Axis.Y, unattachedVertical);
+            dispatch.select(false, charge, Direction.Axis.Z, unattachedHorizontal.with(BlockModelGenerators.X_ROT_90));
+            dispatch.select(
+                    false, charge, Direction.Axis.X, unattachedHorizontal
+                            .with(BlockModelGenerators.X_ROT_90)
+                            .with(BlockModelGenerators.Y_ROT_90)
+            );
+            String suffix = "_" + charge;
+            TextureMapping attachedTextures = VerdantTextureMapping.oozingHeart(block, false, charge);
+
+            MultiVariant attachedVertical = BlockModelGenerators.plainVariant(
+                    ModelTemplates.CUBE_COLUMN.createWithSuffix(
+                            block,
+                            suffix,
+                            attachedTextures,
+                            blockModels.modelOutput
+                    )
+            );
+            MultiVariant attachedHorizontal = BlockModelGenerators.plainVariant(
+                    ModelTemplates.CUBE_COLUMN_HORIZONTAL.createWithSuffix(
+                            block,
+                            "_horizontal" + suffix,
+                            attachedTextures,
+                            blockModels.modelOutput
+                    )
+            );
+
+            dispatch.select(true, charge, Direction.Axis.Y, attachedVertical);
+            dispatch.select(true, charge, Direction.Axis.Z, attachedHorizontal.with(BlockModelGenerators.X_ROT_90));
+            dispatch.select(
+                    true, charge, Direction.Axis.X, attachedHorizontal
+                            .with(BlockModelGenerators.X_ROT_90)
+                            .with(BlockModelGenerators.Y_ROT_90)
+            );
+        }
+
+        blockModels.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(block).with(dispatch)
+        );
+
+        blockModels.registerSimpleItemModel(
+                block,
+                ModelLocationUtils.getModelLocation(block, "_unattached")
+        );
     }
 
     protected void blastingBunch(Block block) {

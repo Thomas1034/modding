@@ -8,6 +8,18 @@ import net.minecraft.world.level.block.Block;
 
 public class VerdantTextureMapping {
 
+    public static TextureMapping oozingHeart(Block block, boolean attached, int charge) {
+        if (attached) {
+            return new TextureMapping()
+                    .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_unattached"))
+                    .put(TextureSlot.END, TextureMapping.getBlockTexture(block, "_top_unattached"));
+        } else {
+            return new TextureMapping()
+                    .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_charge" + charge))
+                    .put(TextureSlot.END, TextureMapping.getBlockTexture(block, "_top"));
+        }
+    }
+
     public static TextureMapping fruitingLeaves(Material block) {
         return TextureMapping.cube(block)
                 .put(VerdantTextureSlot.OVERLAY, new Material(block.sprite().withSuffix("_overlay")));

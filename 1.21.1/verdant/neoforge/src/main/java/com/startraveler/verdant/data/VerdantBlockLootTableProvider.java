@@ -119,6 +119,7 @@ public class VerdantBlockLootTableProvider extends BlockLootSubProvider {
                 .map(RegistryObject::get)
                 .collect(Collectors.toSet()));
 
+        this.dropSelf(BlockRegistry.BOOM_BOX.get());
         this.dropSelf(BlockRegistry.TEST_CLOCK.get());
 
         this.dropOther(BlockRegistry.OVERGROWN_SPAWNER.get(), Items.EMERALD);

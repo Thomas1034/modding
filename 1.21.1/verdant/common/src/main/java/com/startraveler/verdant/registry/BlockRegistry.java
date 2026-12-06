@@ -42,7 +42,6 @@ import net.minecraft.world.item.component.SuspiciousStewEffects;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.CreakingHeartState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -60,6 +59,7 @@ public class BlockRegistry {
     );
 
     public static final RegistryObject<Block, Block> TEST_CLOCK;
+    public static final RegistryObject<Block, Block> BOOM_BOX;
     public static final RegistryObject<Block, SpreadingRootsBlock> VERDANT_ROOTED_DIRT;
     public static final RegistryObject<Block, SpreadingRootsBlock> VERDANT_GRASS_DIRT;
     public static final RegistryObject<Block, SpreadingRootsBlock> VERDANT_ROOTED_MUD;
@@ -211,6 +211,10 @@ public class BlockRegistry {
     public static final RegistryObject<Block, CarpetBlock> DEAD_MOSS_CARPET;
 
     static {
+        BOOM_BOX = registerBlockWithItem(
+                "boom_box", () -> new GlazedTerracottaBlock(
+                        properties(Blocks.DARK_OAK_PLANKS, "boom_box").lightLevel(_ -> 3))
+        );
         TEST_CLOCK = registerBlockWithItem(
                 "test_clock", () -> new GlazedTerracottaBlock(
                         properties(Blocks.OAK_PLANKS, "test_clock").lightLevel(_ -> 3))
@@ -1241,7 +1245,8 @@ public class BlockRegistry {
                 "oozing_heart", () -> new OozingHeartBlock(
                         properties("oozing_heart").requiresCorrectToolForDrops()
                                 .sound(SoundType.WOOD)
-                                .lightLevel(state -> state.getValue(OozingHeartBlock.STATE) == CreakingHeartState.AWAKE ? 8 : 0)
+                                .lightLevel(state -> state.getValue(OozingHeartBlock.ATTACHED) ? state.getValue(
+                                        OozingHeartBlock.CHARGE) : 0)
                                 .mapColor(MapColor.COLOR_LIGHT_GREEN)
                                 .instrument(NoteBlockInstrument.BASEDRUM)
                                 .strength(10.0F), VerdantTags.Blocks.NATURAL_HEARTWOOD_LOGS

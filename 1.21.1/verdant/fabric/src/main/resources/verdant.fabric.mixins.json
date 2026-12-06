@@ -9,7 +9,8 @@
     "FabricServerPlayerMixin",
     "FabricFireBlockMixin",
     "FabricDecreaseDetectionRangeMixin",
-    "FabricPistonStructureResolverMixin"
+    "FabricPistonStructureResolverMixin",
+    "FabricWitchMixin"
   ],
   "server": [],
   "client": [],

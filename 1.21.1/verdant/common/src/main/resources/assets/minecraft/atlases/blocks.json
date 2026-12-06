@@ -3,21 +3,31 @@
     {
       "type": "verdant:multi_stacking",
       "layers": [
-        "verdant:block/clock_test/bg",
-        "verdant:block/clock_test/0",
-        "verdant:block/clock_test/1",
-        "verdant:block/clock_test/2"
+        "verdant:block/boom_box/bg",
+        "verdant:block/boom_box/0",
+        "verdant:block/boom_box/1",
+        "verdant:block/boom_box/2"
+      ],
+      "sprite": "verdant:block/boom_box_front"
+    },
+    {
+      "type": "verdant:multi_stacking",
+      "layers": [
+        "verdant:block/test_clock/bg",
+        "verdant:block/test_clock/0",
+        "verdant:block/test_clock/1",
+        "verdant:block/test_clock/2"
       ],
       "sprite": "verdant:block/test_clock_front"
     },
     {
       "type": "verdant:multi_stacking",
       "layers": [
-        "verdant:block/clock_test/top",
-        "verdant:block/clock_test/screen1",
-        "verdant:block/clock_test/screen2",
-        "verdant:block/clock_test/screenpt",
-        "verdant:block/clock_test/screen3"
+        "verdant:block/test_clock/top",
+        "verdant:block/test_clock/screen1",
+        "verdant:block/test_clock/screen2",
+        "verdant:block/test_clock/screenpt",
+        "verdant:block/test_clock/screen3"
       ],
       "sprite": "verdant:block/test_clock_top"
     }

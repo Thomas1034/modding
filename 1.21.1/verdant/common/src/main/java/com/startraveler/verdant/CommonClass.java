@@ -78,8 +78,11 @@ Changes:
 - Verdant Conduits have an updated texture.
 - Max age strangler vine sides can now stand unsupported, acting as a sort of vertical slab.
 - Leafy strangler vines now drop ordinary strangler vine loot.
+- Verdant rooted ground now causes compostable items (plus a few others, like sticks) to despawn quicker.
+- Strangler vines now do not grow on heartwood logs.
 
 Features Added:
+- Tentative new sprite source.
 
 Bugs Fixed:
 - Fixed a long-standing glitch where leafy strangler vines wouldn't grow leaves around them when they mature.

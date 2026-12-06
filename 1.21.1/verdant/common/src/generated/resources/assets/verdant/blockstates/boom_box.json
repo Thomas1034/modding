@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "verdant:block/boom_box",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "verdant:block/boom_box"
+    },
+    "facing=south": {
+      "model": "verdant:block/boom_box",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "verdant:block/boom_box",
+      "y": 270
+    }
+  }
+}

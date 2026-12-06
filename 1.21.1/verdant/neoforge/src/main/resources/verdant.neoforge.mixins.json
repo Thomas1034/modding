@@ -4,7 +4,8 @@
   "package": "com.startraveler.verdant.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "NeoForgeServerPlayerMixin"
+    "NeoForgeServerPlayerMixin",
+    "NeoForgeWitchMixin"
   ],
   "server": [],
   "client": [],

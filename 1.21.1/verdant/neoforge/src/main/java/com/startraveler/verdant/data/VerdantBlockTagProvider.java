@@ -504,6 +504,7 @@ public class VerdantBlockTagProvider extends RootboundBlockTagProvider {
         // Logs that don't support strangler vines
         this.tag(VerdantTags.Blocks.DOES_NOT_SUPPORT_STRANGLER_VINES).addTag(WoodSets.DEAD.getLogs());
         this.tag(VerdantTags.Blocks.DOES_NOT_SUPPORT_STRANGLER_VINES).addTag(WoodSets.MANGO.getLogs());
+        this.tag(VerdantTags.Blocks.DOES_NOT_SUPPORT_STRANGLER_VINES).addTag(WoodSets.HEARTWOOD.getLogs());
 
         //
         this.tag(BlockTags.WALLS)

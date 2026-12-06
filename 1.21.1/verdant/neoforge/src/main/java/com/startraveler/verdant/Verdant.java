@@ -37,6 +37,7 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
@@ -84,20 +85,19 @@ public class Verdant {
         Rootbound.initializeWoodSets(eventBus, WoodSets.WOOD_SETS);
     }
 
-    public static void onBlockBreak(BlockEvent.BreakEvent event) {
+    public static void onBlockBreak(BreakBlockEvent event) {
 
         CommonClass.spawnSpiderlingsOnBlockBreak(event.getLevel(), event.getPlayer(), event.getPos(), event.getState());
     }
 
     public static void addBlocksToBlockEntities(BlockEntityTypeAddBlocksEvent event) {
-
         // event.modify(BlockEntityType.MOB_SPAWNER, BlockRegistry.OVERGROWN_SPAWNER.get());
     }
 
     public static void modifyDefaultComponents(ModifyDefaultComponentsEvent event) {
         BlowdartTippingIngredientRegistry.addIngredients((item, biConsumerConsumer) -> event.modify(
                 item,
-                builder -> biConsumerConsumer.accept(builder::set)
+                (builder, _, _) -> biConsumerConsumer.accept(builder::set)
         ));
     }
 

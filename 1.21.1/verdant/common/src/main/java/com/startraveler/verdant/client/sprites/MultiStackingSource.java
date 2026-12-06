@@ -2,6 +2,7 @@ package com.startraveler.verdant.client.sprites;
 
 
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.startraveler.verdant.Constants;
@@ -23,12 +24,15 @@ import org.apache.commons.lang3.function.Failable;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.io.IOException;
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
+// Original inspiration:
 // https://gist.github.com/XFactHD/a71db37362b78f4f8af0fad0672e2cbb
+// Warning: rough draft. Be careful to avoid splinters.
 public record MultiStackingSource(List<Identifier> layers, Identifier sprite) implements SpriteSource {
     public static final MapCodec<MultiStackingSource> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
             Identifier.CODEC.listOf()
@@ -66,7 +70,11 @@ public record MultiStackingSource(List<Identifier> layers, Identifier sprite) im
     private record StackingLoaderLayer(Resource resource, LazyLoadedImage image) {
     }
 
-    private record AnimationState(int duration, int[] frameIndices) {
+    private record AnimationState(int duration,
+            int[] frameIndices,
+            int time,
+            int[] frameStartTimes,
+            int[] frameEndTimes) {
     }
 
     public record ResolvedAnimationFrame(int index, int time) {
@@ -81,12 +89,22 @@ public record MultiStackingSource(List<Identifier> layers, Identifier sprite) im
             int[] animationState = new int[frames.length];
             int[] frameIndices = new int[frames.length];
             Arrays.fill(frameIndices, -1);
+            int[] frameStartTimes = new int[frames.length];
+            Arrays.fill(frameStartTimes, -1);
+            int[] frameEndTimes = new int[frames.length];
+            Arrays.fill(frameEndTimes, -1);
             int[] frameTime = new int[frames.length];
             int t = 0;
             while (true) {
                 boolean rolledOverAll = true;
+                boolean updatedAny = false;
                 int nextTime = Integer.MAX_VALUE;
                 for (int i = 0; i < frames.length; i++) {
+                    // Skip single-frame animations once they're initialized.
+                    if (frames[i].length == 1 && frameIndices[i] == 0) {
+                        continue;
+
+                    }
                     if (t == frameTime[i]) {
                         frameIndices[i]++;
                         if (frameIndices[i] >= frames[i].length) {
@@ -95,8 +113,15 @@ public record MultiStackingSource(List<Identifier> layers, Identifier sprite) im
                             rolledOverAll = false;
                         }
                         ResolvedAnimationFrame frame = frames[i][frameIndices[i]];
-                        frameTime[i] += frame.time;
+                        updatedAny = true;
+                        if (frames[i].length == 1) {
+                            frameTime[i] = Integer.MAX_VALUE;
+                        } else {
+                            frameTime[i] += frame.time;
+                        }
                         animationState[i] = frame.index;
+                        frameStartTimes[i] = t;
+                        frameEndTimes[i] = frameTime[i];
                     } else {
                         rolledOverAll = false;
                     }
@@ -105,11 +130,95 @@ public record MultiStackingSource(List<Identifier> layers, Identifier sprite) im
                 if (rolledOverAll) {
                     break;
                 }
-                states.add(new AnimationState(nextTime - t, animationState.clone()));
+                if (updatedAny) {
+                    states.add(new AnimationState(
+                            nextTime - t,
+                            animationState.clone(),
+                            t,
+                            frameStartTimes.clone(),
+                            frameEndTimes.clone()
+                    ));
+                }
+
                 t = nextTime;
+                // If they're all single-frame, we can just break now.
+                if (t == Integer.MAX_VALUE) {
+                    break;
+                }
 
             }
             return states.toArray(AnimationState[]::new);
+        }
+
+        public static ResolvedAnimationFrame[][] resolveAnimationFrames(FrameSize frameSize, List<StackingLoaderLayer> layers, List<Optional<AnimationMetadataSection>> animationMetadata) throws
+                IOException {
+            int numLayers = animationMetadata.size();
+            ResolvedAnimationFrame[][] framesByLayer = new ResolvedAnimationFrame[numLayers][];
+            for (int layer = 0; layer < numLayers; layer++) {
+                Optional<AnimationMetadataSection> optionalAnimation = animationMetadata.get(layer);
+                if (optionalAnimation.isPresent()) {
+                    AnimationMetadataSection animation = optionalAnimation.get();
+                    Optional<List<AnimationFrame>> maybeFrames = animation.frames();
+                    if (maybeFrames.isPresent()) {
+                        framesByLayer[layer] = maybeFrames.get()
+                                .stream()
+                                .map(af -> new ResolvedAnimationFrame(
+                                        af.index(),
+                                        af.timeOr(animation.defaultFrameTime())
+                                ))
+                                .toList()
+                                .toArray(ResolvedAnimationFrame[]::new);
+                    } else {
+                        NativeImage image =  layers.get(layer).image.get();
+                        int columns = image.getWidth() / frameSize.width();
+                        int rows = image.getHeight() / frameSize.height();
+                        int numFrames = columns * rows;
+                        framesByLayer[layer] = IntStream.range(0, numFrames)
+                                .mapToObj(i -> new ResolvedAnimationFrame(i, animation.defaultFrameTime()))
+                                .toArray(ResolvedAnimationFrame[]::new);
+                    }
+                } else {
+                    framesByLayer[layer] = new ResolvedAnimationFrame[]{new ResolvedAnimationFrame(0, 1)};
+                }
+            }
+            return framesByLayer;
+        }
+
+        public static Pair<@NonNull Boolean, FrameSize> checkAnimationCompatibility(List<StackingLoaderLayer> layers, List<Optional<AnimationMetadataSection>> animationMetadata) throws
+                IOException {
+            int numLayers = animationMetadata.size();
+
+            // Validate the layers.
+            Set<FrameSize> frameSizes = new HashSet<>();
+            Set<Boolean> interpolations = new HashSet<>();
+            for (int i = 0; i < numLayers; i++) {
+
+                StackingLoaderLayer layer = layers.get(i);
+                NativeImage image = layer.image().get();
+                Optional<AnimationMetadataSection> optionalAnimationMetadataSection = animationMetadata.get(i);
+                if (optionalAnimationMetadataSection.isPresent()) {
+                    AnimationMetadataSection animationMetadataSection = optionalAnimationMetadataSection.get();
+
+                    interpolations.add(animationMetadataSection.interpolatedFrames());
+                    frameSizes.add(animationMetadataSection.calculateFrameSize(image.getWidth(), image.getHeight()));
+                } else {
+                    frameSizes.add(new FrameSize(image.getWidth(), image.getHeight()));
+                }
+
+                if (frameSizes.size() > 1) {
+                    throw new IllegalArgumentException("All frames must have identical size.");
+                }
+
+                if (interpolations.size() > 1) {
+                    throw new IllegalArgumentException("All frames must be either interpolated or not.");
+                }
+            }
+            if (frameSizes.isEmpty()) {
+                throw new IllegalArgumentException("At least one frame must be present.");
+            }
+            FrameSize frameSize = frameSizes.iterator().next();
+            boolean interpolate = !interpolations.isEmpty() && interpolations.iterator().next();
+            return Pair.of(interpolate, frameSize);
         }
 
         @Override
@@ -123,66 +232,24 @@ public record MultiStackingSource(List<Identifier> layers, Identifier sprite) im
                         .toList();
 
                 // Validate the layers.
-                Set<FrameSize> frameSizes = new HashSet<>();
-                for (int i = 0; i < numLayers; i++) {
+                Pair<@NonNull Boolean, FrameSize> verifiedCompatibility = StackingLoader.checkAnimationCompatibility(this.layers,
+                        optionalAnimationMetadata
+                );
+                FrameSize frameSize = verifiedCompatibility.getSecond();
+                boolean interpolate = verifiedCompatibility.getFirst();
 
-                    StackingLoaderLayer layer = this.layers.get(i);
-                    NativeImage image = layer.image().get();
-                    Optional<AnimationMetadataSection> optionalAnimationMetadataSection = optionalAnimationMetadata.get(
-                            i);
-                    if (optionalAnimationMetadataSection.isPresent()) {
-                        AnimationMetadataSection animationMetadataSection = optionalAnimationMetadataSection.get();
-                        if (animationMetadataSection.interpolatedFrames()) {
-                            throw new IllegalArgumentException("Cannot process interpolated frames.");
-                        }
-                        frameSizes.add(animationMetadataSection.calculateFrameSize(
-                                image.getWidth(),
-                                image.getHeight()
-                        ));
-                    } else {
-                        frameSizes.add(new FrameSize(image.getWidth(), image.getHeight()));
-                    }
+                ResolvedAnimationFrame[][] framesByLayer = StackingLoader.resolveAnimationFrames(
+                        frameSize,
+                        this.layers,
+                        optionalAnimationMetadata
+                );
+                AnimationState[] newAnimationStates = StackingLoader.resolveConcurrentAnimationsIntoStates(framesByLayer);
 
-                    if (frameSizes.size() > 1) {
-                        throw new IllegalArgumentException("All frames must have identical size.");
-                    }
-                }
-                if (frameSizes.isEmpty()) {
-                    throw new IllegalArgumentException("At least one frame must be present.");
-                }
-                FrameSize frameSize = frameSizes.iterator().next();
-
-                ResolvedAnimationFrame[][] framesByLayer = new ResolvedAnimationFrame[numLayers][];
-                for (int layer = 0; layer < numLayers; layer++) {
-                    Optional<AnimationMetadataSection> optionalAnimation = optionalAnimationMetadata.get(layer);
-                    if (optionalAnimation.isPresent()) {
-                        AnimationMetadataSection animation = optionalAnimation.get();
-                        Optional<List<AnimationFrame>> maybeFrames = animation.frames();
-                        if (maybeFrames.isPresent()) {
-                            framesByLayer[layer] = maybeFrames.get()
-                                    .stream()
-                                    .map(af -> new ResolvedAnimationFrame(
-                                            af.index(),
-                                            af.timeOr(animation.defaultFrameTime())
-                                    ))
-                                    .toList()
-                                    .toArray(ResolvedAnimationFrame[]::new);
-                        } else {
-                            int numFrames = this.layers.get(layer).image.get().getHeight() / frameSize.height();
-                            framesByLayer[layer] = IntStream.range(0, numFrames)
-                                    .mapToObj(i -> new ResolvedAnimationFrame(i, animation.defaultFrameTime()))
-                                    .toArray(ResolvedAnimationFrame[]::new);
-                        }
-                    } else {
-                        framesByLayer[layer] = new ResolvedAnimationFrame[]{new ResolvedAnimationFrame(0, 1)};
-                    }
-                }
-
-                AnimationState[] newAnimationStates = resolveConcurrentAnimationsIntoStates(framesByLayer);
                 int numFrames = newAnimationStates.length;
+
                 int frameWidth = frameSize.width();
                 int frameHeight = frameSize.height();
-                NativeImage image = new NativeImage(frameWidth, frameHeight * numFrames, false);
+                NativeImage resultImage = new NativeImage(frameWidth, frameHeight * numFrames, false);
                 NativeImage[] layers = this.layers.stream()
                         .map(StackingLoaderLayer::image)
                         .map(Failable.asFunction(LazyLoadedImage::get))
@@ -193,16 +260,33 @@ public record MultiStackingSource(List<Identifier> layers, Identifier sprite) im
                     for (int y = 0; y < frameHeight; y++) {
                         for (int x = 0; x < frameWidth; x++) {
                             AnimationState state = newAnimationStates[finalImageIndex];
+                            AnimationState nextState = newAnimationStates[(finalImageIndex + 1) % numFrames];
                             int stackedColor = 0;
                             for (int z = 0; z < numLayers; z++) {
-                                int layerImageIndex = state.frameIndices[z];
+                                int layerFrameIndex = state.frameIndices[z];
+                                int layerNextFrameIndex = nextState.frameIndices[z];
+                                float interpolationValue = interpolate ? ((float) (state.time - state.frameStartTimes[z])) / ((float) (state.frameEndTimes[z] - state.frameStartTimes[z])) : 0;
                                 NativeImage layerImage = layers[z];
+                                int columns = layerImage.getWidth() / frameSize.width();
+
+                                int frameX = (layerFrameIndex % columns) * frameWidth;
+                                int frameY = (layerFrameIndex / columns) * frameHeight;
+                                int nextFrameX = (layerNextFrameIndex % columns) * frameWidth;
+                                int nextFrameY = (layerNextFrameIndex / columns) * frameHeight;
+
                                 stackedColor = ARGB.alphaBlend(
-                                        stackedColor,
-                                        layerImage.getPixel(x, y + layerImageIndex * frameHeight)
+                                        stackedColor, ARGB.addRgb(
+                                                ARGB.scaleRGB(
+                                                        layerImage.getPixel(frameX + x, frameY + y),
+                                                        1 - interpolationValue
+                                                ), ARGB.scaleRGB(
+                                                        layerImage.getPixel(nextFrameX + x, nextFrameY + y),
+                                                        interpolationValue
+                                                )
+                                        )
                                 );
                             }
-                            image.setPixel(x, y + finalImageIndex * frameHeight, stackedColor);
+                            resultImage.setPixel(x, y + finalImageIndex * frameHeight, stackedColor);
                         }
                     }
                 }
@@ -218,7 +302,7 @@ public record MultiStackingSource(List<Identifier> layers, Identifier sprite) im
                         Optional.of(frameWidth),
                         Optional.of(frameHeight),
                         1,
-                        false
+                        interpolate
                 );
 
                 ResourceMetadata baseMetadata = this.layers.getFirst().resource.metadata();
@@ -227,7 +311,7 @@ public record MultiStackingSource(List<Identifier> layers, Identifier sprite) im
                 return new SpriteContents(
                         this.sprite,
                         frameSize,
-                        image,
+                        resultImage,
                         Optional.of(newAnimationMetadata),
                         metaSections,
                         textureInfo

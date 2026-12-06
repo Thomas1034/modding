@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cube_column_horizontal",
   "textures": {
     "end": "verdant:block/oozing_heart_top",
-    "side": "verdant:block/oozing_heart"
+    "side": "verdant:block/oozing_heart_charge2"
   }
 }
