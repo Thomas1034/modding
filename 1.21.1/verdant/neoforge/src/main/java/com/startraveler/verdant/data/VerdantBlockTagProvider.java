@@ -528,7 +528,8 @@ public class VerdantBlockTagProvider extends RootboundBlockTagProvider {
                 BlockRegistry.VERDANT_RESIN_BRICK_SLAB.get(),
                 BlockRegistry.VERDANT_RESIN_BRICKS.get(),
                 BlockRegistry.CHISELED_VERDANT_RESIN_BRICKS.get(),
-                BlockRegistry.VERDANT_RESIN_BLOCK.get()
+                BlockRegistry.VERDANT_RESIN_BLOCK.get(),
+                BlockRegistry.BALSAM_BLOCK.get()
         );
 
 

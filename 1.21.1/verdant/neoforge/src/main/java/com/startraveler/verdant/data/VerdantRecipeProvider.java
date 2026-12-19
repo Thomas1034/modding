@@ -1173,6 +1173,21 @@ public class VerdantRecipeProvider extends RecipeProvider {
                 BlockRegistry.VERDANT_RESIN_CLUMP.get(),
                 9
         );
+        shaped(
+                List.of("ggg", "ggg", "ggg"),
+                List.of('g'),
+                List.of(BlockRegistry.BALSAM_CLUMP.get()),
+                RecipeCategory.BUILDING_BLOCKS,
+                BlockRegistry.BALSAM_BLOCK.get(),
+                1
+        );
+        shapeless(
+                RecipeCategory.MISC,
+                BlockRegistry.BALSAM_BLOCK.get(),
+                1,
+                BlockRegistry.BALSAM_CLUMP.get(),
+                9
+        );
 
         smeltingResultFromBase(BlockRegistry.VERDANT_RESIN_BLOCK.get(), BlockRegistry.SAP_BLOCK.get());
         smeltingResultFromBase(BlockRegistry.VERDANT_RESIN_CLUMP.get(), ItemRegistry.SAP_GLOB.get());

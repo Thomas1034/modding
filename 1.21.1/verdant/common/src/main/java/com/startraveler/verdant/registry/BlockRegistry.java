@@ -193,6 +193,7 @@ public class BlockRegistry {
     public static final RegistryObject<Block, Block> VERDANT_RESIN_BRICK_WALL;
     public static final RegistryObject<Block, Block> CHISELED_VERDANT_RESIN_BRICKS;
     public static final RegistryObject<Block, Block> VERDANT_RESIN_BLOCK;
+    public static final RegistryObject<Block, Block> BALSAM_BLOCK;
     public static final RegistryObject<Block, Block> BRAMBLE_FRAME;
     public static final RegistryObject<Block, Block> BRAMBLE_HEAD;
     public static final RegistryObject<Block, Block> BRAMBLE_WALL_HEAD;
@@ -1169,6 +1170,15 @@ public class BlockRegistry {
                         Blocks.RESIN_BLOCK,
                         "verdant_resin_block"
                 ).lightLevel(_ -> 2)
+                        .mapColor(MapColor.COLOR_LIGHT_GREEN))
+        );
+
+        BALSAM_BLOCK = registerBlockWithItem(
+                "balsam_block",
+                () -> Services.RESIN_BLOCK_PROVIDER.getResinBlock(properties(
+                        Blocks.RESIN_BLOCK,
+                        "balsam_block"
+                ).lightLevel(_ -> 6)
                         .mapColor(MapColor.COLOR_LIGHT_GREEN))
         );
 

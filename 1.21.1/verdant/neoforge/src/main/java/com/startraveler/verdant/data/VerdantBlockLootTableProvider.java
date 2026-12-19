@@ -515,6 +515,7 @@ public class VerdantBlockLootTableProvider extends BlockLootSubProvider {
                 BlockRegistry.BALSAM_CLUMP.get(),
                 this.createMultifaceBlockDrops(BlockRegistry.BALSAM_CLUMP.get())
         );
+        this.dropSelf(BlockRegistry.BALSAM_BLOCK.get());
         this.dropSelf(BlockRegistry.VERDANT_RESIN_BLOCK.get());
         this.dropSelf(BlockRegistry.VERDANT_RESIN_BRICKS.get());
         this.dropSelf(BlockRegistry.CHISELED_VERDANT_RESIN_BRICKS.get());

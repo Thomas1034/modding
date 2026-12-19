@@ -946,6 +946,7 @@ public class VerdantModelProvider extends ModelProvider {
 
         blockModels.createNonTemplateModelBlock(BlockRegistry.SAP_BLOCK.get());
         simpleBlockWithItem(BlockRegistry.VERDANT_RESIN_BLOCK.get());
+        simpleBlockWithItem(BlockRegistry.BALSAM_BLOCK.get());
         blockModels.createNonTemplateModelBlock(BlockRegistry.BRAMBLE_FRAME.get());
 
 

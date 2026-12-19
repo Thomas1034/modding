@@ -88,6 +88,7 @@ public class CreativeModeTabRegistry {
                         output.accept(BlockRegistry.VERDANT_RESIN_BRICK_SLAB.get());
                         output.accept(BlockRegistry.VERDANT_RESIN_BRICK_STAIRS.get());
                         output.accept(BlockRegistry.VERDANT_RESIN_BRICK_WALL.get());
+                        output.accept(BlockRegistry.BALSAM_BLOCK.get());
                         output.accept(ItemRegistry.SAP_TORCH.get());
                         output.accept(BlockRegistry.SAP_LANTERN.get());
                         output.accept(BlockRegistry.IMBUED_HEARTWOOD_LOG.get());

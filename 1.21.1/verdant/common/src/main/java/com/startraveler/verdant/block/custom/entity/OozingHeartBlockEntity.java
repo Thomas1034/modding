@@ -43,8 +43,8 @@ public class OozingHeartBlockEntity extends BlockEntity implements Spawner {
     protected static final int OOZE_FISSURE_MAX_NEARBY_ENTITIES = 6;
     protected static final int OOZE_FISSURE_REQUIRED_PLAYER_RANGE = 8;
     protected static final int OOZE_FISSURE_SPAWN_RANGE = 8;
-    protected static final int TIME_TO_REGAIN_CHARGE = 30;
-    protected static final int TIME_TO_REGAIN_CHARGE_IF_NOT_NATURAL = 60;
+    protected static final int TIME_TO_REGAIN_CHARGE = 300;
+    protected static final int TIME_TO_REGAIN_CHARGE_IF_NOT_NATURAL = 600;
     private static final float BALSAM_CHANCE = 1f / 8f;
     protected final BaseSpawner spawner = new BaseSpawner() {
         @Override

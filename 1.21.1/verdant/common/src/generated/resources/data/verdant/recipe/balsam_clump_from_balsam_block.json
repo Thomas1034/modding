@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "verdant:balsam_clump",
+  "ingredients": [
+    "verdant:balsam_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "verdant:balsam_clump"
+  }
+}
