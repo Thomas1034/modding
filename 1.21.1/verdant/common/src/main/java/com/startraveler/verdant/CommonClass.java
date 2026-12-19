@@ -74,16 +74,15 @@ Incense; crafted out of balsam and blaze rod, right click to light/extinguish, s
 
 Changes:
 - Updated to 26.1
-- Imbued Verdant Heartwood now cycles its texture three times as fast.
-- Verdant Conduits have an updated texture.
+- New textures all around, for the most part.
 - Max age strangler vine sides can now stand unsupported, acting as a sort of vertical slab.
 - Leafy strangler vines now drop ordinary strangler vine loot.
 - Verdant rooted ground now causes compostable items (plus a few others, like sticks) to despawn quicker.
 - Strangler vines now do not grow on heartwood logs.
-- Renamed Heart Fragment to Burl, and retextured related items.
+- Renamed Heart Fragment to Burl.
 
 Features Added:
-- Tentative new sprite source.
+- Balsam clump.
 
 Bugs Fixed:
 - Fixed a long-standing glitch where leafy strangler vines wouldn't grow leaves around them when they mature.

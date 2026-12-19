@@ -162,6 +162,7 @@ public class CreativeModeTabRegistry {
                         output.accept(ItemRegistry.SAP_GLOB.get());
                         output.accept(BlockRegistry.VERDANT_RESIN_CLUMP.get());
                         output.accept(ItemRegistry.VERDANT_RESIN_BRICK.get());
+                        output.accept(BlockRegistry.BALSAM_CLUMP.get());
                         output.accept(ItemRegistry.BALSAM.get());
                         output.accept(ItemRegistry.BALM.get());
                         output.accept(ItemRegistry.BURL.get());
