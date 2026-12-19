@@ -1,11 +1,13 @@
 package com.startraveler.verdant.data;
 
+import com.google.common.collect.Lists;
 import com.google.common.collect.Streams;
 import com.mojang.math.Quadrant;
 import com.startraveler.verdant.Constants;
 import com.startraveler.verdant.block.custom.*;
 import com.startraveler.verdant.client.renderer.VerdantConduitRenderer;
 import com.startraveler.verdant.client.renderer.VerdantConduitSpecialRenderer;
+import com.startraveler.verdant.client.sprites.CartesianStackingSource;
 import com.startraveler.verdant.data.definitions.*;
 import com.startraveler.verdant.registry.ArmorMaterialRegistry;
 import com.startraveler.verdant.registry.BlockRegistry;
@@ -15,7 +17,6 @@ import com.startraveler.verdant.util.Util;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.client.color.item.Constant;
-import net.minecraft.client.color.item.CustomModelDataSource;
 import net.minecraft.client.color.item.GrassColorSource;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -40,16 +41,12 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
-import org.apache.commons.lang3.function.TriFunction;
 import org.apache.commons.lang3.mutable.Mutable;
 import org.apache.commons.lang3.mutable.MutableObject;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -57,15 +54,14 @@ import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 public class VerdantModelProvider extends ModelProvider {
-
-    public static final String[] VERDANT_OVERLAYS = Arrays.stream(new String[]{"default",
+    public static final List<Identifier> VERDANT_GROUND_OVERLAYS = Arrays.stream(new String[]{"default",
             "thick",
             "thin",
             "thin2",
             "very_thin",
             "very_thin_mixed",
             "wilted",
-            "wilted_thin"}).map(str -> "overlay_" + str).toArray(String[]::new);
+            "wilted_thin"}).map(str -> "block/ground/overlay/" + str).map(Constants::id).toList();
 
     private BlockModelGenerators blockModels;
     private ItemModelGenerators itemModels;
@@ -305,6 +301,17 @@ public class VerdantModelProvider extends ModelProvider {
         );
     }
 
+    public static List<Identifier> formCartesianGenerationResults(Block base, List<Identifier> layers) {
+        List<List<Identifier>> layerOptions = new ArrayList<>();
+        layerOptions.add(List.of(TextureMapping.getBlockTexture(base).sprite()));
+        Collections.addAll(layerOptions, layers);
+        return VerdantModelProvider.formCartesianGenerationResults(layerOptions);
+    }
+
+    public static List<Identifier> formCartesianGenerationResults(List<List<Identifier>> layerOptions) {
+        return Lists.cartesianProduct(layerOptions).stream().map(CartesianStackingSource::name).toList();
+    }
+
     public MultiPartGenerator createHugeAloeBlock(Block block, BiFunction<Integer, Integer, TexturedModel.Provider> model) {
 
         MultiPartGenerator generator = MultiPartGenerator.multiPart(block);
@@ -474,21 +481,6 @@ public class VerdantModelProvider extends ModelProvider {
         return generator;
     }
 
-    protected MultiVariant createRotatedTopOverlaidBlock(Block block, Function<String, TexturedModel.Provider> model, String[] overlays, String modelSuffix) {
-        Variant[] variants = new Variant[4 * overlays.length];
-        for (int o = 0; o < overlays.length; o++) {
-            String overlay = overlays[o];
-            Identifier modelLocation = model.apply(overlay).createWithSuffix(
-                    block,
-                    (overlays.length == 1 || overlay.equals("default") || overlay.equals("overlay_default") ? "" : "_" + overlay) + modelSuffix,
-                    blockModels.modelOutput
-            );
-            for (int j = 0; j < 4; j++) {
-                variants[o * 4 + j] = new Variant(modelLocation).with(VariantMutator.Y_ROT.withValue(Quadrant.values()[j]));
-            }
-        }
-        return BlockModelGenerators.variants(variants);
-    }
 
     protected MultiVariantGenerator createOverlaidBlock(Block block, Function<String, TexturedModel.Provider> model, String[] overlays) {
         Variant[] variants = new Variant[overlays.length];
@@ -506,22 +498,93 @@ public class VerdantModelProvider extends ModelProvider {
         return MultiVariantGenerator.dispatch(block, BlockModelGenerators.variants(variants));
     }
 
-    protected MultiVariantGenerator createTumbledOverlaidBlock(Block block, Function<String, TexturedModel.Provider> model, String[] overlays) {
-        Variant[] variants = new Variant[4 * 4 * overlays.length];
-        for (int o = 0; o < overlays.length; o++) {
-            String overlay = overlays[o];
-            String trimmedOverlay = overlay.substring(overlay.lastIndexOf('/') + 1);
-            Identifier modelLocation = model.apply(overlay).createWithSuffix(
-                    block,
-                    (overlays.length == 1 || trimmedOverlay.equals("default") || trimmedOverlay.equals("overlay_default")) ? "" : "_" + trimmedOverlay,
-                    blockModels.modelOutput
+    protected MultiVariant createVariantGrassBlock(Block block, List<Identifier> textures, String modelSuffix, MutableObject<Identifier> hackySolutionDoNotCopyForExtractingIdentifier) {
+        Function<Identifier, Function<Block, TextureMapping>> textureMappingProvider = (Identifier identifier) -> (Block b) -> new TextureMapping().put(TextureSlot.PARTICLE,
+                        new Material(identifier)
+                )
+                .put(VerdantTextureSlot.BASE, new Material(identifier))
+                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(b, "_top" + modelSuffix))
+                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(b, "_side" + modelSuffix));
+
+        Variant[] variants = new Variant[4 * textures.size()];
+        for (int o = 0; o < textures.size(); o++) {
+            Identifier texture = textures.get(o);
+            String suffix = "_" + texture.toDebugFileName() + modelSuffix;
+            TexturedModel.Provider grass_block = TexturedModel.createDefault(
+                    textureMappingProvider.apply(texture),
+                    VerdantModelTemplates.GRASS_BLOCK
             );
+            Identifier modelLocation = grass_block.createWithSuffix(block, suffix, blockModels.modelOutput);
+            if (hackySolutionDoNotCopyForExtractingIdentifier.get() == null) {
+                hackySolutionDoNotCopyForExtractingIdentifier.setValue(modelLocation);
+            }
+            for (int j = 0; j < 4; j++) {
+                variants[o * 4 + j] = new Variant(modelLocation).with(VariantMutator.Y_ROT.withValue(Quadrant.values()[j]));
+            }
+        }
+        return BlockModelGenerators.variants(variants);
+    }
+
+    protected MultiVariantGenerator createTumbledVariantCube(Block block, List<Identifier> textures, MutableObject<Identifier> hackySolutionDoNotCopyForExtractingIdentifier) {
+
+        Function<Identifier, Function<Block, TextureMapping>> textureMappingProvider = (Identifier all) -> (Block _) -> new TextureMapping().put(TextureSlot.ALL,
+                new Material(all)
+        );
+
+        Variant[] variants = new Variant[4 * 4 * textures.size() * 2];
+        for (int o = 0; o < textures.size(); o++) {
+            Identifier texture = textures.get(o);
+            String suffix = "_" + texture.toDebugFileName();
+            TexturedModel.Provider cube = TexturedModel.createDefault(
+                    textureMappingProvider.apply(texture),
+                    ModelTemplates.CUBE_ALL
+            );
+            TexturedModel.Provider cube_mirrored = TexturedModel.createDefault(
+                    textureMappingProvider.apply(texture),
+                    ModelTemplates.CUBE_MIRRORED_ALL
+            );
+            Identifier modelLocation = cube.createWithSuffix(block, suffix, blockModels.modelOutput);
+            if (hackySolutionDoNotCopyForExtractingIdentifier.get() == null) {
+                hackySolutionDoNotCopyForExtractingIdentifier.setValue(modelLocation);
+            }
+            Identifier modelLocationMirrored = cube_mirrored.createWithSuffix(block, suffix, blockModels.modelOutput);
             for (int i = 0; i < 4; i++) {
                 for (int j = 0; j < 4; j++) {
-                    variants[o * 16 + i * 4 + j] = new Variant(modelLocation).with(VariantMutator.X_ROT.withValue(
-                            Quadrant.values()[i])).with(VariantMutator.Y_ROT.withValue(Quadrant.values()[j]));
+                    int idx = 2 * (o * 16 + i * 4 + j);
+                    variants[idx] = new Variant(modelLocation).with(VariantMutator.X_ROT.withValue(Quadrant.values()[i]))
+                            .with(VariantMutator.Y_ROT.withValue(Quadrant.values()[j]));
+                    variants[idx + 1] = new Variant(modelLocationMirrored).with(VariantMutator.X_ROT.withValue(Quadrant.values()[i]))
+                            .with(VariantMutator.Y_ROT.withValue(Quadrant.values()[j]));
                 }
             }
+        }
+        return MultiVariantGenerator.dispatch(block, BlockModelGenerators.variants(variants));
+    }
+
+
+    @SuppressWarnings("ForLoopReplaceableByForEach")
+    protected MultiVariantGenerator createVariantCube(Block block, List<Identifier> textures, MutableObject<Identifier> hackySolutionDoNotCopyForExtractingIdentifier) {
+
+        Function<Identifier, Function<Block, TextureMapping>> textureMappingProvider = (Identifier all) -> (Block _) -> new TextureMapping().put(TextureSlot.ALL,
+                new Material(all)
+        );
+
+        Variant[] variants = new Variant[textures.size()];
+        for (int o = 0; o < textures.size(); o++) {
+            Identifier texture = textures.get(o);
+            String suffix = "_" + texture.toDebugFileName();
+            TexturedModel.Provider cube = TexturedModel.createDefault(
+                    textureMappingProvider.apply(texture),
+                    ModelTemplates.CUBE_ALL
+            );
+            Identifier modelLocation = cube.createWithSuffix(block, suffix, blockModels.modelOutput);
+            if (hackySolutionDoNotCopyForExtractingIdentifier.get() == null) {
+                hackySolutionDoNotCopyForExtractingIdentifier.setValue(modelLocation);
+            }
+
+            int idx = 0;
+            variants[idx] = new Variant(modelLocation);
+
         }
         return MultiVariantGenerator.dispatch(block, BlockModelGenerators.variants(variants));
     }
@@ -557,61 +620,56 @@ public class VerdantModelProvider extends ModelProvider {
                         ))))));
     }
 
-
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
 
         this.blockModels = blockModels;
         this.itemModels = itemModels;
 
-        blockModels.createHorizontallyRotatedBlock(
-                BlockRegistry.BOOM_BOX.get(), TexturedModel.ORIENTABLE
-        );
-        blockModels.createHorizontallyRotatedBlock(
-                BlockRegistry.TEST_CLOCK.get(), TexturedModel.ORIENTABLE
-        );
+        blockModels.createHorizontallyRotatedBlock(BlockRegistry.BOOM_BOX.get(), TexturedModel.ORIENTABLE);
+        blockModels.createHorizontallyRotatedBlock(BlockRegistry.TEST_CLOCK.get(), TexturedModel.ORIENTABLE);
 
         simpleBlockWithItem(BlockRegistry.OVERGROWN_SPAWNER.get());
 
         fishTrapWithItem(BlockRegistry.FISH_TRAP.get());
         tumbledBlockWithItem(BlockRegistry.ANTIGORITE.get());
         tumbledBlockWithItem(BlockRegistry.ROTTEN_WOOD.get());
-        tumbledOverlaidBlockWithItem(BlockRegistry.VERDANT_ROOTED_DIRT.get(), Blocks.DIRT, -1, VERDANT_OVERLAYS);
-        rotatedTopOverlaidBlockWithItem(
+        tumbledVariantBlockWithItem(
+                BlockRegistry.VERDANT_ROOTED_DIRT.get(),
+                formCartesianGenerationResults(Blocks.DIRT, VERDANT_GROUND_OVERLAYS)
+        );
+        variantGrassBlock(
                 BlockRegistry.VERDANT_GRASS_DIRT.get(),
-                Blocks.DIRT,
-                "verdant_grass",
                 -12012264,
-                VERDANT_OVERLAYS
+                formCartesianGenerationResults(Blocks.DIRT, VERDANT_GROUND_OVERLAYS)
         );
-        tumbledOverlaidBlockWithItem(BlockRegistry.VERDANT_ROOTED_MUD.get(), Blocks.MUD, -1, VERDANT_OVERLAYS);
-        rotatedTopOverlaidBlockWithItem(
+        tumbledVariantBlockWithItem(
+                BlockRegistry.VERDANT_ROOTED_MUD.get(),
+                formCartesianGenerationResults(Blocks.MUD, VERDANT_GROUND_OVERLAYS)
+        );
+        variantGrassBlock(
                 BlockRegistry.VERDANT_GRASS_MUD.get(),
-                Blocks.MUD,
-                "verdant_grass",
                 -12012264,
-                VERDANT_OVERLAYS
+                formCartesianGenerationResults(Blocks.MUD, VERDANT_GROUND_OVERLAYS)
         );
-        tumbledOverlaidBlockWithItem(BlockRegistry.VERDANT_ROOTED_CLAY.get(), Blocks.CLAY, -1, VERDANT_OVERLAYS);
-        rotatedTopOverlaidBlockWithItem(
+        tumbledVariantBlockWithItem(
+                BlockRegistry.VERDANT_ROOTED_CLAY.get(),
+                formCartesianGenerationResults(Blocks.CLAY, VERDANT_GROUND_OVERLAYS)
+        );
+        variantGrassBlock(
                 BlockRegistry.VERDANT_GRASS_CLAY.get(),
-                Blocks.CLAY,
-                "verdant_grass",
                 -12012264,
-                VERDANT_OVERLAYS
+                formCartesianGenerationResults(Blocks.CLAY, VERDANT_GROUND_OVERLAYS)
         );
-        tumbledOverlaidBlockWithItem(
+        tumbledVariantBlockWithItem(
                 BlockRegistry.VERDANT_ROOTED_GRUS.get(),
-                BlockRegistry.GRUS.get(),
-                -1,
-                VERDANT_OVERLAYS
+                formCartesianGenerationResults(BlockRegistry.GRUS.get(), VERDANT_GROUND_OVERLAYS)
         );
-        rotatedTopOverlaidBlockWithItem(
+        variantGrassBlock(
                 BlockRegistry.VERDANT_GRASS_GRUS.get(),
-                BlockRegistry.GRUS.get(),
-                "verdant_grass",
                 -12012264,
-                VERDANT_OVERLAYS
+                formCartesianGenerationResults(BlockRegistry.GRUS.get(), VERDANT_GROUND_OVERLAYS)
+
         );
         tumbledBlockWithItem(BlockRegistry.PACKED_GRAVEL.get());
         tumbledBlockWithItem(BlockRegistry.FUSED_GRAVEL.get());
@@ -629,36 +687,94 @@ public class VerdantModelProvider extends ModelProvider {
                 -12012264,
                 "poison_ivy_overlay"
         );
-        overlaidBlockWithItem(BlockRegistry.DIRT_COAL_ORE.get(), Blocks.DIRT, -1, "coal_ore_overlay");
-        overlaidBlockWithItem(BlockRegistry.DIRT_COPPER_ORE.get(), Blocks.DIRT, -1, "copper_ore_overlay");
-        overlaidBlockWithItem(BlockRegistry.DIRT_IRON_ORE.get(), Blocks.DIRT, -1, "iron_ore_overlay");
-        overlaidBlockWithItem(BlockRegistry.DIRT_GOLD_ORE.get(), Blocks.DIRT, -1, "gold_ore_overlay");
-        overlaidBlockWithItem(BlockRegistry.DIRT_LAPIS_ORE.get(), Blocks.DIRT, -1, "lapis_ore_overlay");
-        overlaidBlockWithItem(BlockRegistry.DIRT_REDSTONE_ORE.get(), Blocks.DIRT, -1, "redstone_ore_overlay");
-        overlaidBlockWithItem(BlockRegistry.DIRT_EMERALD_ORE.get(), Blocks.DIRT, -1, "emerald_ore_overlay");
-        overlaidBlockWithItem(BlockRegistry.DIRT_DIAMOND_ORE.get(), Blocks.DIRT, -1, "diamond_ore_overlay");
-        overlaidBlockWithItem(BlockRegistry.GRUS_COAL_ORE.get(), BlockRegistry.GRUS.get(), -1, "coal_ore_overlay");
-        overlaidBlockWithItem(BlockRegistry.GRUS_COPPER_ORE.get(), BlockRegistry.GRUS.get(), -1, "copper_ore_overlay");
-        overlaidBlockWithItem(BlockRegistry.GRUS_IRON_ORE.get(), BlockRegistry.GRUS.get(), -1, "iron_ore_overlay");
-        overlaidBlockWithItem(BlockRegistry.GRUS_GOLD_ORE.get(), BlockRegistry.GRUS.get(), -1, "gold_ore_overlay");
-        overlaidBlockWithItem(BlockRegistry.GRUS_LAPIS_ORE.get(), BlockRegistry.GRUS.get(), -1, "lapis_ore_overlay");
+        overlaidBlockWithItem(
+                BlockRegistry.DIRT_COAL_ORE.get(),
+                formCartesianGenerationResults(Blocks.DIRT, List.of(Constants.id("block/coal_ore_overlay")))
+        );
+        overlaidBlockWithItem(
+                BlockRegistry.DIRT_COPPER_ORE.get(),
+                formCartesianGenerationResults(Blocks.DIRT, List.of(Constants.id("block/copper_ore_overlay")))
+        );
+        overlaidBlockWithItem(
+                BlockRegistry.DIRT_IRON_ORE.get(),
+                formCartesianGenerationResults(Blocks.DIRT, List.of(Constants.id("block/iron_ore_overlay")))
+        );
+        overlaidBlockWithItem(
+                BlockRegistry.DIRT_GOLD_ORE.get(),
+                formCartesianGenerationResults(Blocks.DIRT, List.of(Constants.id("block/gold_ore_overlay")))
+        );
+        overlaidBlockWithItem(
+                BlockRegistry.DIRT_LAPIS_ORE.get(),
+                formCartesianGenerationResults(Blocks.DIRT, List.of(Constants.id("block/lapis_ore_overlay")))
+        );
+        overlaidBlockWithItem(
+                BlockRegistry.DIRT_REDSTONE_ORE.get(),
+                formCartesianGenerationResults(Blocks.DIRT, List.of(Constants.id("block/redstone_ore_overlay")))
+        );
+        overlaidBlockWithItem(
+                BlockRegistry.DIRT_EMERALD_ORE.get(),
+                formCartesianGenerationResults(Blocks.DIRT, List.of(Constants.id("block/emerald_ore_overlay")))
+        );
+        overlaidBlockWithItem(
+                BlockRegistry.DIRT_DIAMOND_ORE.get(),
+                formCartesianGenerationResults(Blocks.DIRT, List.of(Constants.id("block/diamond_ore_overlay")))
+        );
+
+        overlaidBlockWithItem(
+                BlockRegistry.GRUS_COAL_ORE.get(),
+                formCartesianGenerationResults(
+                        BlockRegistry.GRUS.get(),
+                        List.of(Constants.id("block/coal_ore_overlay"))
+                )
+        );
+        overlaidBlockWithItem(
+                BlockRegistry.GRUS_COPPER_ORE.get(),
+                formCartesianGenerationResults(
+                        BlockRegistry.GRUS.get(),
+                        List.of(Constants.id("block/copper_ore_overlay"))
+                )
+        );
+        overlaidBlockWithItem(
+                BlockRegistry.GRUS_IRON_ORE.get(),
+                formCartesianGenerationResults(
+                        BlockRegistry.GRUS.get(),
+                        List.of(Constants.id("block/iron_ore_overlay"))
+                )
+        );
+        overlaidBlockWithItem(
+                BlockRegistry.GRUS_GOLD_ORE.get(),
+                formCartesianGenerationResults(
+                        BlockRegistry.GRUS.get(),
+                        List.of(Constants.id("block/gold_ore_overlay"))
+                )
+        );
+        overlaidBlockWithItem(
+                BlockRegistry.GRUS_LAPIS_ORE.get(),
+                formCartesianGenerationResults(
+                        BlockRegistry.GRUS.get(),
+                        List.of(Constants.id("block/lapis_ore_overlay"))
+                )
+        );
         overlaidBlockWithItem(
                 BlockRegistry.GRUS_REDSTONE_ORE.get(),
-                BlockRegistry.GRUS.get(),
-                -1,
-                "redstone_ore_overlay"
+                formCartesianGenerationResults(
+                        BlockRegistry.GRUS.get(),
+                        List.of(Constants.id("block/redstone_ore_overlay"))
+                )
         );
         overlaidBlockWithItem(
                 BlockRegistry.GRUS_EMERALD_ORE.get(),
-                BlockRegistry.GRUS.get(),
-                -1,
-                "emerald_ore_overlay"
+                formCartesianGenerationResults(
+                        BlockRegistry.GRUS.get(),
+                        List.of(Constants.id("block/emerald_ore_overlay"))
+                )
         );
         overlaidBlockWithItem(
                 BlockRegistry.GRUS_DIAMOND_ORE.get(),
-                BlockRegistry.GRUS.get(),
-                -1,
-                "diamond_ore_overlay"
+                formCartesianGenerationResults(
+                        BlockRegistry.GRUS.get(),
+                        List.of(Constants.id("block/diamond_ore_overlay"))
+                )
         );
 
         createCrossBlock(BlockRegistry.POISON_IVY.get(), BlockModelGenerators.PlantType.NOT_TINTED);
@@ -855,6 +971,11 @@ public class VerdantModelProvider extends ModelProvider {
         skullBlock(BlockRegistry.BRAMBLE_HEAD.get());
 
         oozingHeart(BlockRegistry.OOZING_HEART.get());
+        blockModels.createMultiface(
+                BlockRegistry.VERDANT_RESIN_CLUMP.get(),
+                BlockRegistry.VERDANT_RESIN_CLUMP.get().asItem()
+        );
+        blockModels.createMultiface(BlockRegistry.BALSAM_CLUMP.get(), BlockRegistry.BALSAM_CLUMP.get().asItem());
 
         blockModels.createNormalTorch(BlockRegistry.SAP_TORCH.get(), BlockRegistry.SAP_WALL_TORCH.get());
         blockModels.createLantern(BlockRegistry.SAP_LANTERN.get());
@@ -893,7 +1014,7 @@ public class VerdantModelProvider extends ModelProvider {
         basicItem(BlockRegistry.GOLDEN_TRAP.get().asItem());
         basicItem(ItemRegistry.ROTTEN_COMPOST.get());
         basicItem(ItemRegistry.HEART_OF_THE_FOREST.get());
-        basicItem(ItemRegistry.HEART_FRAGMENT.get());
+        basicItem(ItemRegistry.BURL.get());
         basicItem(ItemRegistry.POISON_ARROW.get());
         basicItem(ItemRegistry.BITTER_CASSAVA.get());
         basicItem(ItemRegistry.CASSAVA.get());
@@ -1055,7 +1176,6 @@ public class VerdantModelProvider extends ModelProvider {
         basicItem(ItemRegistry.BALM.get());
 
         basicItem(ItemRegistry.OOZE_BUCKET.get());
-        basicItem(ItemRegistry.VERDANT_RESIN_CLUMP.get());
 
         handheldItem(ItemRegistry.EARTHMOVER.get());
         handheldItem(ItemRegistry.COPPER_MACHETE.get());
@@ -1213,33 +1333,6 @@ public class VerdantModelProvider extends ModelProvider {
         blockModels.blockStateOutput.accept(createTumbledBlock(block, model.create(block, blockModels.modelOutput)));
     }
 
-    @SuppressWarnings("SameParameterValue")
-    protected void tumbledOverlaidBlockWithItem(Block block, Block base, int tint, String... overlays) {
-        BiFunction<String, Block, TexturedModel.Provider> baseModel = VerdantTexturedModel.OVERLAID_CUBE;
-
-        Function<String, TexturedModel.Provider> model = (lambdaOverlay) -> baseModel.apply(lambdaOverlay, base);
-
-        blockModels.blockStateOutput.accept(createTumbledOverlaidBlock(block, model, overlays));
-
-        Identifier identifier = model.apply(overlays.length > 0 ? overlays[0] : "default_overlay")
-                .createWithSuffix(block, "_item", this.blockModels.modelOutput);
-        this.blockModels.registerSimpleTintedItemModel(block, identifier, new CustomModelDataSource(0, tint));
-    }
-
-    @SuppressWarnings("SameParameterValue")
-    protected void overlaidBlockWithItem(Block block, Block base, int tint, String... overlays) {
-        BiFunction<String, Block, TexturedModel.Provider> baseModel = VerdantTexturedModel.OVERLAID_CUBE;
-
-        Function<String, TexturedModel.Provider> model = (lambdaOverlay) -> baseModel.apply(lambdaOverlay, base);
-
-        this.blockModels.blockStateOutput.accept(createOverlaidBlock(block, model, overlays));
-
-
-        Identifier identifier = model.apply(overlays.length > 0 ? overlays[0] : "default_overlay")
-                .createWithSuffix(block, "_item", this.blockModels.modelOutput);
-        this.blockModels.registerSimpleTintedItemModel(block, identifier, ItemModelUtils.constantTint(tint));
-    }
-
     public void createTintedOverlaidLeaves(Block block, Block base, int tint, String... overlays) {
         BiFunction<String, Block, TexturedModel.Provider> baseModel = VerdantTexturedModel.OVERLAID_CUBE;
 
@@ -1325,7 +1418,6 @@ public class VerdantModelProvider extends ModelProvider {
         ));
     }
 
-
     private void oozingHeart(Block block) {
         var dispatch = PropertyDispatch.initial(
                 OozingHeartBlock.ATTACHED,
@@ -1334,68 +1426,53 @@ public class VerdantModelProvider extends ModelProvider {
         );
         TextureMapping unattachedTextures = VerdantTextureMapping.oozingHeart(block, false, 0);
 
-        MultiVariant unattachedVertical = BlockModelGenerators.plainVariant(
-                ModelTemplates.CUBE_COLUMN.createWithSuffix(
-                        block,
-                        "_unattached",
-                        unattachedTextures,
-                        blockModels.modelOutput
-                )
-        );
-        MultiVariant unattachedHorizontal = BlockModelGenerators.plainVariant(
-                ModelTemplates.CUBE_COLUMN_HORIZONTAL.createWithSuffix(
-                        block,
-                        "_horizontal_unattached",
-                        unattachedTextures,
-                        blockModels.modelOutput
-                )
-        );
+        MultiVariant unattachedVertical = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_COLUMN.createWithSuffix(block,
+                "_unattached",
+                unattachedTextures,
+                blockModels.modelOutput
+        ));
+        MultiVariant unattachedHorizontal = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_COLUMN_HORIZONTAL.createWithSuffix(block,
+                "_horizontal_unattached",
+                unattachedTextures,
+                blockModels.modelOutput
+        ));
 
         for (int charge = 0; charge <= 8; charge++) {
             dispatch.select(false, charge, Direction.Axis.Y, unattachedVertical);
             dispatch.select(false, charge, Direction.Axis.Z, unattachedHorizontal.with(BlockModelGenerators.X_ROT_90));
             dispatch.select(
-                    false, charge, Direction.Axis.X, unattachedHorizontal
-                            .with(BlockModelGenerators.X_ROT_90)
-                            .with(BlockModelGenerators.Y_ROT_90)
+                    false,
+                    charge,
+                    Direction.Axis.X,
+                    unattachedHorizontal.with(BlockModelGenerators.X_ROT_90).with(BlockModelGenerators.Y_ROT_90)
             );
-            String suffix = "_" + charge;
-            TextureMapping attachedTextures = VerdantTextureMapping.oozingHeart(block, false, charge);
+            String suffix = "_charge" + charge;
+            TextureMapping attachedTextures = VerdantTextureMapping.oozingHeart(block, true, charge);
 
-            MultiVariant attachedVertical = BlockModelGenerators.plainVariant(
-                    ModelTemplates.CUBE_COLUMN.createWithSuffix(
-                            block,
-                            suffix,
-                            attachedTextures,
-                            blockModels.modelOutput
-                    )
-            );
-            MultiVariant attachedHorizontal = BlockModelGenerators.plainVariant(
-                    ModelTemplates.CUBE_COLUMN_HORIZONTAL.createWithSuffix(
-                            block,
-                            "_horizontal" + suffix,
-                            attachedTextures,
-                            blockModels.modelOutput
-                    )
-            );
+            MultiVariant attachedVertical = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_COLUMN.createWithSuffix(block,
+                    suffix,
+                    attachedTextures,
+                    blockModels.modelOutput
+            ));
+            MultiVariant attachedHorizontal = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_COLUMN_HORIZONTAL.createWithSuffix(block,
+                    suffix,
+                    attachedTextures,
+                    blockModels.modelOutput
+            ));
 
             dispatch.select(true, charge, Direction.Axis.Y, attachedVertical);
             dispatch.select(true, charge, Direction.Axis.Z, attachedHorizontal.with(BlockModelGenerators.X_ROT_90));
             dispatch.select(
-                    true, charge, Direction.Axis.X, attachedHorizontal
-                            .with(BlockModelGenerators.X_ROT_90)
-                            .with(BlockModelGenerators.Y_ROT_90)
+                    true,
+                    charge,
+                    Direction.Axis.X,
+                    attachedHorizontal.with(BlockModelGenerators.X_ROT_90).with(BlockModelGenerators.Y_ROT_90)
             );
         }
 
-        blockModels.blockStateOutput.accept(
-                MultiVariantGenerator.dispatch(block).with(dispatch)
-        );
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(dispatch));
 
-        blockModels.registerSimpleItemModel(
-                block,
-                ModelLocationUtils.getModelLocation(block, "_unattached")
-        );
+        blockModels.registerSimpleItemModel(block, ModelLocationUtils.getModelLocation(block, "_unattached"));
     }
 
     protected void blastingBunch(Block block) {
@@ -1421,31 +1498,67 @@ public class VerdantModelProvider extends ModelProvider {
         ));
     }
 
+
     @SuppressWarnings("SameParameterValue")
-    protected void rotatedTopOverlaidBlockWithItem(Block block, Block base, String topOverlay, int tint, @NotNull String[] overlays) {
-        TriFunction<String, String, Block, TexturedModel.Provider> baseModel = VerdantTexturedModel.TOP_OVERLAID_CUBE;
+    protected void tumbledVariantBlockWithItem(Block block, List<Identifier> textures) {
+        MutableObject<Identifier> hackySolutionDoNotCopyForExtractingIdentifier = new MutableObject<>(null);
+        blockModels.blockStateOutput.accept(createTumbledVariantCube(
+                block,
+                textures,
+                hackySolutionDoNotCopyForExtractingIdentifier
+        ));
 
-        Function<String, TexturedModel.Provider> model = (lambdaOverlay) -> baseModel.apply(
-                lambdaOverlay,
-                topOverlay,
-                base
+        Identifier identifier = hackySolutionDoNotCopyForExtractingIdentifier.get();
+        if (identifier == null) {
+            throw new IllegalStateException("No models generated for variantGrassBlock!");
+        }
+        this.blockModels.registerSimpleItemModel(block, identifier);
+    }
+
+    @SuppressWarnings("SameParameterValue")
+    protected void overlaidBlockWithItem(Block block, List<Identifier> textures) {
+        MutableObject<Identifier> hackySolutionDoNotCopyForExtractingIdentifier = new MutableObject<>(null);
+        blockModels.blockStateOutput.accept(createVariantCube(
+                block,
+                textures,
+                hackySolutionDoNotCopyForExtractingIdentifier
+        ));
+
+        Identifier identifier = hackySolutionDoNotCopyForExtractingIdentifier.get();
+        if (identifier == null) {
+            throw new IllegalStateException("No models generated for variantGrassBlock!");
+        }
+        this.blockModels.registerSimpleItemModel(block, identifier);
+    }
+
+
+    @SuppressWarnings("SameParameterValue")
+    protected void variantGrassBlock(Block block, int tint, List<Identifier> baseTextures) {
+        MutableObject<Identifier> hackySolutionDoNotCopyForExtractingIdentifier = new MutableObject<>(null);
+
+        MultiVariant variants = createVariantGrassBlock(
+                block,
+                baseTextures,
+                "",
+                hackySolutionDoNotCopyForExtractingIdentifier
         );
 
-        MultiVariant variants = createRotatedTopOverlaidBlock(block, model, overlays, "");
-        Function<String, TexturedModel.Provider> snowyModel = (lambdaOverlay) -> baseModel.apply(
-                lambdaOverlay,
-                "snowy_" + topOverlay,
-                base
+        MultiVariant snowyVariants = createVariantGrassBlock(
+                block,
+                baseTextures,
+                "_snowy",
+                hackySolutionDoNotCopyForExtractingIdentifier
         );
-        MultiVariant snowyVariants = createRotatedTopOverlaidBlock(block, snowyModel, overlays, "_snowy");
 
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
                 .with(PropertyDispatch.initial(BlockStateProperties.SNOWY)
                         .select(true, snowyVariants)
                         .select(false, variants)));
 
-        Identifier identifier = model.apply(overlays.length > 0 ? overlays[0] : "default_overlay")
-                .createWithSuffix(block, "_item", this.blockModels.modelOutput);
+        Identifier identifier = hackySolutionDoNotCopyForExtractingIdentifier.get();
+        if (identifier == null) {
+            throw new IllegalStateException("No models generated for variantGrassBlock!");
+        }
         this.blockModels.registerSimpleTintedItemModel(block, identifier, ItemModelUtils.constantTint(tint));
     }
 

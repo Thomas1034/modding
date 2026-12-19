@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "verdant:block/verdant_rooted_clay_item",
-    "tints": [
-      {
-        "type": "minecraft:custom_model_data",
-        "default": -1
-      }
-    ]
+    "model": "verdant:block/verdant_rooted_clay_verdant_cartesian_minecraft_block_clay_verdant_block_ground_overlay_default"
   }
 }

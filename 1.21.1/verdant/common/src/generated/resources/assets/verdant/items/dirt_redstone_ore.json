@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "verdant:block/dirt_redstone_ore_item",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -1
-      }
-    ]
+    "model": "verdant:block/dirt_redstone_ore_verdant_cartesian_minecraft_block_dirt_verdant_block_redstone_ore_overlay"
   }
 }

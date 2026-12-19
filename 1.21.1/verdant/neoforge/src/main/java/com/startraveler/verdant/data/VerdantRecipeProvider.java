@@ -73,9 +73,17 @@ public class VerdantRecipeProvider extends RecipeProvider {
         shapeless(List.of(ItemRegistry.ROASTED_COFFEE.get()), List.of(1), RecipeCategory.MISC, Items.BROWN_DYE, 1);
 
         shaped(
-                List.of("dfd", "fdf", "dfd"),
+                List.of("gg", "gg"),
+                List.of('g'),
+                List.of(BlockRegistry.BALSAM_CLUMP.get()),
+                RecipeCategory.MISC,
+                ItemRegistry.BALSAM.get(),
+                1
+        );
+        shaped(
+                List.of("dfd", "f f", "dfd"),
                 List.of('f', 'd'),
-                List.of(ItemRegistry.HEART_FRAGMENT.get(), ItemRegistry.BALSAM.get()),
+                List.of(ItemRegistry.BURL.get(), ItemRegistry.BALSAM.get()),
                 RecipeCategory.MISC,
                 ItemRegistry.HEART_OF_THE_FOREST.get(),
                 1
@@ -771,7 +779,7 @@ public class VerdantRecipeProvider extends RecipeProvider {
         shaped(
                 List.of("C", "S", "R"),
                 List.of('C', 'S', 'R'),
-                List.of(ItemTags.COALS, Tags.Items.RODS_WOODEN, ItemRegistry.VERDANT_RESIN_CLUMP.get()),
+                List.of(ItemTags.COALS, Tags.Items.RODS_WOODEN, BlockRegistry.VERDANT_RESIN_CLUMP.get()),
                 RecipeCategory.DECORATIONS,
                 ItemRegistry.SAP_TORCH.get(),
                 4
@@ -1153,7 +1161,7 @@ public class VerdantRecipeProvider extends RecipeProvider {
         shaped(
                 List.of("ggg", "ggg", "ggg"),
                 List.of('g'),
-                List.of(ItemRegistry.VERDANT_RESIN_CLUMP.get()),
+                List.of(BlockRegistry.VERDANT_RESIN_CLUMP.get()),
                 RecipeCategory.BUILDING_BLOCKS,
                 BlockRegistry.VERDANT_RESIN_BLOCK.get(),
                 1
@@ -1162,13 +1170,13 @@ public class VerdantRecipeProvider extends RecipeProvider {
                 RecipeCategory.MISC,
                 BlockRegistry.VERDANT_RESIN_BLOCK.get(),
                 1,
-                ItemRegistry.VERDANT_RESIN_CLUMP.get(),
+                BlockRegistry.VERDANT_RESIN_CLUMP.get(),
                 9
         );
 
         smeltingResultFromBase(BlockRegistry.VERDANT_RESIN_BLOCK.get(), BlockRegistry.SAP_BLOCK.get());
-        smeltingResultFromBase(ItemRegistry.VERDANT_RESIN_CLUMP.get(), ItemRegistry.SAP_GLOB.get());
-        smeltingResultFromBase(ItemRegistry.VERDANT_RESIN_BRICK.get(), ItemRegistry.VERDANT_RESIN_CLUMP.get());
+        smeltingResultFromBase(BlockRegistry.VERDANT_RESIN_CLUMP.get(), ItemRegistry.SAP_GLOB.get());
+        smeltingResultFromBase(ItemRegistry.VERDANT_RESIN_BRICK.get(), BlockRegistry.VERDANT_RESIN_CLUMP.get());
         shaped(
                 List.of("bb", "bb"),
                 List.of('b'),

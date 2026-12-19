@@ -144,8 +144,8 @@ public class ItemRegistry {
             "heart_of_the_forest",
             (properties) -> new HeartOfTheForestItem(properties.rarity(Rarity.UNCOMMON))
     );
-    public static final RegistryObject<Item, Item> HEART_FRAGMENT = register(
-            "heart_fragment",
+    public static final RegistryObject<Item, Item> BURL = register(
+            "burl",
             (properties) -> new Item(properties.rarity(Rarity.UNCOMMON))
     );
     public static final RegistryObject<Item, Item> CASSAVA_CUTTINGS = register(
@@ -455,7 +455,8 @@ public class ItemRegistry {
                             )
             ))
     );
-    public static final RegistryObject<Item, Item> IMBUEMENT_UPGRADE_SMITHING_TEMPLATE = register("imbuement_upgrade_smithing_template",
+    public static final RegistryObject<Item, Item> IMBUEMENT_UPGRADE_SMITHING_TEMPLATE = register(
+            "imbuement_upgrade_smithing_template",
             SmithingTemplateExtensions::createImbuementUpgradeTemplate
     );
     public static final RegistryObject<Item, Item> TOXIC_ASH = register(
@@ -679,7 +680,8 @@ public class ItemRegistry {
                             )
             ))
     );
-    public static final RegistryObject<Item, Item> THORNS_UPGRADE_SMITHING_TEMPLATE = register("thorns_upgrade_smithing_template",
+    public static final RegistryObject<Item, Item> THORNS_UPGRADE_SMITHING_TEMPLATE = register(
+            "thorns_upgrade_smithing_template",
             SmithingTemplateExtensions::createThornsUpgradeTemplate
     );
     public static final RegistryObject<Item, Item> MANGO = register(
@@ -696,8 +698,9 @@ public class ItemRegistry {
                     .build()).component(DataComponents.CONSUMABLE, ConsumablesList.GOLDEN_MANGO))
     );
     public static final RegistryObject<Item, Item> SAP_GLOB = register("sap_glob", Item::new);
-    public static final RegistryObject<Item, Item> VERDANT_RESIN_CLUMP = register("verdant_resin_clump", Item::new);
+
     public static final RegistryObject<Item, Item> VERDANT_RESIN_BRICK = register("verdant_resin_brick", Item::new);
+    
     public static final RegistryObject<Item, Item> JUICE_BOTTLE = register(
             "juice_bottle",
             (properties) -> new Item(properties.food((new FoodProperties.Builder()).nutrition(2)
@@ -867,16 +870,16 @@ public class ItemRegistry {
             DESCRIPTION_FORMAT = ChatFormatting.BLUE;
 
             IMBUEMENT_UPGRADE_APPLIES_TO = Component.translatable(Util.makeDescriptionId(
-                    "item",
-                    Identifier.withDefaultNamespace("smithing_template.imbuement_upgrade.applies_to")
-            )).
+                            "item",
+                            Identifier.withDefaultNamespace("smithing_template.imbuement_upgrade.applies_to")
+                    )).
 
                     withStyle(DESCRIPTION_FORMAT);
 
             IMBUEMENT_UPGRADE_INGREDIENTS = Component.translatable(Util.makeDescriptionId(
-                    "item",
-                    Identifier.withDefaultNamespace("smithing_template.imbuement_upgrade.ingredients")
-            )).
+                            "item",
+                            Identifier.withDefaultNamespace("smithing_template.imbuement_upgrade.ingredients")
+                    )).
 
                     withStyle(DESCRIPTION_FORMAT);
 
@@ -890,16 +893,16 @@ public class ItemRegistry {
             ));
 
             THORNS_UPGRADE_APPLIES_TO = Component.translatable(Util.makeDescriptionId(
-                    "item",
-                    Identifier.withDefaultNamespace("smithing_template.thorns_upgrade.applies_to")
-            )).
+                            "item",
+                            Identifier.withDefaultNamespace("smithing_template.thorns_upgrade.applies_to")
+                    )).
 
                     withStyle(DESCRIPTION_FORMAT);
 
             THORNS_UPGRADE_INGREDIENTS = Component.translatable(Util.makeDescriptionId(
-                    "item",
-                    Identifier.withDefaultNamespace("smithing_template.thorns_upgrade.ingredients")
-            )).
+                            "item",
+                            Identifier.withDefaultNamespace("smithing_template.thorns_upgrade.ingredients")
+                    )).
 
                     withStyle(DESCRIPTION_FORMAT);
 

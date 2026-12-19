@@ -86,7 +86,6 @@ public class Verdant {
     }
 
     public static void onBlockBreak(BreakBlockEvent event) {
-
         CommonClass.spawnSpiderlingsOnBlockBreak(event.getLevel(), event.getPlayer(), event.getPos(), event.getState());
     }
 

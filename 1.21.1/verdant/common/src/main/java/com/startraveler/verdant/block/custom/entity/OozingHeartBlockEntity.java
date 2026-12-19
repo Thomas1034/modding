@@ -20,6 +20,7 @@ import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.SpawnData;
 import net.minecraft.world.level.Spawner;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -40,10 +41,11 @@ public class OozingHeartBlockEntity extends BlockEntity implements Spawner {
     protected static final int OOZE_FISSURE_MAX_SPAWN_DELAY = 60;
     protected static final int OOZE_FISSURE_SPAWN_COUNT = 2;
     protected static final int OOZE_FISSURE_MAX_NEARBY_ENTITIES = 6;
-    protected static final int OOZE_FISSURE_REQUIRED_PLAYER_RANGE = 4;
-    protected static final int OOZE_FISSURE_SPAWN_RANGE = 4;
+    protected static final int OOZE_FISSURE_REQUIRED_PLAYER_RANGE = 8;
+    protected static final int OOZE_FISSURE_SPAWN_RANGE = 8;
     protected static final int TIME_TO_REGAIN_CHARGE = 30;
     protected static final int TIME_TO_REGAIN_CHARGE_IF_NOT_NATURAL = 60;
+    private static final float BALSAM_CHANCE = 1f / 8f;
     protected final BaseSpawner spawner = new BaseSpawner() {
         @Override
         public void setNextSpawnData(@Nullable Level level, @NotNull BlockPos pos, @NotNull SpawnData spawnData) {
@@ -81,7 +83,6 @@ public class OozingHeartBlockEntity extends BlockEntity implements Spawner {
     public static void serverTick(Level level, BlockPos pos, BlockState state, OozingHeartBlockEntity blockEntity) {
         if (level instanceof ServerLevel serverLevel) {
 
-
             // Update the oozing heart's state.
             state = OozingHeartBlockEntity.updateBlockState(level, state, pos);
 
@@ -108,7 +109,7 @@ public class OozingHeartBlockEntity extends BlockEntity implements Spawner {
 
             if (isAttached) {
                 if (charge > 0) {
-                    if (blockEntity.spawner.spawnDelay == 0) {
+                    if (blockEntity.spawner.spawnDelay < 0) {
                         state = state.setValue(OozingHeartBlock.CHARGE, charge - 1);
                         blockEntity.lastChangedCharge = currentTime;
                     }
@@ -121,7 +122,9 @@ public class OozingHeartBlockEntity extends BlockEntity implements Spawner {
                         state = state.setValue(OozingHeartBlock.CHARGE, charge + 1);
                     } else {
                         BlockState finalStateForLambda = state;
-                        blockEntity.spreadResin(serverLevel).ifPresent((blockPos) -> {
+                        Block resinToPlace = serverLevel.getRandom()
+                                .nextFloat() < BALSAM_CHANCE ? BlockRegistry.BALSAM_CLUMP.get() : BlockRegistry.VERDANT_RESIN_CLUMP.get();
+                        blockEntity.spreadMultiface(serverLevel, resinToPlace).ifPresent((blockPos) -> {
                             serverLevel.playSound(
                                     null,
                                     blockPos,
@@ -140,7 +143,6 @@ public class OozingHeartBlockEntity extends BlockEntity implements Spawner {
                 }
             }
 
-
             if (blockEntity.spawner.getOrCreateDisplayEntity(level, pos) == null) {
                 blockEntity.setEntityId(EntityTypeRegistry.OOZE.get(), serverLevel.getRandom());
             }
@@ -157,7 +159,7 @@ public class OozingHeartBlockEntity extends BlockEntity implements Spawner {
         return state.setValue(OozingHeartBlock.ATTACHED, oozingHeartBlock.hasRequiredLogs(state, level, pos));
     }
 
-    private Optional<BlockPos> spreadResin(ServerLevel level) {
+    private Optional<BlockPos> spreadMultiface(ServerLevel level, Block multiface) {
         RandomSource random = level.getRandom();
         Mutable<BlockPos> placedResin = new MutableObject<>(null);
         BlockPos.breadthFirstTraversal(
@@ -176,16 +178,13 @@ public class OozingHeartBlockEntity extends BlockEntity implements Spawner {
                             BlockState neighborState = level.getBlockState(neighborPos);
                             Direction opposite = dir.getOpposite();
                             if (neighborState.isAir()) {
-                                neighborState = Blocks.RESIN_CLUMP.defaultBlockState();
+                                neighborState = multiface.defaultBlockState();
                             } else if (neighborState.is(Blocks.WATER) && neighborState.getFluidState().isSource()) {
-                                neighborState = Blocks.RESIN_CLUMP.defaultBlockState()
+                                neighborState = multiface.defaultBlockState()
                                         .setValue(MultifaceBlock.WATERLOGGED, true);
                             }
 
-                            if (neighborState.is(Blocks.RESIN_CLUMP) && !MultifaceBlock.hasFace(
-                                    neighborState,
-                                    opposite
-                            )) {
+                            if (neighborState.is(multiface) && !MultifaceBlock.hasFace(neighborState, opposite)) {
                                 level.setBlock(
                                         neighborPos,
                                         neighborState.setValue(MultifaceBlock.getFaceProperty(opposite), true),
@@ -233,7 +232,7 @@ public class OozingHeartBlockEntity extends BlockEntity implements Spawner {
     }
 
     protected int computeAnalogOutputSignal() {
-        return 15;
+        return this.getBlockState().getValue(OozingHeartBlock.CHARGE);
     }
 
     public void setEntityId(@NotNull EntityType<?> type, @NotNull RandomSource random) {

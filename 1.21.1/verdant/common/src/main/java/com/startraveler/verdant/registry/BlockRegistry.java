@@ -200,6 +200,8 @@ public class BlockRegistry {
     public static final RegistryObject<Block, Block> MANGO_SAPLING;
     public static final RegistryObject<Block, Block> POTTED_MANGO_SAPLING;
     public static final RegistryObject<Block, Block> OOZING_HEART;
+    public static final RegistryObject<Block, Block> VERDANT_RESIN_CLUMP;
+    public static final RegistryObject<Block, Block> BALSAM_CLUMP;
     public static final RegistryObject<Block, Block> OVERGROWN_SPAWNER;
     public static final RegistryObject<Block, Block> METAL_BOMB_PILE;
     public static final RegistryObject<Block, Block> TERRACOTTA_BOMB_PILE;
@@ -212,12 +214,12 @@ public class BlockRegistry {
 
     static {
         BOOM_BOX = registerBlockWithItem(
-                "boom_box", () -> new GlazedTerracottaBlock(
-                        properties(Blocks.DARK_OAK_PLANKS, "boom_box").lightLevel(_ -> 3))
+                "boom_box",
+                () -> new GlazedTerracottaBlock(properties(Blocks.DARK_OAK_PLANKS, "boom_box").lightLevel(_ -> 3))
         );
         TEST_CLOCK = registerBlockWithItem(
-                "test_clock", () -> new GlazedTerracottaBlock(
-                        properties(Blocks.OAK_PLANKS, "test_clock").lightLevel(_ -> 3))
+                "test_clock",
+                () -> new GlazedTerracottaBlock(properties(Blocks.OAK_PLANKS, "test_clock").lightLevel(_ -> 3))
         );
         VERDANT_ROOTED_DIRT = registerBlockWithItem(
                 "verdant_rooted_dirt", () -> new SpreadingRootsBlock(
@@ -660,10 +662,7 @@ public class BlockRegistry {
 
         FRAME_BLOCK = registerBlockWithItem(
                 "frame_block",
-                () -> new FrameBlock(properties(
-                        Blocks.OAK_FENCE,
-                        "frame_block"
-                ).isViewBlocking((_, _, _) -> false)
+                () -> new FrameBlock(properties(Blocks.OAK_FENCE, "frame_block").isViewBlocking((_, _, _) -> false)
                         .noOcclusion()
                         .instabreak())
         );
@@ -1251,6 +1250,31 @@ public class BlockRegistry {
                                 .instrument(NoteBlockInstrument.BASEDRUM)
                                 .strength(10.0F), VerdantTags.Blocks.NATURAL_HEARTWOOD_LOGS
                 )
+        );
+
+        VERDANT_RESIN_CLUMP = registerBlockWithItem(
+                "verdant_resin_clump",
+                () -> new MultifaceBlock(properties(
+                        Blocks.RESIN_CLUMP,
+                        "verdant_resin_clump"
+                ).mapColor(MapColor.TERRACOTTA_LIGHT_GREEN)
+                        .replaceable()
+                        .noCollision()
+                        .sound(SoundType.RESIN)
+                        .ignitedByLava()
+                        .pushReaction(PushReaction.DESTROY))
+        );
+        BALSAM_CLUMP = registerBlockWithItem(
+                "balsam_clump",
+                () -> new MultifaceBlock(properties(
+                        Blocks.RESIN_CLUMP,
+                        "balsam_clump"
+                ).mapColor(MapColor.TERRACOTTA_LIGHT_GREEN)
+                        .replaceable()
+                        .noCollision()
+                        .sound(SoundType.RESIN)
+                        .ignitedByLava()
+                        .pushReaction(PushReaction.DESTROY))
         );
 
         SAP_LANTERN = registerBlockWithItem(

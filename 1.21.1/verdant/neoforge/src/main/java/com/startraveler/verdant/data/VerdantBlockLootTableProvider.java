@@ -506,8 +506,15 @@ public class VerdantBlockLootTableProvider extends BlockLootSubProvider {
         this.add(BlockRegistry.EARTH_BRICK_SLAB.get(), this.createSlabItemTable(BlockRegistry.EARTH_BRICK_SLAB.get()));
         this.dropSelf(BlockRegistry.TOXIC_GRUS.get());
 
-
         this.dropSelf(BlockRegistry.SAP_BLOCK.get());
+        this.add(
+                BlockRegistry.VERDANT_RESIN_CLUMP.get(),
+                this.createMultifaceBlockDrops(BlockRegistry.VERDANT_RESIN_CLUMP.get())
+        );
+        this.add(
+                BlockRegistry.BALSAM_CLUMP.get(),
+                this.createMultifaceBlockDrops(BlockRegistry.BALSAM_CLUMP.get())
+        );
         this.dropSelf(BlockRegistry.VERDANT_RESIN_BLOCK.get());
         this.dropSelf(BlockRegistry.VERDANT_RESIN_BRICKS.get());
         this.dropSelf(BlockRegistry.CHISELED_VERDANT_RESIN_BRICKS.get());

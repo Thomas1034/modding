@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "verdant:heart_of_the_forest",
+  "key": {
+    "d": "verdant:balsam",
+    "f": "verdant:burl"
+  },
+  "pattern": [
+    "dfd",
+    "f f",
+    "dfd"
+  ],
+  "result": {
+    "id": "verdant:heart_of_the_forest"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "verdant:block/grass_block",
+  "textures": {
+    "base": "verdant:cartesian_minecraft_block_clay_verdant_block_ground_overlay_default",
+    "particle": "verdant:cartesian_minecraft_block_clay_verdant_block_ground_overlay_default",
+    "side": "verdant:block/verdant_grass_clay_side_snowy",
+    "top": "verdant:block/verdant_grass_clay_top_snowy"
+  }
+}

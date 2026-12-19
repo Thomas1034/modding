@@ -1,0 +1,283 @@
+{
+  "sources": [
+    {
+      "type": "verdant:multi_stacking",
+      "layers": [
+        "verdant:block/boom_box/bg",
+        "verdant:block/boom_box/0",
+        "verdant:block/boom_box/1",
+        "verdant:block/boom_box/2"
+      ],
+      "sprite": "verdant:block/boom_box_front"
+    },
+    {
+      "type": "verdant:multi_stacking",
+      "layers": [
+        "verdant:block/test_clock/bg",
+        "verdant:block/test_clock/0",
+        "verdant:block/test_clock/1",
+        "verdant:block/test_clock/2"
+      ],
+      "sprite": "verdant:block/test_clock_front"
+    },
+    {
+      "type": "verdant:multi_stacking",
+      "layers": [
+        "verdant:block/test_clock/top",
+        "verdant:block/test_clock/screen1",
+        "verdant:block/test_clock/screen2",
+        "verdant:block/test_clock/screenpt",
+        "verdant:block/test_clock/screen3"
+      ],
+      "sprite": "verdant:block/test_clock_top"
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "minecraft:block/dirt"
+        ],
+        [
+          "verdant:block/ground/overlay/default",
+          "verdant:block/ground/overlay/thick",
+          "verdant:block/ground/overlay/thin",
+          "verdant:block/ground/overlay/thin2",
+          "verdant:block/ground/overlay/very_thin",
+          "verdant:block/ground/overlay/very_thin_mixed",
+          "verdant:block/ground/overlay/wilted",
+          "verdant:block/ground/overlay/wilted_thin"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "minecraft:block/mud"
+        ],
+        [
+          "verdant:block/ground/overlay/default",
+          "verdant:block/ground/overlay/thick",
+          "verdant:block/ground/overlay/thin",
+          "verdant:block/ground/overlay/thin2",
+          "verdant:block/ground/overlay/very_thin",
+          "verdant:block/ground/overlay/very_thin_mixed",
+          "verdant:block/ground/overlay/wilted",
+          "verdant:block/ground/overlay/wilted_thin"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "minecraft:block/clay"
+        ],
+        [
+          "verdant:block/ground/overlay/default",
+          "verdant:block/ground/overlay/thick",
+          "verdant:block/ground/overlay/thin",
+          "verdant:block/ground/overlay/thin2",
+          "verdant:block/ground/overlay/very_thin",
+          "verdant:block/ground/overlay/very_thin_mixed",
+          "verdant:block/ground/overlay/wilted",
+          "verdant:block/ground/overlay/wilted_thin"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "verdant:block/grus"
+        ],
+        [
+          "verdant:block/ground/overlay/default",
+          "verdant:block/ground/overlay/thick",
+          "verdant:block/ground/overlay/thin",
+          "verdant:block/ground/overlay/thin2",
+          "verdant:block/ground/overlay/very_thin",
+          "verdant:block/ground/overlay/very_thin_mixed",
+          "verdant:block/ground/overlay/wilted",
+          "verdant:block/ground/overlay/wilted_thin"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "minecraft:block/dirt"
+        ],
+        [
+          "verdant:block/coal_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "minecraft:block/dirt"
+        ],
+        [
+          "verdant:block/copper_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "minecraft:block/dirt"
+        ],
+        [
+          "verdant:block/iron_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "minecraft:block/dirt"
+        ],
+        [
+          "verdant:block/gold_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "minecraft:block/dirt"
+        ],
+        [
+          "verdant:block/lapis_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "minecraft:block/dirt"
+        ],
+        [
+          "verdant:block/redstone_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "minecraft:block/dirt"
+        ],
+        [
+          "verdant:block/emerald_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "minecraft:block/dirt"
+        ],
+        [
+          "verdant:block/diamond_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "verdant:block/grus"
+        ],
+        [
+          "verdant:block/coal_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "verdant:block/grus"
+        ],
+        [
+          "verdant:block/copper_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "verdant:block/grus"
+        ],
+        [
+          "verdant:block/iron_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "verdant:block/grus"
+        ],
+        [
+          "verdant:block/gold_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "verdant:block/grus"
+        ],
+        [
+          "verdant:block/lapis_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "verdant:block/grus"
+        ],
+        [
+          "verdant:block/redstone_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "verdant:block/grus"
+        ],
+        [
+          "verdant:block/emerald_ore_overlay"
+        ]
+      ]
+    },
+    {
+      "type": "verdant:cartesian_stacking",
+      "layers": [
+        [
+          "verdant:block/grus"
+        ],
+        [
+          "verdant:block/diamond_ore_overlay"
+        ]
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ import com.startraveler.verdant.client.model.PoseCopyingHumanoidModel;
 import com.startraveler.verdant.client.model.SkullSpiderModel;
 import com.startraveler.verdant.client.renderer.*;
 import com.startraveler.verdant.client.screen.FishTrapScreen;
+import com.startraveler.verdant.client.sprites.CartesianStackingSource;
 import com.startraveler.verdant.client.sprites.MultiStackingSource;
 import com.startraveler.verdant.registry.*;
 import net.fabricmc.api.ClientModInitializer;
@@ -128,6 +129,7 @@ public class VerdantClient implements ClientModInitializer {
         BlockEntityRenderers.register(BlockEntityTypeRegistry.OVERGROWN_SPAWNER.get(), OvergrownSpawnerRenderer::new);
 
         SpriteSourceRegistry.register(Constants.id("multi_stacking"), MultiStackingSource.CODEC);
+        SpriteSourceRegistry.register(Constants.id("cartesian_stacking"), CartesianStackingSource.CODEC);
 
         SpecialModelRenderers.ID_MAPPER.put(
                 Constants.id("verdant_conduit"),

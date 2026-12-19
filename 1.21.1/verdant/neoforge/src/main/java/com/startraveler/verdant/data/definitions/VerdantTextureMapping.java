@@ -9,14 +9,14 @@ import net.minecraft.world.level.block.Block;
 public class VerdantTextureMapping {
 
     public static TextureMapping oozingHeart(Block block, boolean attached, int charge) {
-        if (attached) {
+        if (!attached) {
             return new TextureMapping()
-                    .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_unattached"))
-                    .put(TextureSlot.END, TextureMapping.getBlockTexture(block, "_top_unattached"));
+                    .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block))
+                    .put(TextureSlot.END, TextureMapping.getBlockTexture(block, "_top"));
         } else {
             return new TextureMapping()
-                    .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_charge" + charge))
-                    .put(TextureSlot.END, TextureMapping.getBlockTexture(block, "_top"));
+                    .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_attached_charge" + charge))
+                    .put(TextureSlot.END, TextureMapping.getBlockTexture(block, "_top_attached"));
         }
     }
 

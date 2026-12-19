@@ -21,8 +21,8 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "verdant:heart_fragment"
-        }
+          "name": "verdant:burl"
+				}
       ],
       "rolls": 1
     }

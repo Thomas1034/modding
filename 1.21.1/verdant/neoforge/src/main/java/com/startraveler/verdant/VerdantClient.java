@@ -14,6 +14,7 @@ import com.startraveler.verdant.client.model.PoseCopyingHumanoidModel;
 import com.startraveler.verdant.client.model.SkullSpiderModel;
 import com.startraveler.verdant.client.renderer.*;
 import com.startraveler.verdant.client.screen.FishTrapScreen;
+import com.startraveler.verdant.client.sprites.CartesianStackingSource;
 import com.startraveler.verdant.client.sprites.MultiStackingSource;
 import com.startraveler.verdant.data.*;
 import com.startraveler.verdant.registry.*;
@@ -91,6 +92,7 @@ public class VerdantClient {
 
     public static void registerSpriteSources(final RegisterSpriteSourcesEvent event) {
         event.register(Constants.id("multi_stacking"), MultiStackingSource.CODEC);
+        event.register(Constants.id("cartesian_stacking"), CartesianStackingSource.CODEC);
     }
 
     public static void registerSpecialModelRenderers(final RegisterSpecialModelRendererEvent event) {

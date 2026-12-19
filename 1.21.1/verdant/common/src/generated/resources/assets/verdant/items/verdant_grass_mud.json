@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "verdant:block/verdant_grass_mud_item",
+    "model": "verdant:block/verdant_grass_mud_verdant_cartesian_minecraft_block_mud_verdant_block_ground_overlay_default",
     "tints": [
       {
         "type": "minecraft:constant",

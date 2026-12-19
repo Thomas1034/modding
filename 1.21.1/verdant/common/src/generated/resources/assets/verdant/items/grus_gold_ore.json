@@ -1,12 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "verdant:block/grus_gold_ore_item",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -1
-      }
-    ]
+    "model": "verdant:block/grus_gold_ore_verdant_cartesian_verdant_block_grus_verdant_block_gold_ore_overlay"
   }
 }

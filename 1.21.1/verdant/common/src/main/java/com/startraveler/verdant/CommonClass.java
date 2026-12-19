@@ -80,6 +80,7 @@ Changes:
 - Leafy strangler vines now drop ordinary strangler vine loot.
 - Verdant rooted ground now causes compostable items (plus a few others, like sticks) to despawn quicker.
 - Strangler vines now do not grow on heartwood logs.
+- Renamed Heart Fragment to Burl, and retextured related items.
 
 Features Added:
 - Tentative new sprite source.

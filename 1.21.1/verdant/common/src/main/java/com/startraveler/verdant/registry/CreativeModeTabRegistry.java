@@ -159,11 +159,11 @@ public class CreativeModeTabRegistry {
                         output.accept(ItemRegistry.ALOE_LEAF.get());
                         output.accept(ItemRegistry.OLD_ALOE_LEAF.get());
                         output.accept(ItemRegistry.SAP_GLOB.get());
-                        output.accept(ItemRegistry.VERDANT_RESIN_CLUMP.get());
+                        output.accept(BlockRegistry.VERDANT_RESIN_CLUMP.get());
                         output.accept(ItemRegistry.VERDANT_RESIN_BRICK.get());
                         output.accept(ItemRegistry.BALSAM.get());
                         output.accept(ItemRegistry.BALM.get());
-                        output.accept(ItemRegistry.HEART_FRAGMENT.get());
+                        output.accept(ItemRegistry.BURL.get());
                         output.accept(ItemRegistry.HEART_OF_THE_FOREST.get());
                         output.accept(ItemRegistry.THORNS_UPGRADE_SMITHING_TEMPLATE.get());
                         output.accept(ItemRegistry.IMBUEMENT_UPGRADE_SMITHING_TEMPLATE.get());

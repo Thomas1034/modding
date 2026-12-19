@@ -2,578 +2,1154 @@
   "variants": {
     "": [
       {
-        "model": "verdant:block/verdant_rooted_dirt"
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default"
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
         "y": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
         "y": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
         "x": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt",
-        "x": 90,
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt",
-        "x": 90,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt",
-        "x": 90,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt",
-        "x": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt",
-        "x": 180,
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt",
-        "x": 180,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt",
-        "x": 180,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt",
-        "x": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt",
-        "x": 270,
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt",
-        "x": 270,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt",
-        "x": 270,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick"
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
         "x": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
         "x": 90,
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
         "x": 90,
         "y": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
         "x": 90,
         "y": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
         "x": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
+        "x": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
         "x": 180,
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
         "x": 180,
         "y": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
         "x": 180,
         "y": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
         "x": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
+        "x": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
         "x": 270,
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
         "x": 270,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thick",
-        "x": 270,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin"
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
+        "x": 270,
         "y": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default",
+        "x": 270,
         "y": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_default_mirrored",
+        "x": 270,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
         "x": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
-        "x": 90,
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
-        "x": 90,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
-        "x": 90,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
-        "x": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
-        "x": 180,
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
-        "x": 180,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
-        "x": 180,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
-        "x": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
-        "x": 270,
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
-        "x": 270,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin",
-        "x": 270,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2"
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
         "x": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
         "x": 90,
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
         "x": 90,
         "y": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
         "x": 90,
         "y": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
         "x": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
+        "x": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
         "x": 180,
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
         "x": 180,
         "y": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
         "x": 180,
         "y": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
         "x": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
+        "x": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
         "x": 270,
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
         "x": 270,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_thin2",
-        "x": 270,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin"
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
+        "x": 270,
         "y": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick",
+        "x": 270,
         "y": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thick_mirrored",
+        "x": 270,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
         "x": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
-        "x": 90,
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
-        "x": 90,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
-        "x": 90,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
-        "x": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
-        "x": 180,
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
-        "x": 180,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
-        "x": 180,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
-        "x": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
-        "x": 270,
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
-        "x": 270,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin",
-        "x": 270,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed"
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
         "x": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
         "x": 90,
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
         "x": 90,
         "y": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
         "x": 90,
         "y": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
         "x": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
+        "x": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
         "x": 180,
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
         "x": 180,
         "y": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
         "x": 180,
         "y": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
         "x": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
+        "x": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
         "x": 270,
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
         "x": 270,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_very_thin_mixed",
-        "x": 270,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted"
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
+        "x": 270,
         "y": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin",
+        "x": 270,
         "y": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin_mirrored",
+        "x": 270,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
         "x": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
-        "x": 90,
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
-        "x": 90,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
-        "x": 90,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
-        "x": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
-        "x": 180,
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
-        "x": 180,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
-        "x": 180,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
-        "x": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
-        "x": 270,
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
-        "x": 270,
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted",
-        "x": 270,
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin"
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
-        "y": 90
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
-        "y": 180
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
-        "y": 270
-      },
-      {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
         "x": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
         "x": 90,
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
         "x": 90,
         "y": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
         "x": 90,
         "y": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
         "x": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
+        "x": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
         "x": 180,
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
         "x": 180,
         "y": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
         "x": 180,
         "y": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
         "x": 270
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
+        "x": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
         "x": 270,
         "y": 90
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
         "x": 270,
         "y": 180
       },
       {
-        "model": "verdant:block/verdant_rooted_dirt_overlay_wilted_thin",
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2",
+        "x": 270,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2_mirrored",
+        "x": 270,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "x": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "x": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "x": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "x": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "x": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "x": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin",
+        "x": 270,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mirrored",
+        "x": 270,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "x": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "x": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "x": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "x": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "x": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "x": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed",
+        "x": 270,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_very_thin_mixed_mirrored",
+        "x": 270,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "x": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "x": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "x": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "x": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "x": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "x": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted",
+        "x": 270,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_mirrored",
+        "x": 270,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored"
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "x": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
+        "x": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "x": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
+        "x": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "x": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
+        "x": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin",
+        "x": 270,
+        "y": 270
+      },
+      {
+        "model": "verdant:block/verdant_rooted_dirt_verdant_cartesian_minecraft_block_dirt_verdant_block_ground_overlay_wilted_thin_mirrored",
         "x": 270,
         "y": 270
       }

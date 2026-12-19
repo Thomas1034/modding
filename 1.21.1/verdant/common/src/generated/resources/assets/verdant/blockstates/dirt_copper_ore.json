@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "verdant:block/dirt_copper_ore"
+      "model": "verdant:block/dirt_copper_ore_verdant_cartesian_minecraft_block_dirt_verdant_block_copper_ore_overlay"
     }
   }
 }

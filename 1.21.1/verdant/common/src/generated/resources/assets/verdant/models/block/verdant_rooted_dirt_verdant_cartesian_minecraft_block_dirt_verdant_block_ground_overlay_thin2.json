@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "verdant:cartesian_minecraft_block_dirt_verdant_block_ground_overlay_thin2"
+  }
+}

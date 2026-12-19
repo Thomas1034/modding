@@ -86,7 +86,7 @@ public class PotionRecipeRegistry {
                 PotionRegistry.STRONG_ASPHYXIATING.asHolder()
         );
 
-        recipes.register(Potions.THICK, ItemRegistry.HEART_FRAGMENT.get(), PotionRegistry.ANTIDOTE.asHolder());
+        recipes.register(Potions.THICK, ItemRegistry.BURL.get(), PotionRegistry.ANTIDOTE.asHolder());
         recipes.register(PotionRegistry.ANTIDOTE.asHolder(), Items.REDSTONE, PotionRegistry.LONG_ANTIDOTE.asHolder());
         recipes.register(
                 PotionRegistry.ANTIDOTE.asHolder(),

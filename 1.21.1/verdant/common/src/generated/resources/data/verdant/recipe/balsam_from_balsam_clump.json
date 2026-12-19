@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "verdant:balsam",
+  "key": {
+    "g": "verdant:balsam_clump"
+  },
+  "pattern": [
+    "gg",
+    "gg"
+  ],
+  "result": {
+    "id": "verdant:balsam"
+  }
+}

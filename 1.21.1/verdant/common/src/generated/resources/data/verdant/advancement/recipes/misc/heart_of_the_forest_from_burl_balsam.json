@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_balsam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "verdant:balsam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_burl": {
+      "conditions": {
+        "items": [
+          {
+            "items": "verdant:burl"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_heart_of_the_forest": {
+      "conditions": {
+        "items": [
+          {
+            "items": "verdant:heart_of_the_forest"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "verdant:heart_of_the_forest_from_burl_balsam"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_burl",
+      "has_balsam",
+      "has_heart_of_the_forest"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "verdant:heart_of_the_forest_from_burl_balsam"
+    ]
+  }
+}

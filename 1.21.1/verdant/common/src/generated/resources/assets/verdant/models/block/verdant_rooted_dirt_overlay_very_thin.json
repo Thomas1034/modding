@@ -1,8 +1,0 @@
-{
-  "parent": "verdant:block/overlaid_cube",
-  "textures": {
-    "base": "minecraft:block/dirt",
-    "overlay": "verdant:block/overlay_very_thin",
-    "particle": "minecraft:block/dirt"
-  }
-}

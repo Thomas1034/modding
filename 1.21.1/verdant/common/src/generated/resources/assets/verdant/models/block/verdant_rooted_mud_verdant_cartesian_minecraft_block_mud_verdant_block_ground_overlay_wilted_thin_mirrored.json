@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_mirrored_all",
+  "textures": {
+    "all": "verdant:cartesian_minecraft_block_mud_verdant_block_ground_overlay_wilted_thin"
+  }
+}

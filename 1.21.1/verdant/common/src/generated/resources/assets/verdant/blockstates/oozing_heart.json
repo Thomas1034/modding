@@ -109,111 +109,111 @@
       "x": 90
     },
     "attached=true,axis=x,charge=0": {
-      "model": "verdant:block/oozing_heart_horizontal_0_horizontal",
+      "model": "verdant:block/oozing_heart_charge0_horizontal",
       "x": 90,
       "y": 90
     },
     "attached=true,axis=x,charge=1": {
-      "model": "verdant:block/oozing_heart_horizontal_1_horizontal",
+      "model": "verdant:block/oozing_heart_charge1_horizontal",
       "x": 90,
       "y": 90
     },
     "attached=true,axis=x,charge=2": {
-      "model": "verdant:block/oozing_heart_horizontal_2_horizontal",
+      "model": "verdant:block/oozing_heart_charge2_horizontal",
       "x": 90,
       "y": 90
     },
     "attached=true,axis=x,charge=3": {
-      "model": "verdant:block/oozing_heart_horizontal_3_horizontal",
+      "model": "verdant:block/oozing_heart_charge3_horizontal",
       "x": 90,
       "y": 90
     },
     "attached=true,axis=x,charge=4": {
-      "model": "verdant:block/oozing_heart_horizontal_4_horizontal",
+      "model": "verdant:block/oozing_heart_charge4_horizontal",
       "x": 90,
       "y": 90
     },
     "attached=true,axis=x,charge=5": {
-      "model": "verdant:block/oozing_heart_horizontal_5_horizontal",
+      "model": "verdant:block/oozing_heart_charge5_horizontal",
       "x": 90,
       "y": 90
     },
     "attached=true,axis=x,charge=6": {
-      "model": "verdant:block/oozing_heart_horizontal_6_horizontal",
+      "model": "verdant:block/oozing_heart_charge6_horizontal",
       "x": 90,
       "y": 90
     },
     "attached=true,axis=x,charge=7": {
-      "model": "verdant:block/oozing_heart_horizontal_7_horizontal",
+      "model": "verdant:block/oozing_heart_charge7_horizontal",
       "x": 90,
       "y": 90
     },
     "attached=true,axis=x,charge=8": {
-      "model": "verdant:block/oozing_heart_horizontal_8_horizontal",
+      "model": "verdant:block/oozing_heart_charge8_horizontal",
       "x": 90,
       "y": 90
     },
     "attached=true,axis=y,charge=0": {
-      "model": "verdant:block/oozing_heart_0"
+      "model": "verdant:block/oozing_heart_charge0"
     },
     "attached=true,axis=y,charge=1": {
-      "model": "verdant:block/oozing_heart_1"
+      "model": "verdant:block/oozing_heart_charge1"
     },
     "attached=true,axis=y,charge=2": {
-      "model": "verdant:block/oozing_heart_2"
+      "model": "verdant:block/oozing_heart_charge2"
     },
     "attached=true,axis=y,charge=3": {
-      "model": "verdant:block/oozing_heart_3"
+      "model": "verdant:block/oozing_heart_charge3"
     },
     "attached=true,axis=y,charge=4": {
-      "model": "verdant:block/oozing_heart_4"
+      "model": "verdant:block/oozing_heart_charge4"
     },
     "attached=true,axis=y,charge=5": {
-      "model": "verdant:block/oozing_heart_5"
+      "model": "verdant:block/oozing_heart_charge5"
     },
     "attached=true,axis=y,charge=6": {
-      "model": "verdant:block/oozing_heart_6"
+      "model": "verdant:block/oozing_heart_charge6"
     },
     "attached=true,axis=y,charge=7": {
-      "model": "verdant:block/oozing_heart_7"
+      "model": "verdant:block/oozing_heart_charge7"
     },
     "attached=true,axis=y,charge=8": {
-      "model": "verdant:block/oozing_heart_8"
+      "model": "verdant:block/oozing_heart_charge8"
     },
     "attached=true,axis=z,charge=0": {
-      "model": "verdant:block/oozing_heart_horizontal_0_horizontal",
+      "model": "verdant:block/oozing_heart_charge0_horizontal",
       "x": 90
     },
     "attached=true,axis=z,charge=1": {
-      "model": "verdant:block/oozing_heart_horizontal_1_horizontal",
+      "model": "verdant:block/oozing_heart_charge1_horizontal",
       "x": 90
     },
     "attached=true,axis=z,charge=2": {
-      "model": "verdant:block/oozing_heart_horizontal_2_horizontal",
+      "model": "verdant:block/oozing_heart_charge2_horizontal",
       "x": 90
     },
     "attached=true,axis=z,charge=3": {
-      "model": "verdant:block/oozing_heart_horizontal_3_horizontal",
+      "model": "verdant:block/oozing_heart_charge3_horizontal",
       "x": 90
     },
     "attached=true,axis=z,charge=4": {
-      "model": "verdant:block/oozing_heart_horizontal_4_horizontal",
+      "model": "verdant:block/oozing_heart_charge4_horizontal",
       "x": 90
     },
     "attached=true,axis=z,charge=5": {
-      "model": "verdant:block/oozing_heart_horizontal_5_horizontal",
+      "model": "verdant:block/oozing_heart_charge5_horizontal",
       "x": 90
     },
     "attached=true,axis=z,charge=6": {
-      "model": "verdant:block/oozing_heart_horizontal_6_horizontal",
+      "model": "verdant:block/oozing_heart_charge6_horizontal",
       "x": 90
     },
     "attached=true,axis=z,charge=7": {
-      "model": "verdant:block/oozing_heart_horizontal_7_horizontal",
+      "model": "verdant:block/oozing_heart_charge7_horizontal",
       "x": 90
     },
     "attached=true,axis=z,charge=8": {
-      "model": "verdant:block/oozing_heart_horizontal_8_horizontal",
+      "model": "verdant:block/oozing_heart_charge8_horizontal",
       "x": 90
     }
   }

@@ -244,10 +244,7 @@ public class VerdantBlockTagProvider extends RootboundBlockTagProvider {
                 BlockRegistry.SAP_BLOCK.get()
         );
 
-        this.tag(BlockTags.REPLACEABLE).add(
-                BlockRegistry.POISON_IVY.get(),
-                BlockRegistry.POISON_IVY_PLANT.get()
-        );
+        this.tag(BlockTags.REPLACEABLE).add(BlockRegistry.POISON_IVY.get(), BlockRegistry.POISON_IVY_PLANT.get());
         this.tag(BlockTags.REPLACEABLE_BY_TREES).add(
                 BlockRegistry.WILD_CASSAVA.get(),
                 BlockRegistry.WILD_UBE.get(),
@@ -506,6 +503,9 @@ public class VerdantBlockTagProvider extends RootboundBlockTagProvider {
         this.tag(VerdantTags.Blocks.DOES_NOT_SUPPORT_STRANGLER_VINES).addTag(WoodSets.MANGO.getLogs());
         this.tag(VerdantTags.Blocks.DOES_NOT_SUPPORT_STRANGLER_VINES).addTag(WoodSets.HEARTWOOD.getLogs());
 
+
+        this.tag(BlockTags.COMBINATION_STEP_SOUND_BLOCKS)
+                .add(BlockRegistry.DEAD_MOSS_CARPET.get(), BlockRegistry.VERDANT_RESIN_CLUMP.get());
         //
         this.tag(BlockTags.WALLS)
                 .add(BlockRegistry.EARTH_BRICK_WALL.get(), BlockRegistry.VERDANT_RESIN_BRICK_WALL.get());

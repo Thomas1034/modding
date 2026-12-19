@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "verdant:block/dirt_redstone_ore"
+      "model": "verdant:block/dirt_redstone_ore_verdant_cartesian_minecraft_block_dirt_verdant_block_redstone_ore_overlay"
     }
   }
 }

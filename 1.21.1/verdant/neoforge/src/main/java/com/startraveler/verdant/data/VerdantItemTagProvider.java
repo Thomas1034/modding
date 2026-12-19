@@ -203,8 +203,8 @@ public class VerdantItemTagProvider extends RootboundItemTagProvider {
     }
 
     private void addImbuedHeartwoodSet() {
-        this.tag(VerdantTags.Items.REPAIRS_IMBUED_HEARTWOOD_ARMOR).add(ItemRegistry.HEART_FRAGMENT.get());
-        this.tag(VerdantTags.Items.IMBUED_HEARTWOOD_TOOL_MATERIALS).add(ItemRegistry.HEART_FRAGMENT.get());
+        this.tag(VerdantTags.Items.REPAIRS_IMBUED_HEARTWOOD_ARMOR).add(ItemRegistry.BURL.get());
+        this.tag(VerdantTags.Items.IMBUED_HEARTWOOD_TOOL_MATERIALS).add(ItemRegistry.BURL.get());
 
         this.tag(ItemTags.TRIMMABLE_ARMOR).add(
                 ItemRegistry.IMBUED_HEARTWOOD_HELMET.get(),

@@ -41,11 +41,12 @@ import org.jetbrains.annotations.NotNull;
 public class TimbermiteEntity extends Monster {
     private static final int MAX_LIFE = 2400;
     private static final int XP_REWARD = 15;
-    private int life;
+    private int lifetime;
 
     public TimbermiteEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         this.xpReward = XP_REWARD;
+        this.lifetime = 0;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -96,16 +97,16 @@ public class TimbermiteEntity extends Monster {
 
     public void addAdditionalSaveData(@NotNull ValueOutput compound) {
         super.addAdditionalSaveData(compound);
-        compound.putInt("Lifetime", this.life);
+        compound.putInt("Lifetime", this.lifetime);
     }
 
     public void readAdditionalSaveData(@NotNull ValueInput compound) {
         super.readAdditionalSaveData(compound);
-        this.life = compound.getIntOr("Lifetime", MAX_LIFE);
+        this.lifetime = compound.getIntOr("Lifetime", 0);
     }
 
     protected void playStepSound(@NotNull BlockPos pos, @NotNull BlockState block) {
-        this.playSound(SoundEvents.ENDERMITE_STEP, 0.15F, 1.0F);
+        this.playSound(SoundEvents.SPIDER_STEP, 0.15F, 1.0F);
     }
 
     protected Entity.@NotNull MovementEmission getMovementEmission() {
@@ -135,10 +136,10 @@ public class TimbermiteEntity extends Monster {
             }
         } else {
             if (!this.isPersistenceRequired()) {
-                ++this.life;
+                ++this.lifetime;
             }
 
-            if (this.life >= MAX_LIFE) {
+            if (this.lifetime >= MAX_LIFE) {
                 this.discard();
             }
         }
@@ -146,7 +147,7 @@ public class TimbermiteEntity extends Monster {
     }
 
     protected @NotNull SoundEvent getHurtSound(@NotNull DamageSource damageSource) {
-        return SoundEvents.ENDERMITE_HURT;
+        return SoundEvents.WOOD_BREAK;
     }
 
     protected @NotNull SoundEvent getDeathSound() {

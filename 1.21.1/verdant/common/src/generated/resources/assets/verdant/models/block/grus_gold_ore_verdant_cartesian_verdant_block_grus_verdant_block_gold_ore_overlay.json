@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "verdant:cartesian_verdant_block_grus_verdant_block_gold_ore_overlay"
+  }
+}

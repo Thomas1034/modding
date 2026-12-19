@@ -1,8 +1,0 @@
-{
-  "parent": "verdant:block/overlaid_cube",
-  "textures": {
-    "base": "verdant:block/grus",
-    "overlay": "verdant:block/gold_ore_overlay",
-    "particle": "verdant:block/grus"
-  }
-}

@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_balsam": {
+      "conditions": {
+        "items": [
+          {
+            "items": "verdant:balsam"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_balsam_clump": {
+      "conditions": {
+        "items": [
+          {
+            "items": "verdant:balsam_clump"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "verdant:balsam_from_balsam_clump"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_balsam_clump",
+      "has_balsam"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "verdant:balsam_from_balsam_clump"
+    ]
+  }
+}

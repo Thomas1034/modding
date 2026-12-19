@@ -212,6 +212,15 @@ public class VerdantModelTemplates {
             VerdantTextureSlot.OVERLAY
     );
 
+
+    public static final ModelTemplate GRASS_BLOCK = ModelTemplates.create(
+            "verdant:grass_block",
+            TextureSlot.PARTICLE,
+            VerdantTextureSlot.BASE,
+            TextureSlot.TOP,
+            TextureSlot.SIDE
+    );
+
     public static final ModelTemplate TOP_OVERLAID_CUBE = ModelTemplates.create(
             "verdant:top_overlaid_cube",
             TextureSlot.PARTICLE,
