@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "verdant:charred_boat",
+  "key": {
+    "p": "verdant:charred_planks"
+  },
+  "pattern": [
+    "p p",
+    "ppp"
+  ],
+  "result": {
+    "id": "verdant:charred_boat"
+  }
+}

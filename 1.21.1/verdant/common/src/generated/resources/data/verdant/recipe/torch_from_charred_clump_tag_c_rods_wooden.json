@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "minecraft:torch",
+  "key": {
+    "C": "verdant:charred_clump",
+    "S": "#c:rods/wooden"
+  },
+  "pattern": [
+    "C",
+    "S"
+  ],
+  "result": {
+    "id": "minecraft:torch"
+  }
+}

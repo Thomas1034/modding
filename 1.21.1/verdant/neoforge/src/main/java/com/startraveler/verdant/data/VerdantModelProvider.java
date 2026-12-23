@@ -499,7 +499,8 @@ public class VerdantModelProvider extends ModelProvider {
     }
 
     protected MultiVariant createVariantGrassBlock(Block block, List<Identifier> textures, String modelSuffix, MutableObject<Identifier> hackySolutionDoNotCopyForExtractingIdentifier) {
-        Function<Identifier, Function<Block, TextureMapping>> textureMappingProvider = (Identifier identifier) -> (Block b) -> new TextureMapping().put(TextureSlot.PARTICLE,
+        Function<Identifier, Function<Block, TextureMapping>> textureMappingProvider = (Identifier identifier) -> (Block b) -> new TextureMapping().put(
+                        TextureSlot.PARTICLE,
                         new Material(identifier)
                 )
                 .put(VerdantTextureSlot.BASE, new Material(identifier))
@@ -527,7 +528,8 @@ public class VerdantModelProvider extends ModelProvider {
 
     protected MultiVariantGenerator createTumbledVariantCube(Block block, List<Identifier> textures, MutableObject<Identifier> hackySolutionDoNotCopyForExtractingIdentifier) {
 
-        Function<Identifier, Function<Block, TextureMapping>> textureMappingProvider = (Identifier all) -> (Block _) -> new TextureMapping().put(TextureSlot.ALL,
+        Function<Identifier, Function<Block, TextureMapping>> textureMappingProvider = (Identifier all) -> (Block _) -> new TextureMapping().put(
+                TextureSlot.ALL,
                 new Material(all)
         );
 
@@ -565,7 +567,8 @@ public class VerdantModelProvider extends ModelProvider {
     @SuppressWarnings("ForLoopReplaceableByForEach")
     protected MultiVariantGenerator createVariantCube(Block block, List<Identifier> textures, MutableObject<Identifier> hackySolutionDoNotCopyForExtractingIdentifier) {
 
-        Function<Identifier, Function<Block, TextureMapping>> textureMappingProvider = (Identifier all) -> (Block _) -> new TextureMapping().put(TextureSlot.ALL,
+        Function<Identifier, Function<Block, TextureMapping>> textureMappingProvider = (Identifier all) -> (Block _) -> new TextureMapping().put(
+                TextureSlot.ALL,
                 new Material(all)
         );
 
@@ -669,10 +672,10 @@ public class VerdantModelProvider extends ModelProvider {
                 BlockRegistry.VERDANT_GRASS_GRUS.get(),
                 -12012264,
                 formCartesianGenerationResults(BlockRegistry.GRUS.get(), VERDANT_GROUND_OVERLAYS)
-
         );
         tumbledBlockWithItem(BlockRegistry.PACKED_GRAVEL.get());
         tumbledBlockWithItem(BlockRegistry.FUSED_GRAVEL.get());
+        blockModels.createTintedLeaves(BlockRegistry.CHARRED_LEAVES.get(), TexturedModel.LEAVES, 0xFF64544D);
         blockModels.createTintedLeaves(BlockRegistry.WILTED_STRANGLER_LEAVES.get(), TexturedModel.LEAVES, -12012264);
         blockModels.createTintedLeaves(BlockRegistry.STRANGLER_LEAVES.get(), TexturedModel.LEAVES, -12012264);
         createTintedOverlaidLeaves(
@@ -976,6 +979,7 @@ public class VerdantModelProvider extends ModelProvider {
                 BlockRegistry.VERDANT_RESIN_CLUMP.get(),
                 BlockRegistry.VERDANT_RESIN_CLUMP.get().asItem()
         );
+        blockModels.createMultiface(BlockRegistry.CHARRED_CLUMP.get(), BlockRegistry.CHARRED_CLUMP.get().asItem());
         blockModels.createMultiface(BlockRegistry.BALSAM_CLUMP.get(), BlockRegistry.BALSAM_CLUMP.get().asItem());
 
         blockModels.createNormalTorch(BlockRegistry.SAP_TORCH.get(), BlockRegistry.SAP_WALL_TORCH.get());
@@ -1427,12 +1431,14 @@ public class VerdantModelProvider extends ModelProvider {
         );
         TextureMapping unattachedTextures = VerdantTextureMapping.oozingHeart(block, false, 0);
 
-        MultiVariant unattachedVertical = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_COLUMN.createWithSuffix(block,
+        MultiVariant unattachedVertical = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_COLUMN.createWithSuffix(
+                block,
                 "_unattached",
                 unattachedTextures,
                 blockModels.modelOutput
         ));
-        MultiVariant unattachedHorizontal = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_COLUMN_HORIZONTAL.createWithSuffix(block,
+        MultiVariant unattachedHorizontal = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_COLUMN_HORIZONTAL.createWithSuffix(
+                block,
                 "_horizontal_unattached",
                 unattachedTextures,
                 blockModels.modelOutput
@@ -1450,12 +1456,14 @@ public class VerdantModelProvider extends ModelProvider {
             String suffix = "_charge" + charge;
             TextureMapping attachedTextures = VerdantTextureMapping.oozingHeart(block, true, charge);
 
-            MultiVariant attachedVertical = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_COLUMN.createWithSuffix(block,
+            MultiVariant attachedVertical = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_COLUMN.createWithSuffix(
+                    block,
                     suffix,
                     attachedTextures,
                     blockModels.modelOutput
             ));
-            MultiVariant attachedHorizontal = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_COLUMN_HORIZONTAL.createWithSuffix(block,
+            MultiVariant attachedHorizontal = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_COLUMN_HORIZONTAL.createWithSuffix(
+                    block,
                     suffix,
                     attachedTextures,
                     blockModels.modelOutput

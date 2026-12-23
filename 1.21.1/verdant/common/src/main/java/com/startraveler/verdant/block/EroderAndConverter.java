@@ -16,14 +16,14 @@
  */
 package com.startraveler.verdant.block;
 
-import com.startraveler.rootbound.CommonClass;
 import com.startraveler.rootbound.blocktransformer.BlockTransformer;
+import com.startraveler.rootbound.blocktransformer.MultiConverter;
 import com.startraveler.verdant.registry.BlockTransformerRegistry;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.List;
 
 // Represents something capable of performing erosion.
 // Erosion operates using a block transformer, and uses a different block transformer
@@ -31,36 +31,31 @@ import net.minecraft.world.level.block.state.BlockState;
 // Implementers can decide what qualifies as access to water.
 // When erosion occurs, the block at the given position is set to the value retrieved by the appropriate block transformer.
 // If the block transformer returns null, no changes are made.
-public interface Eroder {
+public interface EroderAndConverter extends MultiConverter {
+
+    List<Choice<Boolean>> EROSION_CHOICES = List.of(
+            new Choice<>(wet -> wet, BlockTransformerRegistry.EROSION_WET_AND_ROOTS),
+            new Choice<>(wet -> !wet, BlockTransformerRegistry.EROSION_AND_ROOTS)
+    );
 
     // Performs erosion.
     // Must be called server-side.
     // Returns true if a change was made to the world (i.e. erosion succeeded)
-    @SuppressWarnings("unused")
+    @SuppressWarnings({"unused", "UnusedReturnValue"})
     default boolean erode(ServerLevel level, BlockPos pos, boolean isWet) {
         return this.erode(level.getBlockState(pos), level, pos, isWet);
     }
 
     default boolean erode(BlockState state, ServerLevel level, BlockPos pos, boolean isWet) {
-        RegistryAccess access = level.registryAccess();
+        return this.erode(state, level, pos, this.getEroder(level, isWet));
+    }
 
-        // Selects which eroder to use, depending on whether there is access to water.
-        BlockTransformer eroder = BlockTransformer.SAFE_CACHE.get(
-                access,
-                isWet ? BlockTransformerRegistry.EROSION_WET : BlockTransformerRegistry.EROSION
-        );
-        // Gets the result of erosion. This could be null.
-        BlockState newState = eroder.get(state, access, level.getRandom());
-        // Check if the result is either unchanged or null.
-        // Block states are cached, allowing slight efficiency to avoid setting a redundant state.
-        if (state != newState && newState != null) {
-            // Set the block iff it changed and is not null.
-            level.setBlock(pos, newState, Block.UPDATE_CLIENTS, CommonClass.maxConverterNeighborUpdates);
-            // Return true since erosion succeeded.
-            return true;
-        }
-        // Return false since no change was made to the world.
-        return false;
+    default BlockTransformer getEroder(ServerLevel level, boolean isWet) {
+        return this.selectTransformer(level, isWet, EROSION_CHOICES);
+    }
+
+    default boolean erode(BlockState state, ServerLevel level, BlockPos pos, BlockTransformer eroder) {
+        return this.transform(state, level, pos, eroder);
     }
 
 }

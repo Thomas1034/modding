@@ -4,10 +4,11 @@
   "group": "minecraft:gunpowder",
   "ingredients": [
     "minecraft:charcoal",
+    "verdant:blasting_bloom",
     "verdant:blasting_bloom"
   ],
   "result": {
-    "count": 2,
+    "count": 4,
     "id": "minecraft:gunpowder"
   }
 }

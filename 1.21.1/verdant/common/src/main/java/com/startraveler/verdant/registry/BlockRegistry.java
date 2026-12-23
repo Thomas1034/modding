@@ -92,6 +92,7 @@ public class BlockRegistry {
     public static final RegistryObject<Block, PoisonStranglerLeavesBlock> POISON_STRANGLER_LEAVES;
     public static final RegistryObject<Block, ThornyStranglerLeavesBlock> THORNY_STRANGLER_LEAVES;
     public static final RegistryObject<Block, LeavesBlock> WILTED_STRANGLER_LEAVES;
+    public static final RegistryObject<Block, LeavesBlock> CHARRED_LEAVES;
     public static final RegistryObject<Block, Block> ROTTEN_WOOD;
     public static final RegistryObject<Block, Block> STRANGLER_TENDRIL;
     public static final RegistryObject<Block, Block> STRANGLER_TENDRIL_PLANT;
@@ -202,6 +203,7 @@ public class BlockRegistry {
     public static final RegistryObject<Block, Block> POTTED_MANGO_SAPLING;
     public static final RegistryObject<Block, Block> OOZING_HEART;
     public static final RegistryObject<Block, Block> VERDANT_RESIN_CLUMP;
+    public static final RegistryObject<Block, Block> CHARRED_CLUMP;
     public static final RegistryObject<Block, Block> BALSAM_CLUMP;
     public static final RegistryObject<Block, Block> OVERGROWN_SPAWNER;
     public static final RegistryObject<Block, Block> METAL_BOMB_PILE;
@@ -255,7 +257,7 @@ public class BlockRegistry {
                         true,
                         () -> BlockRegistry.VERDANT_ROOTED_MUD,
                         true,
-                        () -> BlockRegistry.VERDANT_GRASS_MUD
+                        () -> BlockRegistry.VERDANT_GRASS_DIRT
                 )
         );
         VERDANT_ROOTED_CLAY = registerBlockWithItem(
@@ -453,6 +455,15 @@ public class BlockRegistry {
                         0.01f,
                         ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xFF003800),
                         properties(Blocks.ACACIA_LEAVES, "wilted_strangler_leaves").randomTicks()
+                )
+        );
+
+        CHARRED_LEAVES = registerBlockWithItem(
+                "charred_leaves", () -> new UntintedParticleLeavesBlock(
+                        0.01f,
+                        ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xFF54443D),
+                        properties(Blocks.ACACIA_LEAVES, "charred_leaves").mapColor(MapColor.TERRACOTTA_BLACK)
+                                .randomTicks()
                 )
         );
         POISON_STRANGLER_LEAVES = registerBlockWithItem(
@@ -1178,8 +1189,7 @@ public class BlockRegistry {
                 () -> Services.RESIN_BLOCK_PROVIDER.getResinBlock(properties(
                         Blocks.RESIN_BLOCK,
                         "balsam_block"
-                ).lightLevel(_ -> 6)
-                        .mapColor(MapColor.COLOR_LIGHT_GREEN))
+                ).lightLevel(_ -> 6).mapColor(MapColor.COLOR_LIGHT_GREEN))
         );
 
         VERDANT_RESIN_BRICKS = registerBlockWithItem(
@@ -1262,6 +1272,17 @@ public class BlockRegistry {
                 )
         );
 
+        CHARRED_CLUMP = registerBlockWithItem(
+                "charred_clump",
+                () -> new MultifaceBlock(properties(
+                        Blocks.RESIN_CLUMP,
+                        "charred_clump"
+                ).mapColor(MapColor.TERRACOTTA_BLACK)
+                        .replaceable()
+                        .noCollision()
+                        .sound(SoundType.WOOD)
+                        .pushReaction(PushReaction.DESTROY))
+        );
         VERDANT_RESIN_CLUMP = registerBlockWithItem(
                 "verdant_resin_clump",
                 () -> new MultifaceBlock(properties(
@@ -1289,7 +1310,10 @@ public class BlockRegistry {
 
         SAP_LANTERN = registerBlockWithItem(
                 "sap_lantern",
-                () -> new LanternBlock(properties(Blocks.LANTERN, "sap_lantern").lightLevel(_ -> 15))
+                () -> new SapLanternBlock(
+                        ParticleTypes.FIREFLY,
+                        properties(Blocks.LANTERN, "sap_lantern").lightLevel(_ -> 15)
+                )
         );
 
         SAP_TORCH = registerBlockWithoutItem(

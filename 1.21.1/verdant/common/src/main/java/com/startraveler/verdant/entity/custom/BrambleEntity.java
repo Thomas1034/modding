@@ -7,7 +7,7 @@ import com.startraveler.rootbound.timer.PlaceBlocksTimer;
 import com.startraveler.rootbound.timer.PrintForTestingTimer;
 import com.startraveler.rootbound.timer.TimerListSavedData;
 import com.startraveler.verdant.Constants;
-import com.startraveler.verdant.block.VerdantGrower;
+import com.startraveler.verdant.block.EroderAndConverter;
 import com.startraveler.verdant.registry.BlockRegistry;
 import com.startraveler.verdant.registry.BlockTransformerRegistry;
 import com.startraveler.verdant.registry.WoodSets;
@@ -52,7 +52,7 @@ import java.util.function.BiFunction;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class BrambleEntity extends AbstractGolem implements Enemy, VerdantGrower {
+public class BrambleEntity extends AbstractGolem implements Enemy, EroderAndConverter {
 
     public static final int BASE_INVULNERABLE_TICKS = 20 * 5;
     public static final byte HEALTH_STAGES = 3;
@@ -136,7 +136,7 @@ public class BrambleEntity extends AbstractGolem implements Enemy, VerdantGrower
                 min = key;
             }
             // Constants.LOG.warn("Adding {} to {}", directive.pos(), key);
-            grouped.computeIfAbsent(key, k -> new ArrayList<>()).add(directive);
+            grouped.computeIfAbsent(key, _ -> new ArrayList<>()).add(directive);
         }
 
         for (Map.Entry<Integer, List<PlaceBlocksTimer.BlockPlaceDirective>> entry : grouped.entrySet()) {
@@ -394,6 +394,7 @@ public class BrambleEntity extends AbstractGolem implements Enemy, VerdantGrower
         this.setInvulnerableTicks(this.getInvulnerableTicksForCurrentDifficulty());
     }
 
+    @SuppressWarnings("unused")
     public BlockState getModelForCurrentStage() {
         return BlockRegistry.BRAMBLE_FRAME.get()
                 .defaultBlockState()

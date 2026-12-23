@@ -70,6 +70,20 @@ public class WoodSets {
             true
     ));
 
+    public static final WoodSet CHARRED = register(new WoodSet(
+            Constants.MOD_ID,
+            "charred",
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .instrument(NoteBlockInstrument.DIDGERIDOO)
+                    .strength(0.5F, 0.25F)
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava(),
+            0.5f,
+            false,
+            true
+    ));
+
     public static final WoodSet HEARTWOOD = register(new WoodSet(
             Constants.MOD_ID,
             "heartwood",

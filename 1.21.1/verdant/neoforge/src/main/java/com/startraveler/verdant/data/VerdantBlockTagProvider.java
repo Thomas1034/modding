@@ -127,6 +127,18 @@ public class VerdantBlockTagProvider extends RootboundBlockTagProvider {
         this.tag(VerdantTags.Blocks.MINEABLE_WITH_MACHETE).addTag(BlockTags.SWORD_INSTANTLY_MINES);
         this.tag(VerdantTags.Blocks.MINEABLE_WITH_MACHETE).addTag(BlockTags.SWORD_EFFICIENT);
 
+        this.tag(VerdantTags.Blocks.CHARS).addTag(VerdantTags.Blocks.CHARS_CHARRED_LEAVES);
+        this.tag(VerdantTags.Blocks.CHARS).addTag(VerdantTags.Blocks.CHARS_CHARRED_LOGS);
+        this.tag(VerdantTags.Blocks.CHARS).addTag(VerdantTags.Blocks.CHARS_CHARRED_FRAME);
+        this.tag(VerdantTags.Blocks.CHARS).addTag(VerdantTags.Blocks.CHARS_TOXIC_ASH);
+        this.tag(VerdantTags.Blocks.CHARS).addTag(VerdantTags.Blocks.STRANGLER_VINES);
+        this.tag(VerdantTags.Blocks.CHARS_CHARRED_LOGS)
+                .addTags(WoodSets.STRANGLER.getLogs(), WoodSets.HEARTWOOD.getLogs());
+        this.tag(VerdantTags.Blocks.CHARS_CHARRED_LEAVES).addTag(VerdantTags.Blocks.STRANGLER_LEAVES);
+        this.tag(VerdantTags.Blocks.CHARS_CHARRED_FRAME)
+                .add(BlockRegistry.FRAME_BLOCK.get(), BlockRegistry.PAPER_FRAME.get());
+        this.tag(VerdantTags.Blocks.CHARS_TOXIC_ASH)
+                .add(BlockRegistry.POISON_IVY_BLOCK.get(), BlockRegistry.PUTRID_FERTILIZER.get());
 
         this.tag(BlockTags.LEAVES).addTag(VerdantTags.Blocks.STRANGLER_LEAVES);
 
@@ -493,13 +505,14 @@ public class VerdantBlockTagProvider extends RootboundBlockTagProvider {
                 BlockRegistry.TOXIC_GRUS.get(),
                 BlockRegistry.TOXIC_ASH_BLOCK.get()
         );
-        this.tag(VerdantTags.Blocks.ALLOWS_ASH_SPREAD).addTag(WoodSets.DEAD.getLogs());
+        this.tag(VerdantTags.Blocks.ALLOWS_ASH_SPREAD).addTags(WoodSets.DEAD.getLogs(), WoodSets.CHARRED.getLogs());
         this.tag(VerdantTags.Blocks.ALLOWS_ASH_SPREAD).addTag(BlockTags.MOSS_REPLACEABLE);
         this.tag(VerdantTags.Blocks.ALLOWS_ASH_SPREAD).addTag(BlockTags.LUSH_GROUND_REPLACEABLE);
         this.tag(VerdantTags.Blocks.ALLOWS_ASH_SPREAD).addTag(BlockTags.SUPPORTS_BAMBOO);
 
         // Logs that don't support strangler vines
-        this.tag(VerdantTags.Blocks.DOES_NOT_SUPPORT_STRANGLER_VINES).addTag(WoodSets.DEAD.getLogs());
+        this.tag(VerdantTags.Blocks.DOES_NOT_SUPPORT_STRANGLER_VINES)
+                .addTags(WoodSets.DEAD.getLogs(), WoodSets.CHARRED.getLogs());
         this.tag(VerdantTags.Blocks.DOES_NOT_SUPPORT_STRANGLER_VINES).addTag(WoodSets.MANGO.getLogs());
         this.tag(VerdantTags.Blocks.DOES_NOT_SUPPORT_STRANGLER_VINES).addTag(WoodSets.HEARTWOOD.getLogs());
 

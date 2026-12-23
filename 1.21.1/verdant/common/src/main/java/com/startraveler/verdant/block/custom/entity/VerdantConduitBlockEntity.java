@@ -17,7 +17,7 @@
 package com.startraveler.verdant.block.custom.entity;
 
 import com.google.common.collect.Lists;
-import com.startraveler.verdant.block.VerdantGrower;
+import com.startraveler.verdant.block.EroderAndConverter;
 import com.startraveler.verdant.registry.BlockEntityTypeRegistry;
 import com.startraveler.verdant.registry.MobEffectRegistry;
 import net.minecraft.core.BlockPos;
@@ -41,7 +41,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 import java.util.function.Supplier;
 
-public class VerdantConduitBlockEntity extends BlockEntity implements VerdantGrower {
+public class VerdantConduitBlockEntity extends BlockEntity implements EroderAndConverter {
     public static final Supplier<MobEffectInstance> VERDANT_ENERGY = () -> new MobEffectInstance(
             MobEffectRegistry.VERDANT_ENERGY.asHolder(),
             205,
@@ -115,7 +115,7 @@ public class VerdantConduitBlockEntity extends BlockEntity implements VerdantGro
                 for (int j = 0; j < ATTEMPTS_PER_TICK; j++) {
                     int[] offset = randomPointInSphere(level.getRandom(), RADIUS);
                     BlockPos growAt = pos.offset(offset[0], offset[1], offset[2]);
-                    blockEntity.erodeOrGrow(serverLevel, growAt, false);
+                    blockEntity.erode(serverLevel, growAt, false);
 
                     BlockState forBoneMealing = level.getBlockState(growAt);
                     Block block = forBoneMealing.getBlock();
@@ -133,7 +133,7 @@ public class VerdantConduitBlockEntity extends BlockEntity implements VerdantGro
         }
     }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({"unchecked", "SameParameterValue"})
     private static void applyEffectInRadius(Level level, BlockPos pos, int radius, Supplier<MobEffectInstance>... effects) {
         AABB boxToCheck = AABB.ofSize(Vec3.atLowerCornerOf(pos), 1 + 2 * radius, 1 + 2 * radius, 1 + 2 * radius);
         List<Entity> toCheck = level.getEntities(null, boxToCheck);
@@ -207,7 +207,6 @@ public class VerdantConduitBlockEntity extends BlockEntity implements VerdantGro
 
     /**
      * Generates a random integer position within a sphere of radius r.
-     * By ChatGPT.
      *
      * @param radius The radius of the sphere.
      * @return An array of size 3 containing the random {x, y, z} position.

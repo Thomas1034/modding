@@ -1,0 +1,30 @@
+{
+  "parent": "verdant:fireflies",
+  "criteria": {
+    "use_balm": {
+      "conditions": {
+        "item": {
+          "items": "verdant:balm"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.verdant.balm.description"
+    },
+    "icon": {
+      "id": "verdant:balsam"
+    },
+    "title": {
+      "translate": "advancements.verdant.balm.title"
+    }
+  },
+  "requirements": [
+    [
+      "use_balm"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

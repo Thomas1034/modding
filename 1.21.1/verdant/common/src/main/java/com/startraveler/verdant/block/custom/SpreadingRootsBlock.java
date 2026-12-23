@@ -18,8 +18,8 @@ package com.startraveler.verdant.block.custom;
 
 import com.startraveler.rootbound.blocktransformer.BlockTransformer;
 import com.startraveler.rootbound.featureset.FeatureSet;
+import com.startraveler.verdant.block.EroderAndConverter;
 import com.startraveler.verdant.block.Hoeable;
-import com.startraveler.verdant.block.VerdantGrower;
 import com.startraveler.verdant.registry.BlockTransformerRegistry;
 import com.startraveler.verdant.registry.FeatureSetRegistry;
 import com.startraveler.verdant.util.VerdantTags;
@@ -52,6 +52,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
 
@@ -60,11 +61,8 @@ import java.util.List;
 import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
-// TODO make it destroy items that fall on it much more quickly, to prevent clutter (check to see if they're dropped
-// TODO by a player first, and don't decay them if they are)
-public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable, BonemealableBlock {
+public class SpreadingRootsBlock extends Block implements EroderAndConverter, Hoeable, BonemealableBlock {
     public static final float ACTIVE_SPREAD_RATE = 0.25f;
-    public static final float INACTIVE_SPREAD_RATE_FACTOR = 1f / 16f;
     // The maximum distance the block can be from water.
     public static final int MAX_DISTANCE = 7;
     // The minimum distance the block can be from water.
@@ -190,7 +188,10 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
                 this.defaultBlockState(),
                 serverLevel,
                 context.getClickedPos()
-        ) : this.defaultBlockState()).setValue(SNOWY, countsAsSnowAbove(above));
+        ) : this.defaultBlockState()).setValue(
+                SNOWY,
+                countsAsSnowAbove(above)
+        );
     }
 
     // Very important!
@@ -200,16 +201,22 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
         builder.add(WATER_DISTANCE, ACTIVE, CONTEXT, SUCCESSFULLY_SPREAD, SNOWY);
     }
 
-    // This handles erosion, growth, and (eventually) placing features like
+    // This handles erosion, growth, and placing features like
     // grass, bushes, vines, etc.
     // Returns whether any erosion or growth succeeded.
-    public boolean grow(@NotNull BlockState state, ServerLevel level, @NotNull BlockPos pos) {
+    public void grow(@NotNull BlockState state, ServerLevel level, @NotNull BlockPos pos) {
+        this.spreadTerrain(state, level, pos);
+        this.placeFeature(state, level, pos);
+    }
+
+    private boolean spreadTerrain(@NotNull BlockState state, ServerLevel level, @NotNull BlockPos pos) {
 
         boolean anySucceeded = false;
         // First, check if the state is wet.
         // This is important for erosion; some things can only be
         // eroded with access to water.
         boolean isWet = state.getValue(WATER_DISTANCE) < MAX_DISTANCE;
+        BlockTransformer eroder = this.getEroder(level, isWet);
         // Spread everywhere in the radius.
         BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos();
         int posX = pos.getX();
@@ -217,17 +224,27 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
         int posZ = pos.getZ();
         for (int[] offset : OFFSETS_TO_SPREAD_TO) {
             mutableBlockPos.set(posX + offset[0], posY + offset[1], posZ + offset[2]);
-            anySucceeded |= this.erodeOrGrow(level, mutableBlockPos, isWet);
+            anySucceeded |= this.spreadTo(level, mutableBlockPos, eroder);
         }
-        anySucceeded |= this.placeFeature(state, level, pos);
         return anySucceeded;
     }
 
-    public boolean placeFeature(@NotNull BlockState state, @NotNull ServerLevel level, BlockPos pos) {
+    private boolean spreadTo(ServerLevel level, BlockPos pos, BlockTransformer eroder) {
+        if (!level.isInValidBounds(pos)) {
+            return false;
+        }
+        LevelChunk chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+        return chunk != null && this.erode(chunk.getBlockState(pos), level, pos, eroder);
+    }
+
+    public void placeFeature(@NotNull BlockState state, @NotNull ServerLevel level, BlockPos pos) {
         Registry<FeatureSet> featureSetRegistry = level.registryAccess().lookupOrThrow(FeatureSet.KEY);
         ContextType context = state.getValueOrElse(CONTEXT, ContextType.DEFAULT);
         FeatureSet featureSet = featureSetRegistry.get(context.featureSet()).orElseThrow().value();
-        return featureSet.place(level, pos.offset(context.offset()));
+        if (featureSet.entries().isEmpty()) {
+            return;
+        }
+        featureSet.place(level, pos.offset(context.offset()));
     }
 
     // Returns true if the block at the given position can be grassy.
@@ -259,12 +276,12 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
     // Handles bone mealing. Fairly straightforward.
     @Override
     public boolean isValidBonemealTarget(@NotNull LevelReader level, @NotNull BlockPos pos, @NotNull BlockState state) {
-        return state.getValue(ACTIVE);
+        return true;
     }
 
     @Override
     public boolean isBonemealSuccess(@NotNull Level level, @NotNull RandomSource random, @NotNull BlockPos pos, @NotNull BlockState state) {
-        return this.isValidBonemealTarget(level, pos, state);
+        return true;
     }
 
     @Override
@@ -310,8 +327,9 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
 
         boolean snowy = countsAsSnowAbove(aboveState);
 
-        // Initial activation state.
-        boolean canBeActive = this.isGrassy || (this.hasAlternateWetness && (this.isWet != this.canBeWet(state)));
+        // Keep an active spreading front active. A settled block only wakes for
+        // transformable terrain; exposure alone is handled by feature growth.
+        boolean canBeActive = state.getValue(ACTIVE);
 
         // Water propagation.
         int distance = MAX_DISTANCE;
@@ -338,15 +356,6 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
                         neighbor
                 ) || roots.isValidInput(access, neighbor);
 
-                // Fallback:
-                // exposed/non-solid neighbors also permit activity.
-                if (!canBeActive) {
-
-                    neighborPos.setWithOffset(pos, direction);
-
-                    canBeActive = !neighbor.isCollisionShapeFullBlock(level, neighborPos);
-
-                }
             }
 
             // Early exit once fully hydrated and active.
@@ -396,7 +405,6 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
     // This is anticipated to cause the most lag.
     @Override
     public void randomTick(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull RandomSource rand) {
-        // If it is ticking while inactive, there is a problem.
         if (!state.getValue(ACTIVE)) {
             return;
         }
@@ -413,33 +421,40 @@ public class SpreadingRootsBlock extends Block implements VerdantGrower, Hoeable
             // Update the state, copying all applicable properties.
             state = BlockTransformer.copyProperties(state, this.alternateWet.get().get());
         }
-        // Erode or spread, and grow.
-        if (rand.nextFloat() < this.chanceToSpread(state)) {
-            boolean wasPreviouslyUnsuccessful = state.getValue(SUCCESSFULLY_SPREAD);
-            boolean successfullySpread = this.grow(state, level, pos);
-            if (wasPreviouslyUnsuccessful && !successfullySpread) {
-                state = state.setValue(ACTIVE, false);
-            } else {
-                state = state.setValue(SUCCESSFULLY_SPREAD, successfullySpread);
-            }
+        // Neighbor updates can reactivate settled roots when terrain becomes
+        // transformable again.
+        if (rand.nextFloat() < this.chanceToSpread()) {
+            boolean successfullySpread = this.spreadTerrain(state, level, pos);
+            state = state.setValue(SUCCESSFULLY_SPREAD, successfullySpread)
+                    .setValue(ACTIVE, successfullySpread);
+            // Feature placement does not count as successful terrain spread.
+            this.placeFeature(state, level, pos);
         }
         // Set the state in the world.
         if (state != originalState) {
             BlockState updatedOriginalStateAfterFeaturePlacement = level.getBlockState(pos);
             if (updatedOriginalStateAfterFeaturePlacement.is(this)) {
-                level.setBlockAndUpdate(pos, state);
+                if (updatedOriginalStateAfterFeaturePlacement == originalState && state.is(this) && state.getValue(SNOWY) == originalState.getValue(
+                        SNOWY) && state.getValue(WATER_DISTANCE).intValue() == originalState.getValue(WATER_DISTANCE)
+                        .intValue() && state.getValue(CONTEXT) == originalState.getValue(CONTEXT)) {
+                    // ACTIVE and SUCCESSFULLY_SPREAD are only used on the server.
+                    // Their changes do not need client or neighbor shape updates.
+                    level.setBlock(pos, state, Block.UPDATE_KNOWN_SHAPE);
+                } else {
+                    level.setBlockAndUpdate(pos, state);
+                }
             }
         }
     }
 
-    // Checks if it can random tick. This significantly decreases lag!
+    // Settled ground performs no random-tick work.
     @Override
     public boolean isRandomlyTicking(@NotNull BlockState state) {
         return state.getValue(ACTIVE);
     }
 
-    protected float chanceToSpread(@NotNull BlockState state) {
-        return ACTIVE_SPREAD_RATE * (state.getValue(SUCCESSFULLY_SPREAD) ? 1 : INACTIVE_SPREAD_RATE_FACTOR);
+    protected float chanceToSpread() {
+        return ACTIVE_SPREAD_RATE;
     }
 
     public enum ContextType implements StringRepresentable {

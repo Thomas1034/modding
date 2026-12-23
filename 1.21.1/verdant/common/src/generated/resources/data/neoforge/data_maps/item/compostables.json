@@ -16,6 +16,10 @@
       "can_villager_compost": true,
       "chance": 0.3
     },
+    "verdant:charred_leaves": {
+      "can_villager_compost": true,
+      "chance": 0.3
+    },
     "verdant:coffee_berries": {
       "can_villager_compost": true,
       "chance": 0.65

@@ -2,6 +2,11 @@
   "entries": [
     {
       "type": "rootbound:configured_feature",
+      "configured_feature": "verdant:fixed_seagrass_tall",
+      "weight": 150
+    },
+    {
+      "type": "rootbound:configured_feature",
       "configured_feature": "verdant:fixed_seagrass_short",
       "weight": 100
     },
@@ -9,11 +14,6 @@
       "type": "rootbound:configured_feature",
       "configured_feature": "verdant:drowned_hemlock",
       "weight": 1
-    },
-    {
-      "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:fixed_seagrass_tall",
-      "weight": 150
     },
     {
       "type": "rootbound:configured_feature",

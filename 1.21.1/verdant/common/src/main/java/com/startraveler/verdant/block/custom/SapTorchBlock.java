@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
 public class SapTorchBlock extends TorchBlock {
-    public static final int FIREFLY_CHANCE = 8;
+    public static final float FIREFLY_CHANCE = 1.0f;
 
     public SapTorchBlock(SimpleParticleType particleType, Properties properties) {
         super(particleType, properties);
@@ -18,12 +18,16 @@ public class SapTorchBlock extends TorchBlock {
 
     @Override
     public void animateTick(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull RandomSource random) {
-        double x = (double) pos.getX() + (double) 0.5F;
-        double y = (double) pos.getY() + 0.7;
-        double z = (double) pos.getZ() + (double) 0.5F;
+        double x = pos.getX() + 0.5F;
+        double y = pos.getY() + 0.7;
+        double z = pos.getZ() + 0.5F;
         level.addParticle(ParticleTypes.SMOKE, x, y, z, 0.0F, 0.0F, 0.0F);
-        if (random.nextInt(FIREFLY_CHANCE) == 0) {
-            level.addParticle(this.flameParticle, x, y + 0.425, z, 0.0F, 0.0F, 0.0F);
+
+        if (random.nextDouble() <= FIREFLY_CHANCE) {
+            double fireflyX = pos.getX() + random.nextDouble() * 10.0F - 5.0F;
+            double fireflyY = pos.getY() + random.nextDouble() * 5.0F;
+            double fireflyZ = pos.getZ() + random.nextDouble() * 10.0F - 5.0F;
+            level.addParticle(this.flameParticle, fireflyX, fireflyY, fireflyZ, 0.0F, 0.0F, 0.0F);
         }
     }
 }

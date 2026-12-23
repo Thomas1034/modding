@@ -34,7 +34,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
@@ -43,7 +43,10 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 public class StranglerLeavesBlock extends GradientLeavesBlock {
-    private static final double GROWING_RADIUS = 4.4;
+    private static final double VINE_MIN_RADIUS = 2.5;
+    private static final double VINE_MIN_RADIUS_SQUARED = VINE_MIN_RADIUS * VINE_MIN_RADIUS;
+    private static final double GROWING_RADIUS = 5;
+    private static final double GROWING_RADIUS_SQUARED = GROWING_RADIUS * GROWING_RADIUS;
     private static final VoxelShape SUPPORT_SHAPE = Shapes.block();
     public static int MIN_AGE = 0;
     public static int MAX_AGE = 2;
@@ -80,9 +83,11 @@ public class StranglerLeavesBlock extends GradientLeavesBlock {
 
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos().set(initial);
         int distance = 0;
-        while ((!checker.test(level.getBlockState(pos))) && (max < 0 || distance <= max)) {
-
-            pos = pos.move(direction);
+        while (max < 0 || distance <= max) {
+            if (checker.test(level.getBlockState(pos))) {
+                return distance;
+            }
+            pos.move(direction);
             distance++;
         }
         return distance;
@@ -94,6 +99,13 @@ public class StranglerLeavesBlock extends GradientLeavesBlock {
     public static int getDistanceTillBlock(Level level, BlockPos initial, Direction direction, int max) {
         Predicate<BlockState> checker = (state) -> !state.isAir();
         return getDistanceTill(level, initial, direction, checker, max);
+    }
+
+    private static double weightedDistanceSquared(BlockPos pos, BlockPos support) {
+        double dx = pos.getX() - support.getX();
+        double dy = pos.getY() - support.getY();
+        double dz = pos.getZ() - support.getZ();
+        return dx * dx + 4 * dy * dy + dz * dz;
     }
 
     @Override
@@ -130,6 +142,10 @@ public class StranglerLeavesBlock extends GradientLeavesBlock {
         if (distance >= GRADIENT_MAX_DISTANCE - 1) {
             return;
         }
+        BlockPos supportingLog = this.gradientDescent(pos, level, state);
+        if (supportingLog == null) {
+            return;
+        }
         LeafyStranglerVineBlock leafyVine = BlockRegistry.LEAFY_STRANGLER_VINE.get();
         // Find every direction it can grow there.
         BlockState newVine = leafyVine.defaultBlockState();
@@ -142,31 +158,24 @@ public class StranglerLeavesBlock extends GradientLeavesBlock {
             }
         }
         if (canPlace) {
-            state = newVine;
+            state = newVine.setValue(BlockStateProperties.WATERLOGGED, state.getFluidState().is(Fluids.WATER));
             level.setBlockAndUpdate(pos, state);
         }
 
-        // Find the log supporting this leaf block.
-        BlockPos supportingLog = this.gradientDescent(pos, level, state);
         // Find the distance to that log.
         // Vertical scale is more important.
-        double distanceToLog = supportingLog != null ? Vec3.atCenterOf(supportingLog)
-                .subtract(Vec3.atCenterOf(pos))
-                .multiply(1, 2, 1)
-                .length() : Double.MAX_VALUE;
+        double distanceSquaredToLog = weightedDistanceSquared(pos, supportingLog);
 
         // Ensure that this block is within the growing radius.
         boolean grewShelf = false;
-        if ((distanceToLog < GROWING_RADIUS)) {
-            //this.basicSpread(level, pos);
-            grewShelf = tryToGrowShelf(level, pos, 2, 3);
-            // tryToSpreadBasedOnDistanceFromLog(level, pos, 3, 5, distanceToLog);
+        if (distanceSquaredToLog < GROWING_RADIUS_SQUARED) {
+            grewShelf = tryToGrowShelf(level, pos, supportingLog, 2, 3);
         }
         if (!grewShelf) {
 
             int age = state.getValueOrElse(AGE, MIN_AGE);
             if (age == MAX_AGE) {
-                if (distanceToLog > 2.5) {
+                if (distanceSquaredToLog > VINE_MIN_RADIUS_SQUARED) {
                     this.tryToGrowVine(level, pos.below());
                 }
             } else if (state.hasProperty(AGE)) {
@@ -178,7 +187,7 @@ public class StranglerLeavesBlock extends GradientLeavesBlock {
 
     private void tryToGrowVine(Level level, BlockPos below) {
         BlockState state = level.getBlockState(below);
-        if (!state.is(BlockTags.REPLACEABLE) || state.is(VerdantTags.Blocks.TENDRILS)) {
+        if (state.is(VerdantTags.Blocks.TENDRILS) || !(state.is(BlockTags.REPLACEABLE) || state.is(BlockTags.REPLACEABLE_BY_TREES))) {
             return;
         }
         // Now set the block. There's a chance it places a tendril instead.
@@ -193,7 +202,23 @@ public class StranglerLeavesBlock extends GradientLeavesBlock {
     }
 
     @SuppressWarnings("SameParameterValue")
-    private boolean tryToGrowShelf(Level level, BlockPos pos, int maxShelfThickness, int minAirGap) {
+    private boolean tryToGrowShelf(Level level, BlockPos pos, BlockPos supportingLog, int maxShelfThickness, int minAirGap) {
+
+        boolean hasOpenNeighbor = false;
+        for (Direction direction : Direction.values()) {
+            BlockPos neighbor = pos.relative(direction);
+            if (weightedDistanceSquared(neighbor, supportingLog) >= GROWING_RADIUS_SQUARED) {
+                continue;
+            }
+            BlockState neighborState = level.getBlockState(neighbor);
+            if (!neighborState.is(VerdantTags.Blocks.STRANGLER_LEAVES) && neighborState.is(VerdantTags.Blocks.STRANGLER_VINE_REPLACEABLES)) {
+                hasOpenNeighbor = true;
+                break;
+            }
+        }
+        if (!hasOpenNeighbor) {
+            return false;
+        }
 
         int numberOfBlocksAbove = getDistanceTillAir(level, pos, Direction.UP, maxShelfThickness + 2);
         // Check the number of blocks till there's air, to compare to the shelf
@@ -239,13 +264,17 @@ public class StranglerLeavesBlock extends GradientLeavesBlock {
             return false;
         }
 
-        boolean successfullyPlaced = false;
+        boolean grew = false;
         for (Direction d : Direction.values()) {
             BlockPos neighbor = pos.relative(d);
-            successfullyPlaced = successfullyPlaced || trySpreadLeafBlock(level, neighbor);
+            if (weightedDistanceSquared(neighbor, supportingLog) < GROWING_RADIUS_SQUARED && trySpreadLeafBlock(
+                    level,
+                    neighbor
+            )) {
+                grew = true;
+            }
         }
-        successfullyPlaced = successfullyPlaced || trySpreadLeafBlock(level, pos.above());
-        return successfullyPlaced;
+        return grew;
     }
 
     // Attempts to place a verdant leaf block there.
@@ -258,8 +287,13 @@ public class StranglerLeavesBlock extends GradientLeavesBlock {
             return false;
         }
 
+        if (!state.is(VerdantTags.Blocks.STRANGLER_VINE_REPLACEABLES)) {
+            return false;
+        }
+
         // If it's too close to the ground or to a non-leaf block, return early.
         int distanceToCheck = 2;
+        BlockPos.MutableBlockPos checkPos = new BlockPos.MutableBlockPos();
         for (int i = -distanceToCheck; i <= distanceToCheck; i++) {
             for (int j = -distanceToCheck; j <= distanceToCheck; j++) {
                 for (int k = -distanceToCheck; k <= distanceToCheck; k++) {
@@ -283,8 +317,9 @@ public class StranglerLeavesBlock extends GradientLeavesBlock {
                         continue;
                     }
 
-                    BlockState stateToCheck = level.getBlockState(pos);
-                    if (!stateToCheck.isAir() && !stateToCheck.is(BlockTags.REPLACEABLE) && !stateToCheck.is(VerdantTags.Blocks.STRANGLER_VINE_REPLACEABLES) && !stateToCheck.is(
+                    checkPos.set(pos.getX() + i, pos.getY() + j, pos.getZ() + k);
+                    BlockState stateToCheck = level.getBlockState(checkPos);
+                    if (!stateToCheck.isAir() && !stateToCheck.is(BlockTags.REPLACEABLE) && !stateToCheck.is(VerdantTags.Blocks.STRANGLER_VINE_REPLACEABLES) && !stateToCheck.is(VerdantTags.Blocks.STRANGLER_VINES) && !stateToCheck.is(
                             WoodSets.STRANGLER.getLogs()) && !stateToCheck.is(WoodSets.HEARTWOOD.getLogs()) && !stateToCheck.is(
                             VerdantTags.Blocks.STRANGLER_LEAVES) && !stateToCheck.is(BlockTags.LEAVES) && !stateToCheck.is(
                             BlockTags.LOGS)) {
@@ -294,17 +329,13 @@ public class StranglerLeavesBlock extends GradientLeavesBlock {
             }
         }
 
-        if (state.is(VerdantTags.Blocks.STRANGLER_VINE_REPLACEABLES)) {
-            BlockState placed = this.updateDistance(
-                    this.leaves.apply(level.getRandom()).defaultBlockState(),
-                    level,
-                    pos
-            );
-            level.setBlockAndUpdate(pos, placed);
-            return true;
-        }
-
-        return false;
+        BlockState placed = this.updateDistance(
+                this.leaves.apply(level.getRandom())
+                        .defaultBlockState()
+                        .setValue(BlockStateProperties.WATERLOGGED, state.getFluidState().is(Fluids.WATER)), level, pos
+        );
+        level.setBlockAndUpdate(pos, placed);
+        return true;
     }
 }
 

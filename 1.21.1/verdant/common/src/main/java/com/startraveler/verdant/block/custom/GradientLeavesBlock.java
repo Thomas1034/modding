@@ -51,7 +51,7 @@ public class GradientLeavesBlock extends LeavesBlock {
             OptionalDirection.class
     );
     public static final int GRADIENT_MIN_DISTANCE = 1;
-    public static final int GRADIENT_MAX_DISTANCE = 8;
+    public static final int GRADIENT_MAX_DISTANCE = 10;
     public static final IntegerProperty GRADIENT_DISTANCE = IntegerProperty.create(
             "gradient_distance",
             GRADIENT_MIN_DISTANCE,
@@ -91,7 +91,7 @@ public class GradientLeavesBlock extends LeavesBlock {
             tickAccess.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
-        int i = getDistanceAt(facingState) + 1;
+        int i = getDistanceAt(facingState, level, facingPos) + 1;
         if (i != 1 || state.getValue(GRADIENT_DISTANCE) != i) {
             tickAccess.scheduleTick(currentPos, this, 1);
         }
@@ -125,55 +125,58 @@ public class GradientLeavesBlock extends LeavesBlock {
         return updateDistance(state, context.getLevel(), context.getClickedPos());
     }
 
-    // May have an infinite loop if the gradient is not well-defined or has non-zero curl.
-    // If so, returns null.
+    // Follow only descending paths that end at a real support block.
     public BlockPos gradientDescent(BlockPos pos, LevelAccessor level, BlockState state) {
-        int counter = 0;
         int maxIterations = GRADIENT_MAX_DISTANCE + 2;
-        while (true) {
-            counter++;
+        for (int i = 0; i < maxIterations; i++) {
             Direction gradient = state.getOptionalValue(GRADIENT).orElse(OptionalDirection.EMPTY).direction();
             if (gradient == null) {
-                break;
+                return getDistanceAt(state, level, pos) == 0 ? pos : null;
             }
-            pos = pos.relative(gradient);
-            state = level.getBlockState(pos);
-            if (counter > maxIterations) {
+            BlockPos nextPos = pos.relative(gradient);
+            BlockState nextState = level.getBlockState(nextPos);
+            if (getDistanceAt(nextState, level, nextPos) >= getDistanceAt(state, level, pos)) {
                 return null;
             }
+            pos = nextPos;
+            state = nextState;
         }
-
-        return pos;
+        return null;
     }
 
-    // Returns the distance to the nearest available log, as stored in the given state.
-    // Very similar to how leaf blocks work; just changed to check for water instead of logs.
-    // Also doesn't bother redirecting through an optional, to save on computational resources.
-    // There's no need to make that many extra objects.
-    protected int getDistanceAt(BlockState state) {
+    // A vine anchors leaves only while one of its faces still borders a supporting log.
+    protected int getDistanceAt(BlockState state, LevelReader level, BlockPos pos) {
         if (state.is(VerdantTags.Blocks.SUSTAINS_STRANGLER_LEAVES)) {
-            return 0;
-        } else {
-            return state.hasProperty(GRADIENT_DISTANCE) ? state.getValue(GRADIENT_DISTANCE) : GRADIENT_MAX_DISTANCE;
+            if (!state.is(VerdantTags.Blocks.STRANGLER_VINES)) {
+                return 0;
+            }
+            for (Direction direction : Direction.values()) {
+                if (state.getValueOrElse(StranglerVineBlock.PROPERTY_FOR_FACE.get(direction), 0) > StranglerVineBlock.MIN_AGE) {
+                    BlockState neighbor = level.getBlockState(pos.relative(direction));
+                    if (neighbor.is(VerdantTags.Blocks.SUSTAINS_STRANGLER_LEAVES) &&
+                            !neighbor.is(VerdantTags.Blocks.STRANGLER_VINES)) {
+                        return 0;
+                    }
+                }
+            }
         }
+        return state.getValueOrElse(GRADIENT_DISTANCE, GRADIENT_MAX_DISTANCE);
     }
 
-    protected BlockState updateDistance(BlockState state, LevelAccessor level, BlockPos pos) {
+    protected BlockState updateDistance(BlockState state, Level level, BlockPos pos) {
         int distance = GRADIENT_MAX_DISTANCE;
         OptionalDirection gradient = OptionalDirection.EMPTY;
+        Direction previousDirection = state.getValue(GRADIENT).direction();
 
         BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
 
-        for (Direction direction : Direction.values()) {
+        for (Direction direction : Direction.allShuffled(level.getRandom())) {
             blockpos$mutableblockpos.setWithOffset(pos, direction);
-            int neighborDistance = getDistanceAt(level.getBlockState(blockpos$mutableblockpos)) + 1;
-            if (neighborDistance < distance) {
+            int neighborDistance = getDistanceAt(level.getBlockState(blockpos$mutableblockpos), level, blockpos$mutableblockpos) + 1;
+            if (neighborDistance < distance ||
+                    (neighborDistance == distance && distance < GRADIENT_MAX_DISTANCE && direction == previousDirection)) {
                 distance = neighborDistance;
                 gradient = OptionalDirection.of(direction);
-            }
-
-            if (distance == 1) {
-                break;
             }
         }
 

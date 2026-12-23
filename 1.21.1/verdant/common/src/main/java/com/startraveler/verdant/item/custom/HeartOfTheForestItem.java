@@ -16,7 +16,7 @@
  */
 package com.startraveler.verdant.item.custom;
 
-import com.startraveler.verdant.block.VerdantGrower;
+import com.startraveler.verdant.block.EroderAndConverter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -26,7 +26,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-public class HeartOfTheForestItem extends Item implements VerdantGrower {
+public class HeartOfTheForestItem extends Item implements EroderAndConverter {
 
     public HeartOfTheForestItem(Properties properties) {
         super(properties);
@@ -68,7 +68,7 @@ public class HeartOfTheForestItem extends Item implements VerdantGrower {
                 BlockPos posToTry = withinDist(holder.getOnPos(), 3, level.getRandom());
 
                 // Try to erode the block, then try to convert it.
-                this.erodeOrGrow(serverLevel, posToTry, holder.isInWaterOrRain());
+                this.erode(serverLevel, posToTry, holder.isInWaterOrRain());
             }
         }
     }

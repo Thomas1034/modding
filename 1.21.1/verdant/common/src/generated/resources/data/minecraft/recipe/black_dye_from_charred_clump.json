@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "minecraft:black_dye",
+  "ingredients": [
+    "verdant:charred_clump",
+    "verdant:charred_clump"
+  ],
+  "result": {
+    "id": "minecraft:black_dye"
+  }
+}

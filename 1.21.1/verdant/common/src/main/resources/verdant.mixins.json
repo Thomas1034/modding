@@ -7,9 +7,11 @@
   "mixins": [
     "AbstractArrowAccessors",
     "ArrowAccessors",
+    "BaseFireBlockMixin",
     "BoggedLikeVerdantFriendsMixin",
     "EntityGetterInvoker",
     "ExplosionDamageCalculatorMixin",
+    "FireBlockMixin",
     "IntangibilityPlayerTickMixin",
     "ItemStackDurabilityChangingMixin",
     "ItemStackUnbreakabilityMixin",
@@ -21,7 +23,6 @@
     "SlimeMixin",
     "WitchConvertToPoisonerViaLivingEntityMixin",
     "WitchMixin",
-    "BaseFireBlockMixin",
     "ZombieConvertToRootedMixin"
   ],
   "client": [

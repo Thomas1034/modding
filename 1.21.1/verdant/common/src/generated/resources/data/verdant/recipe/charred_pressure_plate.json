@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "verdant:charred_planks"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "verdant:charred_pressure_plate"
+  }
+}

@@ -21,6 +21,8 @@ import net.minecraft.resources.Identifier;
 
 public class BlockTransformerRegistry {
 
+    public static final Identifier EROSION_AND_ROOTS = transformer("erosion_and_roots");
+    public static final Identifier EROSION_WET_AND_ROOTS = transformer("erosion_wet_and_roots");
     public static final Identifier EROSION = transformer("erosion");
     public static final Identifier EROSION_WET = transformer("erosion_wet");
     public static final Identifier HOEING = transformer("hoeing");

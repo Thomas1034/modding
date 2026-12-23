@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class BaseFireBlockMixin {
 
     @ModifyReturnValue(method = "getState", at = @At("RETURN"))
-    private static BlockState addSapFire(BlockState original, @Local BlockState blockstate) {
+    private static BlockState addSapFire(BlockState original, @Local(name = "belowState") BlockState blockstate) {
         return SapFireBlock.canSurviveOnBlock(blockstate) ? BlockRegistry.SAP_FIRE.get()
                 .defaultBlockState() : original;
     }

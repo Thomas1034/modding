@@ -1,8 +1,9 @@
 {
   "values": [
     "verdant:mango_hanging_sign",
+    "verdant:charred_hanging_sign",
     "verdant:dead_hanging_sign",
-    "verdant:heartwood_hanging_sign",
-    "verdant:strangler_hanging_sign"
+    "verdant:strangler_hanging_sign",
+    "verdant:heartwood_hanging_sign"
   ]
 }

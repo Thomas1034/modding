@@ -178,7 +178,7 @@ public class VerdantEnglishUSLanguageProvider extends LanguageProvider {
         this.add("advancements.verdant.too_many_sacks.title", "No Turning Sack Now");
         this.add("advancements.verdant.too_many_sacks.description", "Fill your inventory with sacks.");
         this.add("advancements.verdant.stand_on_verdant_ground.title", "What's All That Green Stuff?");
-        this.add("advancements.verdant.stand_on_verdant_ground.description", "Set foot on a strange new type of grass");
+        this.add("advancements.verdant.stand_on_verdant_ground.description", "Set foot on a strange new type of grass.");
         this.add("advancements.verdant.stinking_blossom.title", "It Makes Silage Smell Like Roses");
         this.add(
                 "advancements.verdant.stinking_blossom.description",
@@ -191,7 +191,7 @@ public class VerdantEnglishUSLanguageProvider extends LanguageProvider {
         this.add("advancements.verdant.poison_ivy.title", "Leaves of Three");
         this.add("advancements.verdant.poison_ivy.description", "Discover why those vines are poison green.");
         this.add("advancements.verdant.toxic_ash.title", "Toxic Problem");
-        this.add("advancements.verdant.toxic_ash.description", "Smelt poison ivy to for an herbicidal product.");
+        this.add("advancements.verdant.toxic_ash.description", "Smelt poison ivy for an herbicidal product.");
         this.add("advancements.verdant.toxic_fishing.title", "Toxic Fishing");
         this.add("advancements.verdant.toxic_fishing.description", "Use toxic ashes to kill aquatic life.");
         this.add("advancements.verdant.toxic_solution.title", "Toxic Solution");
@@ -221,7 +221,7 @@ public class VerdantEnglishUSLanguageProvider extends LanguageProvider {
         this.add("advancements.verdant.rip_them_all_down.title", "Rip Them All Down");
         this.add(
                 "advancements.verdant.rip_them_all_down.description",
-                "Wage a war against the forest, and hold a very large amount of heartwood"
+                "Wage a war against the forest and hold a very large amount of heartwood."
         );
         this.add("creativetab.verdant.items", "Verdant Items");
         this.add("creativetab.verdant.foods", "Verdant Foods");
@@ -230,6 +230,10 @@ public class VerdantEnglishUSLanguageProvider extends LanguageProvider {
         this.add("creativetab.verdant.combat", "Verdant Combat");
         this.add("advancements.verdant.fireflies.title", "You Would Not Believe Your Eyes...");
         this.add("advancements.verdant.fireflies.description", "Attract fireflies with the scent of burning resin.");
+        this.add("advancements.verdant.balm.title", "Keep Balm and Carry On");
+        this.add("advancements.verdant.balm.description", "Use balm to cure your ills.");
+        this.add("advancements.verdant.multiple_balm_cure.title", "Somebody Set Up Us The Balm");
+        this.add("advancements.verdant.multiple_balm_cure.description", "Use balm to cure your ills.");
 
         // Now, do all the rest automagically.
         this.addBlockTranslations();

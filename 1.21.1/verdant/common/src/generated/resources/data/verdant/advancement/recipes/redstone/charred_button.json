@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_charred__planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "verdant:charred_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "verdant:charred_button"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_charred__planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "verdant:charred_button"
+    ]
+  }
+}

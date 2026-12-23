@@ -3,7 +3,6 @@ package com.startraveler.verdant.data.definitions;
 import com.startraveler.rootbound.blocktransformer.BlockTransformer;
 import com.startraveler.rootbound.blocktransformer.data.BlockTransformerData;
 import com.startraveler.rootbound.blocktransformer.data.BlockTransformerResultOption;
-import com.startraveler.verdant.Constants;
 import com.startraveler.verdant.registry.BlockRegistry;
 import com.startraveler.verdant.registry.BlockTransformerRegistry;
 import com.startraveler.verdant.registry.WoodSets;
@@ -150,11 +149,25 @@ public class BlockTransformerDefinitions {
         return new BlockTransformer(data, BlockTransformerRegistry.EROSION);
     }
 
+    public static BlockTransformer erosionAndRoots() {
+        List<BlockTransformerData> data = new ArrayList<>();
+        data.add(transformer(BlockTransformerRegistry.VERDANT_ROOTS));
+        data.add(transformer(BlockTransformerRegistry.EROSION));
+        return new BlockTransformer(data, BlockTransformerRegistry.EROSION_AND_ROOTS);
+    }
+
+    public static BlockTransformer erosionWetAndRoots() {
+        List<BlockTransformerData> data = new ArrayList<>();
+        data.add(transformer(BlockTransformerRegistry.VERDANT_ROOTS));
+        data.add(transformer(BlockTransformerRegistry.EROSION_WET));
+        return new BlockTransformer(data, BlockTransformerRegistry.EROSION_WET_AND_ROOTS);
+    }
+
     public static BlockTransformer erosionWet() {
 
         List<BlockTransformerData> data = new ArrayList<>();
 
-        data.add(transformer("erosion"));
+        data.add(transformer(BlockTransformerRegistry.EROSION));
         data.add(direct(Blocks.DIRT, Blocks.MUD));
         data.add(direct(Blocks.TERRACOTTA, Blocks.CLAY));
         data.add(direct(Blocks.RED_TERRACOTTA, Blocks.CLAY));
@@ -231,7 +244,10 @@ public class BlockTransformerDefinitions {
         data.add(direct(Blocks.MOSS_CARPET, BlockRegistry.DEAD_MOSS_CARPET.get()));
         data.add(direct(Blocks.PALE_MOSS_BLOCK, BlockRegistry.DEAD_MOSS_BLOCK.get()));
         data.add(direct(Blocks.PALE_MOSS_CARPET, BlockRegistry.DEAD_MOSS_CARPET.get()));
-        data.add(probability(Blocks.BUSH, Map.of(BlockRegistry.DEAD_GRASS.get(), 1, Blocks.AIR, 1, Blocks.DEAD_BUSH, 1)));
+        data.add(probability(
+                Blocks.BUSH,
+                Map.of(BlockRegistry.DEAD_GRASS.get(), 1, Blocks.AIR, 1, Blocks.DEAD_BUSH, 1)
+        ));
         data.add(direct(Blocks.AZALEA, Blocks.DEAD_BUSH));
         data.add(direct(Blocks.FLOWERING_AZALEA, Blocks.DEAD_BUSH));
         data.add(direct(Blocks.CAVE_VINES, Blocks.AIR));
@@ -262,6 +278,7 @@ public class BlockTransformerDefinitions {
         data.add(direct(WoodSets.DEAD.getStrippedLog().get(), WoodSets.DEAD.getStrippedLog().get()));
         data.add(directTag(BlockTags.CROPS, Blocks.AIR));
         data.add(directTag(BlockTags.DIRT, BlockRegistry.TOXIC_DIRT.get()));
+        data.add(directTag(BlockTags.GRASS_BLOCKS, BlockRegistry.TOXIC_DIRT.get()));
         data.add(direct(BlockRegistry.GRUS.get(), BlockRegistry.TOXIC_GRUS.get()));
         data.add(direct(BlockRegistry.STONY_GRUS.get(), BlockRegistry.TOXIC_GRUS.get()));
         data.add(direct(Blocks.LILY_PAD, Blocks.AIR));
@@ -367,13 +384,7 @@ public class BlockTransformerDefinitions {
     }
 
     @SuppressWarnings("SameParameterValue")
-    private static BlockTransformerData transformer(String transformer) {
-        return new BlockTransformerData(
-                Constants.id(transformer),
-                null,
-                null,
-                null,
-                null
-        );
+    private static BlockTransformerData transformer(Identifier transformer) {
+        return new BlockTransformerData(transformer, null, null, null, null);
     }
 }

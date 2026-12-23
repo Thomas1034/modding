@@ -41,12 +41,14 @@ public class FuelsRegistry {
         fuels.registerFuel(BlockRegistry.TALL_BUSH, 2 * WoodSet.BurnTimes.STICK);
         fuels.registerFuel(BlockRegistry.TALL_THORN_BUSH, 2 * WoodSet.BurnTimes.STICK);
         fuels.registerFuel(BlockRegistry.STRANGLER_LEAVES, WoodSet.BurnTimes.STICK);
+        fuels.registerFuel(BlockRegistry.CHARRED_LEAVES, WoodSet.BurnTimes.STICK);
         fuels.registerFuel(BlockRegistry.WILTED_STRANGLER_LEAVES, WoodSet.BurnTimes.STICK);
         fuels.registerFuel(BlockRegistry.THORNY_STRANGLER_LEAVES, WoodSet.BurnTimes.STICK);
         fuels.registerFuel(BlockRegistry.STRANGLER_VINE, WoodSet.BurnTimes.SIGN);
         fuels.registerFuel(BlockRegistry.LEAFY_STRANGLER_VINE, WoodSet.BurnTimes.SIGN);
         fuels.registerFuel(BlockRegistry.FRAME_BLOCK, WoodSet.BurnTimes.DOOR);
         fuels.registerFuel(BlockRegistry.VERDANT_RESIN_CLUMP.get(), 12 * WoodSet.BurnTimes.SINGLE_ITEM);
+        fuels.registerFuel(BlockRegistry.CHARRED_CLUMP.get(), 2 * WoodSet.BurnTimes.SINGLE_ITEM);
         fuels.registerFuel(ItemRegistry.BALSAM.get(), 24 * WoodSet.BurnTimes.SINGLE_ITEM);
     }
 

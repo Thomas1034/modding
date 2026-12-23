@@ -18,7 +18,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.EntityTypeTags;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -88,10 +87,7 @@ public class VerdantAdvancementProvider {
                                 .getOrThrow(VerdantTags.Structures.CONTAINS_VERDANT)))
         );
         builder.requirements(AdvancementRequirements.anyOf(List.of("pyramid")));
-        AdvancementHolder petrichor = builder.save(
-                writer,
-                Constants.id("petrichor")
-        );
+        AdvancementHolder petrichor = builder.save(writer, Constants.id("petrichor"));
 
 
         builder = Advancement.Builder.advancement();
@@ -116,10 +112,7 @@ public class VerdantAdvancementProvider {
                         .and(MobEffectRegistry.VERDANT_ENERGY.asHolder()))
         );
         builder.requirements(AdvancementRequirements.anyOf(List.of("heart", "conduit")));
-        AdvancementHolder overgrowth = builder.save(
-                writer,
-                Constants.id("overgrowth")
-        );
+        AdvancementHolder overgrowth = builder.save(writer, Constants.id("overgrowth"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
@@ -138,14 +131,11 @@ public class VerdantAdvancementProvider {
                 InventoryChangeTrigger.TriggerInstance.hasItems(BlockRegistry.VERDANT_CONDUIT.get())
         );
         builder.requirements(AdvancementRequirements.anyOf(List.of("conduit")));
-        AdvancementHolder museum = builder.save(
-                writer,
-                Constants.id("museum")
-        );
+        AdvancementHolder museum = builder.save(writer, Constants.id("museum"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(ItemRegistry.ROPE.get()),
+                new ItemStackTemplate(ItemRegistry.ROPE.get()),
                 Component.translatable("advancements.verdant.craft_rope.title"),
                 Component.translatable("advancements.verdant.craft_rope.description"),
                 null,
@@ -156,20 +146,18 @@ public class VerdantAdvancementProvider {
         );
         builder.parent(overgrowth);
         builder.addCriterion(
-                "craft_rope", RecipeCraftedTrigger.TriggerInstance.craftedItem(ResourceKey.create(
+                "craft_rope",
+                RecipeCraftedTrigger.TriggerInstance.craftedItem(ResourceKey.create(
                         Registries.RECIPE,
                         Constants.id("rope_from_strangler_tendril")
                 ))
         );
         builder.requirements(AdvancementRequirements.anyOf(List.of("craft_rope")));
-        AdvancementHolder craft_rope = builder.save(
-                writer,
-                Constants.id("craft_rope")
-        );
+        AdvancementHolder craft_rope = builder.save(writer, Constants.id("craft_rope"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(ItemRegistry.ROPE_COIL.get()),
+                new ItemStackTemplate(ItemRegistry.ROPE_COIL.get()),
                 Component.translatable("advancements.verdant.craft_rope_coil.title"),
                 Component.translatable("advancements.verdant.craft_rope_coil.description"),
                 null,
@@ -187,15 +175,12 @@ public class VerdantAdvancementProvider {
                 ))
         );
         builder.requirements(AdvancementRequirements.anyOf(List.of("craft_rope_coil")));
-        AdvancementHolder craft_rope_coil = builder.save(
-                writer,
-                Constants.id("craft_rope_coil")
-        );
+        AdvancementHolder craft_rope_coil = builder.save(writer, Constants.id("craft_rope_coil"));
 
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(ItemRegistry.SACK.get()),
+                new ItemStackTemplate(ItemRegistry.SACK.get()),
                 Component.translatable("advancements.verdant.craft_sack.title"),
                 Component.translatable("advancements.verdant.craft_sack.description"),
                 null,
@@ -213,15 +198,12 @@ public class VerdantAdvancementProvider {
                 ))
         );
         builder.requirements(AdvancementRequirements.anyOf(List.of("craft_sack")));
-        AdvancementHolder craft_sack = builder.save(
-                writer,
-                Constants.id("craft_sack")
-        );
+        AdvancementHolder craft_sack = builder.save(writer, Constants.id("craft_sack"));
 
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(ItemRegistry.SACK.get()),
+                new ItemStackTemplate(ItemRegistry.SACK.get()),
                 Component.translatable("advancements.verdant.many_sacks.title"),
                 Component.translatable("advancements.verdant.many_sacks.description"),
                 null,
@@ -239,15 +221,12 @@ public class VerdantAdvancementProvider {
                 ))
         );
         builder.requirements(AdvancementRequirements.anyOf(List.of("carry_sacks")));
-        AdvancementHolder many_sacks = builder.save(
-                writer,
-                Constants.id("many_sacks")
-        );
+        AdvancementHolder many_sacks = builder.save(writer, Constants.id("many_sacks"));
 
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(ItemRegistry.SACK.get()),
+                new ItemStackTemplate(ItemRegistry.SACK.get()),
                 Component.translatable("advancements.verdant.too_many_sacks.title"),
                 Component.translatable("advancements.verdant.too_many_sacks.description"),
                 null,
@@ -266,15 +245,12 @@ public class VerdantAdvancementProvider {
                 ))
         );
         builder.requirements(AdvancementRequirements.anyOf(List.of("carry_sacks")));
-        AdvancementHolder too_many_sacks = builder.save(
-                writer,
-                Constants.id("too_many_sacks")
-        );
+        AdvancementHolder too_many_sacks = builder.save(writer, Constants.id("too_many_sacks"));
 
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(BlockRegistry.VERDANT_GRASS_DIRT.get().asItem()),
+                new ItemStackTemplate(BlockRegistry.VERDANT_GRASS_DIRT.get().asItem()),
                 Component.translatable("advancements.verdant.stand_on_verdant_ground.title"),
                 Component.translatable("advancements.verdant.stand_on_verdant_ground.description"),
                 null,
@@ -295,15 +271,12 @@ public class VerdantAdvancementProvider {
                                         ))))
         );
         builder.requirements(AdvancementRequirements.allOf(List.of("on_verdant_ground")));
-        AdvancementHolder stand_on_verdant_ground = builder.save(
-                writer,
-                Constants.id("stand_on_verdant_ground")
-        );
+        AdvancementHolder stand_on_verdant_ground = builder.save(writer, Constants.id("stand_on_verdant_ground"));
 
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(WoodSets.STRANGLER.getLog().get().asItem()),
+                new ItemStackTemplate(WoodSets.STRANGLER.getLog().get().asItem()),
                 Component.translatable("advancements.verdant.inside_tree.title"),
                 Component.translatable("advancements.verdant.inside_tree.description"),
                 null,
@@ -321,15 +294,12 @@ public class VerdantAdvancementProvider {
                                         .of(registries.lookupOrThrow(Registries.BLOCK), WoodSets.STRANGLER.getLogs()))))
         );
         builder.requirements(AdvancementRequirements.allOf(List.of("inside_tree")));
-        AdvancementHolder inside_tree = builder.save(
-                writer,
-                Constants.id("inside_tree")
-        );
+        AdvancementHolder inside_tree = builder.save(writer, Constants.id("inside_tree"));
 
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(BlockRegistry.STINKING_BLOSSOM.get().asItem()),
+                new ItemStackTemplate(BlockRegistry.STINKING_BLOSSOM.get().asItem()),
                 Component.translatable("advancements.verdant.stinking_blossom.title"),
                 Component.translatable("advancements.verdant.stinking_blossom.description"),
                 null,
@@ -352,14 +322,11 @@ public class VerdantAdvancementProvider {
                 )))
         );
         builder.requirements(AdvancementRequirements.allOf(List.of("stinking_blossom")));
-        AdvancementHolder stinking_blossom = builder.save(
-                writer,
-                Constants.id("stinking_blossom")
-        );
+        AdvancementHolder stinking_blossom = builder.save(writer, Constants.id("stinking_blossom"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(BlockRegistry.THORN_BUSH.get().asItem()),
+                new ItemStackTemplate(BlockRegistry.THORN_BUSH.get().asItem()),
                 Component.translatable("advancements.verdant.thorn_bush.title"),
                 Component.translatable("advancements.verdant.thorn_bush.description"),
                 null,
@@ -388,14 +355,11 @@ public class VerdantAdvancementProvider {
                 )))
         );
         builder.requirements(AdvancementRequirements.anyOf(List.of("thorn_bush", "thorny_leaves")));
-        AdvancementHolder thorn_bush = builder.save(
-                writer,
-                Constants.id("thorn_bush")
-        );
+        AdvancementHolder thorn_bush = builder.save(writer, Constants.id("thorn_bush"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(BlockRegistry.SNAPLEAF.get().asItem()),
+                new ItemStackTemplate(BlockRegistry.SNAPLEAF.get().asItem()),
                 Component.translatable("advancements.verdant.trap_plant.title"),
                 Component.translatable("advancements.verdant.trap_plant.description"),
                 null,
@@ -415,14 +379,11 @@ public class VerdantAdvancementProvider {
                 )))
         );
         builder.requirements(AdvancementRequirements.allOf(List.of("trap_plant")));
-        AdvancementHolder trap_plant = builder.save(
-                writer,
-                Constants.id("trap_plant")
-        );
+        AdvancementHolder trap_plant = builder.save(writer, Constants.id("trap_plant"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(BlockRegistry.POISON_IVY.get().asItem()),
+                new ItemStackTemplate(BlockRegistry.POISON_IVY.get().asItem()),
                 Component.translatable("advancements.verdant.poison_ivy.title"),
                 Component.translatable("advancements.verdant.poison_ivy.description"),
                 null,
@@ -490,14 +451,11 @@ public class VerdantAdvancementProvider {
                 "poison_ivy_plant_above",
                 "poison_leaves"
         ))));
-        AdvancementHolder poison_ivy = builder.save(
-                writer,
-                Constants.id("poison_ivy")
-        );
+        AdvancementHolder poison_ivy = builder.save(writer, Constants.id("poison_ivy"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(ItemRegistry.TOXIC_ASH.get()),
+                new ItemStackTemplate(ItemRegistry.TOXIC_ASH.get()),
                 Component.translatable("advancements.verdant.toxic_ash.title"),
                 Component.translatable("advancements.verdant.toxic_ash.description"),
                 null,
@@ -512,14 +470,11 @@ public class VerdantAdvancementProvider {
                 InventoryChangeTrigger.TriggerInstance.hasItems(ItemRegistry.TOXIC_ASH.get())
         );
         builder.requirements(AdvancementRequirements.allOf(List.of("toxic_ash")));
-        AdvancementHolder toxic_ash = builder.save(
-                writer,
-                Constants.id("toxic_ash")
-        );
+        AdvancementHolder toxic_ash = builder.save(writer, Constants.id("toxic_ash"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(BlockRegistry.TOXIC_ASH_BLOCK.get().asItem()),
+                new ItemStackTemplate(BlockRegistry.TOXIC_ASH_BLOCK.get().asItem()),
                 Component.translatable("advancements.verdant.toxic_fishing.title"),
                 Component.translatable("advancements.verdant.toxic_fishing.description"),
                 null,
@@ -542,14 +497,11 @@ public class VerdantAdvancementProvider {
                 )
         );
         builder.requirements(AdvancementRequirements.allOf(List.of("toxic_fishing")));
-        AdvancementHolder toxic_fishing = builder.save(
-                writer,
-                Constants.id("toxic_fishing")
-        );
+        AdvancementHolder toxic_fishing = builder.save(writer, Constants.id("toxic_fishing"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(ItemRegistry.TOXIC_SOLUTION_BUCKET.get()),
+                new ItemStackTemplate(ItemRegistry.TOXIC_SOLUTION_BUCKET.get()),
                 Component.translatable("advancements.verdant.toxic_solution.title"),
                 Component.translatable("advancements.verdant.toxic_solution.description"),
                 null,
@@ -564,14 +516,11 @@ public class VerdantAdvancementProvider {
                 InventoryChangeTrigger.TriggerInstance.hasItems(ItemRegistry.TOXIC_SOLUTION_BUCKET.get())
         );
         builder.requirements(AdvancementRequirements.allOf(List.of("toxic_solution")));
-        AdvancementHolder toxic_solution = builder.save(
-                writer,
-                Constants.id("toxic_solution")
-        );
+        AdvancementHolder toxic_solution = builder.save(writer, Constants.id("toxic_solution"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(WoodSets.HEARTWOOD.getLog().get().asItem()),
+                new ItemStackTemplate(WoodSets.HEARTWOOD.getLog().get().asItem()),
                 Component.translatable("advancements.verdant.strong_trees.title"),
                 Component.translatable("advancements.verdant.strong_trees.description"),
                 null,
@@ -583,15 +532,12 @@ public class VerdantAdvancementProvider {
         builder.parent(stand_on_verdant_ground);
         builder.addCriterion("log", InventoryChangeTrigger.TriggerInstance.hasItems(WoodSets.HEARTWOOD.getLog().get()));
         builder.requirements(AdvancementRequirements.allOf(List.of("log")));
-        AdvancementHolder strong_trees = builder.save(
-                writer,
-                Constants.id("strong_trees")
-        );
+        AdvancementHolder strong_trees = builder.save(writer, Constants.id("strong_trees"));
 
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(BlockRegistry.DIRT_DIAMOND_ORE.get().asItem()),
+                new ItemStackTemplate(BlockRegistry.DIRT_DIAMOND_ORE.get().asItem()),
                 Component.translatable("advancements.verdant.deep_roots.title"),
                 Component.translatable("advancements.verdant.deep_roots.description"),
                 null,
@@ -614,15 +560,12 @@ public class VerdantAdvancementProvider {
         );
 
         builder.requirements(AdvancementRequirements.allOf(List.of("deep_roots")));
-        AdvancementHolder deep_roots = builder.save(
-                writer,
-                Constants.id("deep_roots")
-        );
+        AdvancementHolder deep_roots = builder.save(writer, Constants.id("deep_roots"));
 
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(Items.DIAMOND_AXE),
+                new ItemStackTemplate(Items.DIAMOND_AXE),
                 Component.translatable("advancements.verdant.rip_them_all_down.title"),
                 Component.translatable("advancements.verdant.rip_them_all_down.description"),
                 null,
@@ -641,14 +584,11 @@ public class VerdantAdvancementProvider {
         );
         builder.rewards(AdvancementRewards.Builder.experience(50));
         builder.requirements(AdvancementRequirements.allOf(List.of("rip_them_all_down")));
-        AdvancementHolder rip_them_all_down = builder.save(
-                writer,
-                Constants.id("rip_them_all_down")
-        );
+        AdvancementHolder rip_them_all_down = builder.save(writer, Constants.id("rip_them_all_down"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(ItemRegistry.RANCID_SLIME.get()),
+                new ItemStackTemplate(ItemRegistry.RANCID_SLIME.get()),
                 Component.translatable("advancements.verdant.inedible.title"),
                 Component.translatable("advancements.verdant.inedible.description"),
                 null,
@@ -674,14 +614,11 @@ public class VerdantAdvancementProvider {
 
         );
         builder.requirements(AdvancementRequirements.anyOf(List.of("rotten", "rancid")));
-        AdvancementHolder inedible = builder.save(
-                writer,
-                Constants.id("inedible")
-        );
+        AdvancementHolder inedible = builder.save(writer, Constants.id("inedible"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(ItemRegistry.ALOE_LEAF.get()),
+                new ItemStackTemplate(ItemRegistry.ALOE_LEAF.get()),
                 Component.translatable("advancements.verdant.aloe.title"),
                 Component.translatable("advancements.verdant.aloe.description"),
                 null,
@@ -719,7 +656,7 @@ public class VerdantAdvancementProvider {
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(BlockRegistry.WOODEN_SPIKES.get().asItem()),
+                new ItemStackTemplate(BlockRegistry.WOODEN_SPIKES.get().asItem()),
                 Component.translatable("advancements.verdant.wooden_spikes.title"),
                 Component.translatable("advancements.verdant.wooden_spikes.description"),
                 null,
@@ -745,14 +682,11 @@ public class VerdantAdvancementProvider {
         );
 
         builder.requirements(AdvancementRequirements.anyOf(List.of("craft_spikes_rope", "craft_spikes_string")));
-        AdvancementHolder wooden_spikes = builder.save(
-                writer,
-                Constants.id("wooden_spikes")
-        );
+        AdvancementHolder wooden_spikes = builder.save(writer, Constants.id("wooden_spikes"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(BlockRegistry.IRON_SPIKES.get().asItem()),
+                new ItemStackTemplate(BlockRegistry.IRON_SPIKES.get().asItem()),
                 Component.translatable("advancements.verdant.iron_spikes.title"),
                 Component.translatable("advancements.verdant.iron_spikes.description"),
                 null,
@@ -772,14 +706,11 @@ public class VerdantAdvancementProvider {
                 ))
         );
         builder.requirements(AdvancementRequirements.anyOf(List.of("craft_spikes")));
-        AdvancementHolder iron_spikes = builder.save(
-                writer,
-                Constants.id("iron_spikes")
-        );
+        AdvancementHolder iron_spikes = builder.save(writer, Constants.id("iron_spikes"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(BlockRegistry.WOODEN_TRAP.get().asItem()),
+                new ItemStackTemplate(BlockRegistry.WOODEN_TRAP.get().asItem()),
                 Component.translatable("advancements.verdant.wooden_trap.title"),
                 Component.translatable("advancements.verdant.wooden_trap.description"),
                 null,
@@ -798,14 +729,11 @@ public class VerdantAdvancementProvider {
                 ))
         );
         builder.requirements(AdvancementRequirements.anyOf(List.of("craft_trap")));
-        AdvancementHolder wooden_trap = builder.save(
-                writer,
-                Constants.id("wooden_trap")
-        );
+        AdvancementHolder wooden_trap = builder.save(writer, Constants.id("wooden_trap"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(BlockRegistry.IRON_TRAP.get().asItem()),
+                new ItemStackTemplate(BlockRegistry.IRON_TRAP.get().asItem()),
                 Component.translatable("advancements.verdant.iron_trap.title"),
                 Component.translatable("advancements.verdant.iron_trap.description"),
                 null,
@@ -825,14 +753,11 @@ public class VerdantAdvancementProvider {
                 ))
         );
         builder.requirements(AdvancementRequirements.anyOf(List.of("craft_trap")));
-        AdvancementHolder iron_trap = builder.save(
-                writer,
-                Constants.id("iron_trap")
-        );
+        AdvancementHolder iron_trap = builder.save(writer, Constants.id("iron_trap"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(BlockRegistry.GOLDEN_TRAP.get().asItem()),
+                new ItemStackTemplate(BlockRegistry.GOLDEN_TRAP.get().asItem()),
                 Component.translatable("advancements.verdant.golden_trap.title"),
                 Component.translatable("advancements.verdant.golden_trap.description"),
                 null,
@@ -852,14 +777,11 @@ public class VerdantAdvancementProvider {
                 ))
         );
         builder.requirements(AdvancementRequirements.anyOf(List.of("craft_trap")));
-        AdvancementHolder golden_trap = builder.save(
-                writer,
-                Constants.id("golden_trap")
-        );
+        AdvancementHolder golden_trap = builder.save(writer, Constants.id("golden_trap"));
 
         builder = Advancement.Builder.advancement();
         builder.display(
-                new  ItemStackTemplate(BlockRegistry.SAP_LANTERN.get().asItem()),
+                new ItemStackTemplate(BlockRegistry.SAP_LANTERN.get().asItem()),
                 Component.translatable("advancements.verdant.fireflies.title"),
                 Component.translatable("advancements.verdant.fireflies.description"),
                 null,
@@ -889,11 +811,30 @@ public class VerdantAdvancementProvider {
                 "place_fireflies_wall_torch",
                 "place_fireflies_lantern"
         )));
-        AdvancementHolder fireflies = builder.save(
-                writer,
-                Constants.id("fireflies")
+        AdvancementHolder fireflies = builder.save(writer, Constants.id("fireflies"));
+
+        builder = Advancement.Builder.advancement();
+        builder.display(
+                new ItemStackTemplate(ItemRegistry.BALSAM.get().asItem()),
+                Component.translatable("advancements.verdant.balm.title"),
+                Component.translatable("advancements.verdant.balm.description"),
+                null,
+                AdvancementType.TASK,
+                true,
+                true,
+                false
         );
+        builder.parent(fireflies);
+        builder.addCriterion(
+                "use_balm",
+                ConsumeItemTrigger.TriggerInstance.usedItem(
+                        registries.lookupOrThrow(Registries.ITEM),
+                        ItemRegistry.BALM.get()
+                )
+        );
+        builder.requirements(AdvancementRequirements.anyOf(List.of("use_balm")));
+        AdvancementHolder balm = builder.save(writer, Constants.id("use_balm"));
     }
-
-
 }
+
+

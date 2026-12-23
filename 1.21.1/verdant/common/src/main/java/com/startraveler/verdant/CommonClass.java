@@ -80,13 +80,20 @@ Changes:
 - Verdant rooted ground now causes compostable items (plus a few others, like sticks) to despawn quicker.
 - Strangler vines now do not grow on heartwood logs.
 - Renamed Heart Fragment to Burl.
+- Charred frames can no longer be ignited.
+- As usual, rebalanced verdant ground features.
 
 Features Added:
 - Balsam clump.
+- Charred wood set, produced when strangler logs and leaves burn. Not produced by other charred wood burning.
+- Charred clumps, a decorative placeable piece of charcoal also used as a niche crafting material.
+- Poison ivy blocks and frames now burn into charred counterparts.
+- Oozing Hearts have a complete overhaul; balsam and resin can now be directly farmed.
 
 Bugs Fixed:
 - Fixed a long-standing glitch where leafy strangler vines wouldn't grow leaves around them when they mature.
-
+- Sap lanterns and torches now correctly attract fireflies.
+- Adjusted strangler vine growth patterns and rates.
  */
 public class CommonClass {
 

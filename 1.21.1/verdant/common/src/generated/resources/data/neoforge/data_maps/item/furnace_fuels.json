@@ -1,5 +1,53 @@
 {
   "values": {
+    "verdant:charred_button": {
+      "burn_time": 50
+    },
+    "verdant:charred_door": {
+      "burn_time": 100
+    },
+    "verdant:charred_fence": {
+      "burn_time": 150
+    },
+    "verdant:charred_fence_gate": {
+      "burn_time": 150
+    },
+    "verdant:charred_hanging_sign": {
+      "burn_time": 400
+    },
+    "verdant:charred_log": {
+      "burn_time": 150
+    },
+    "verdant:charred_mosaic": {
+      "burn_time": 150
+    },
+    "verdant:charred_mosaic_slab": {
+      "burn_time": 75
+    },
+    "verdant:charred_mosaic_stairs": {
+      "burn_time": 150
+    },
+    "verdant:charred_planks": {
+      "burn_time": 150
+    },
+    "verdant:charred_pressure_plate": {
+      "burn_time": 150
+    },
+    "verdant:charred_sign": {
+      "burn_time": 100
+    },
+    "verdant:charred_slab": {
+      "burn_time": 75
+    },
+    "verdant:charred_stairs": {
+      "burn_time": 150
+    },
+    "verdant:charred_trapdoor": {
+      "burn_time": 150
+    },
+    "verdant:charred_wood": {
+      "burn_time": 150
+    },
     "verdant:dead_button": {
       "burn_time": 100
     },
@@ -164,6 +212,12 @@
     },
     "verdant:strangler_wood": {
       "burn_time": 300
+    },
+    "verdant:stripped_charred_log": {
+      "burn_time": 150
+    },
+    "verdant:stripped_charred_wood": {
+      "burn_time": 150
     },
     "verdant:stripped_dead_log": {
       "burn_time": 300

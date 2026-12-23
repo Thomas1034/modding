@@ -1,6 +1,7 @@
 {
   "values": [
     "#rootbound:dead_logs",
+    "#rootbound:charred_logs",
     "#rootbound:mango_logs",
     "#rootbound:heartwood_logs"
   ]

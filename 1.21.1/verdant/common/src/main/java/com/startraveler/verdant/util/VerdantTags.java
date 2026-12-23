@@ -45,10 +45,7 @@ public class VerdantTags {
             } else {
                 TAG_NAMES.add(name);
             }
-            TagKey<DamageType> key = TagKey.create(
-                    Registries.DAMAGE_TYPE,
-                    Constants.id(name)
-            );
+            TagKey<DamageType> key = TagKey.create(Registries.DAMAGE_TYPE, Constants.id(name));
             TAGS.add(key);
             return key;
         }
@@ -69,10 +66,7 @@ public class VerdantTags {
             } else {
                 TAG_NAMES.add(name);
             }
-            TagKey<MobEffect> key = TagKey.create(
-                    Registries.MOB_EFFECT,
-                    Constants.id(name)
-            );
+            TagKey<MobEffect> key = TagKey.create(Registries.MOB_EFFECT, Constants.id(name));
             TAGS.add(key);
             return key;
         }
@@ -113,6 +107,11 @@ public class VerdantTags {
         public static final TagKey<Block> SUSTAINS_OOZE_FISSURE = tag("sustains_ooze_fissure");
         public static final TagKey<Block> REPLACEABLE_BY_BRAMBLE = tag("replaceable_by_bramble");
         public static final TagKey<Block> MINEABLE_WITH_MACHETE = tag("mineable/machete");
+        public static final TagKey<Block> CHARS = tag("chars");
+        public static final TagKey<Block> CHARS_CHARRED_LOGS = tag("chars/charred_logs");
+        public static final TagKey<Block> CHARS_CHARRED_LEAVES = tag("chars/charred_leaves");
+        public static final TagKey<Block> CHARS_CHARRED_FRAME = tag("chars/charred_frame");
+        public static final TagKey<Block> CHARS_TOXIC_ASH = tag("chars/toxic_ash");
 
         private static TagKey<Block> tag(String name) {
             if (TAG_NAMES.contains(name)) {
@@ -120,10 +119,7 @@ public class VerdantTags {
             } else {
                 TAG_NAMES.add(name);
             }
-            TagKey<Block> tag = TagKey.create(
-                    Registries.BLOCK,
-                    Constants.id(name)
-            );
+            TagKey<Block> tag = TagKey.create(Registries.BLOCK, Constants.id(name));
             TAGS.add(tag);
             return tag;
         }
@@ -142,10 +138,7 @@ public class VerdantTags {
             } else {
                 TAG_NAMES.add(name);
             }
-            TagKey<Structure> tag = TagKey.create(
-                    Registries.STRUCTURE,
-                    Constants.id(name)
-            );
+            TagKey<Structure> tag = TagKey.create(Registries.STRUCTURE, Constants.id(name));
             TAGS.add(tag);
             return tag;
         }
@@ -186,10 +179,7 @@ public class VerdantTags {
             } else {
                 TAG_NAMES.add(name);
             }
-            TagKey<Item> tag = TagKey.create(
-                    Registries.ITEM,
-                    Constants.id(name)
-            );
+            TagKey<Item> tag = TagKey.create(Registries.ITEM, Constants.id(name));
             TAGS.add(tag);
             return tag;
         }
@@ -209,10 +199,7 @@ public class VerdantTags {
             } else {
                 TAG_NAMES.add(name);
             }
-            TagKey<EntityType<?>> tag = TagKey.create(
-                    Registries.ENTITY_TYPE,
-                    Constants.id(name)
-            );
+            TagKey<EntityType<?>> tag = TagKey.create(Registries.ENTITY_TYPE, Constants.id(name));
             TAGS.add(tag);
             return tag;
         }
@@ -229,10 +216,7 @@ public class VerdantTags {
             } else {
                 TAG_NAMES.add(name);
             }
-            TagKey<Biome> tag = TagKey.create(
-                    Registries.BIOME,
-                    Constants.id(name)
-            );
+            TagKey<Biome> tag = TagKey.create(Registries.BIOME, Constants.id(name));
             TAGS.add(tag);
             return tag;
         }

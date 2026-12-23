@@ -48,6 +48,7 @@ public class CompostablesRegistry {
         compostables.registerCompostability(BlockRegistry.POISON_STRANGLER_LEAVES.get(), 0.3f);
         compostables.registerCompostability(BlockRegistry.STRANGLER_LEAVES.get(), 0.3f);
         compostables.registerCompostability(BlockRegistry.WILTED_STRANGLER_LEAVES.get(), 0.3f);
+        compostables.registerCompostability(BlockRegistry.CHARRED_LEAVES.get(), 0.3f);
         compostables.registerCompostability(BlockRegistry.STRANGLER_TENDRIL.get(), 0.3f);
         compostables.registerCompostability(BlockRegistry.ROTTEN_WOOD.get(), 0.9f);
         compostables.registerCompostability(ItemRegistry.BITTER_CASSAVA_CUTTINGS.get(), 0.3f);

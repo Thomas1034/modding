@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_charred_boat": {
+      "conditions": {
+        "items": [
+          {
+            "items": "verdant:charred_boat"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_charred_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "verdant:charred_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rootbound:charred_boat_from_charred_planks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_charred_planks",
+      "has_charred_boat"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rootbound:charred_boat_from_charred_planks"
+    ]
+  }
+}

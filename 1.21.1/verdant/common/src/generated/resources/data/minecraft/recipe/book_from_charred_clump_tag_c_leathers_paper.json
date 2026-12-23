@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "minecraft:book",
+  "ingredients": [
+    "verdant:charred_clump",
+    "#c:leathers",
+    "minecraft:paper",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "minecraft:book"
+  }
+}

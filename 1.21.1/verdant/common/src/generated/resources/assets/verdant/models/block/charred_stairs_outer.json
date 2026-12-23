@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "verdant:block/charred_planks",
+    "side": "verdant:block/charred_planks",
+    "top": "verdant:block/charred_planks"
+  }
+}

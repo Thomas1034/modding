@@ -1,0 +1,11 @@
+{
+  "name": "verdant:erosion_and_roots",
+  "values": [
+    {
+      "transformer": "verdant:verdant_roots"
+    },
+    {
+      "transformer": "verdant:erosion"
+    }
+  ]
+}

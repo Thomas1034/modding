@@ -35,8 +35,6 @@ import java.util.function.Function;
  * an alias, ensuring the selection process remains efficient.
  * <p>
  * After preprocessing, selecting an item based on its weight is done in O(1) time.
- * <p>
- * Credit: Implementation by ChatGPT (OpenAI).
  */
 public class AliasBuilder {
 
@@ -52,6 +50,7 @@ public class AliasBuilder {
      * @return A function that takes a Random instance and returns a randomly
      * selected item based on the weights provided in the map.
      */
+    @SuppressWarnings("unchecked")
     public static <T> Function<RandomSource, T> build(Map<T, Integer> weightedMap) {
         // Convert the map entries to a list for easier processing.
         List<Map.Entry<T, Integer>> entries = new ArrayList<>(weightedMap.entrySet());
@@ -87,8 +86,8 @@ public class AliasBuilder {
         // Step 2: Construct the Alias Table using the small and large queues.
         while (!small.isEmpty() && !large.isEmpty()) {
             // Pop one item from each queue.
-            int smallIndex = small.poll();
-            int largeIndex = large.poll();
+            int smallIndex = small.remove();
+            int largeIndex = large.remove();
 
             // The small item gets the large item as its alias.
             alias[smallIndex] = largeIndex;

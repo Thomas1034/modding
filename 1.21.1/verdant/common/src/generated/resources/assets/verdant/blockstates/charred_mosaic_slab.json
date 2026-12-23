@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "verdant:block/charred_mosaic_slab"
+    },
+    "type=double": {
+      "model": "verdant:block/charred_mosaic"
+    },
+    "type=top": {
+      "model": "verdant:block/charred_mosaic_slab_top"
+    }
+  }
+}

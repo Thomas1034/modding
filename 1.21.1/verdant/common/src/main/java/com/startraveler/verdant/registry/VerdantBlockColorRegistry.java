@@ -45,6 +45,10 @@ public class VerdantBlockColorRegistry {
                 BlockRegistry.LEAFY_STRANGLER_VINE.get()
         );
         registry.register(
+                List.of(BlockTintSources.constant(0xFF64544D)),
+                BlockRegistry.CHARRED_LEAVES.get()
+        );
+        registry.register(
                 List.of(BlockTintSources.doubleTallGrass()),
                 BlockRegistry.TALL_BUSH.get(),
                 BlockRegistry.TALL_THORN_BUSH.get()

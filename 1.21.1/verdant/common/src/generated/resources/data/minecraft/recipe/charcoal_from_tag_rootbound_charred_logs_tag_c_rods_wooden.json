@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "minecraft:charcoal",
+  "ingredients": [
+    "#rootbound:charred_logs",
+    "#c:rods/wooden"
+  ],
+  "result": {
+    "id": "minecraft:charcoal"
+  }
+}

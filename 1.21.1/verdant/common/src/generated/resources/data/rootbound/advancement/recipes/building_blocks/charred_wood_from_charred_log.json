@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_charred_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": "verdant:charred_log"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_charred_wood": {
+      "conditions": {
+        "items": [
+          {
+            "items": "verdant:charred_wood"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rootbound:charred_wood_from_charred_log"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_charred_log",
+      "has_charred_wood"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rootbound:charred_wood_from_charred_log"
+    ]
+  }
+}

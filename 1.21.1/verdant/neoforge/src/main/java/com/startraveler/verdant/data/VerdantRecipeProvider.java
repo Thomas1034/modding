@@ -770,10 +770,59 @@ public class VerdantRecipeProvider extends RecipeProvider {
 
         shapeless(
                 List.of(Items.CHARCOAL, ItemRegistry.BLASTING_BLOOM.get()),
+                List.of(1, 2),
+                RecipeCategory.MISC,
+                Items.GUNPOWDER,
+                4
+        );
+
+        shapeless(
+                List.of(BlockRegistry.CHARRED_CLUMP.get()),
+                List.of(2),
+                RecipeCategory.MISC,
+                Items.BLACK_DYE,
+                1
+        );
+
+
+        shapeless(
+                List.of(BlockRegistry.CHARRED_CLUMP.get(), ItemRegistry.BLASTING_BLOOM.get()),
                 List.of(1, 1),
                 RecipeCategory.MISC,
                 Items.GUNPOWDER,
                 2
+        );
+
+        shapeless(
+                List.of(BlockRegistry.CHARRED_CLUMP.get(), Tags.Items.LEATHERS, Items.PAPER),
+                List.of(1, 1, 2),
+                RecipeCategory.MISC,
+                Items.BOOK,
+                1
+        );
+        shapeless(
+                List.of(BlockRegistry.CHARRED_CLUMP.get(), Tags.Items.FEATHERS, Items.BOOK),
+                List.of(1, 1, 1),
+                RecipeCategory.MISC,
+                Items.WRITABLE_BOOK,
+                1
+        );
+
+        shaped(
+                List.of("CC", "CC"),
+                List.of('C'),
+                List.of(BlockRegistry.CHARRED_CLUMP.get()),
+                RecipeCategory.MISC,
+                Items.CHARCOAL,
+                1
+        );
+        shaped(
+                List.of("C", "S"),
+                List.of('C', 'S'),
+                List.of(BlockRegistry.CHARRED_CLUMP.get(), Tags.Items.RODS_WOODEN),
+                RecipeCategory.MISC,
+                Items.TORCH,
+                1
         );
 
         shaped(
@@ -1181,13 +1230,7 @@ public class VerdantRecipeProvider extends RecipeProvider {
                 BlockRegistry.BALSAM_BLOCK.get(),
                 1
         );
-        shapeless(
-                RecipeCategory.MISC,
-                BlockRegistry.BALSAM_BLOCK.get(),
-                1,
-                BlockRegistry.BALSAM_CLUMP.get(),
-                9
-        );
+        shapeless(RecipeCategory.MISC, BlockRegistry.BALSAM_BLOCK.get(), 1, BlockRegistry.BALSAM_CLUMP.get(), 9);
 
         smeltingResultFromBase(BlockRegistry.VERDANT_RESIN_BLOCK.get(), BlockRegistry.SAP_BLOCK.get());
         smeltingResultFromBase(BlockRegistry.VERDANT_RESIN_CLUMP.get(), ItemRegistry.SAP_GLOB.get());
@@ -1216,6 +1259,14 @@ public class VerdantRecipeProvider extends RecipeProvider {
                         Items.GLISTERING_MELON_SLICE,
                         Items.GLASS_BOTTLE
                 ), List.of(1, 1, 1, 6), RecipeCategory.FOOD, ItemRegistry.NECTAR_BOTTLE.get(), 6
+        );
+
+        shapeless(
+                List.of(WoodSets.CHARRED.getLogs(), Tags.Items.RODS_WOODEN),
+                List.of(1, 1),
+                RecipeCategory.MISC,
+                Items.CHARCOAL,
+                1
         );
     }
 

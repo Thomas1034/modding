@@ -20,32 +20,27 @@ public class SapWallTorchBlock extends WallTorchBlock {
     @Override
     public void animateTick(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull RandomSource random) {
         Direction facingDirection = state.getValue(FACING);
-        double centerX = (double) pos.getX() + (double) 0.5F;
-        double centerY = (double) pos.getY() + 0.7;
-        double centerZ = (double) pos.getZ() + (double) 0.5F;
+        double centerX = pos.getX() + 0.5F;
+        double centerY = pos.getY() + 0.7;
+        double centerZ = pos.getZ() + 0.5F;
         double verticalOffset = 0.22;
         double horizontalOffset = 0.27;
         Direction antifacingDirection = facingDirection.getOpposite();
         level.addParticle(
                 ParticleTypes.SMOKE,
-                centerX + horizontalOffset * (double) antifacingDirection.getStepX(),
+                centerX + horizontalOffset * antifacingDirection.getStepX(),
                 centerY + verticalOffset,
-                centerZ + horizontalOffset * (double) antifacingDirection.getStepZ(),
+                centerZ + horizontalOffset * antifacingDirection.getStepZ(),
                 0.0F,
                 0.0F,
                 0.0F
         );
 
-        if (random.nextInt(FIREFLY_CHANCE) == 0) {
-            level.addParticle(
-                    this.flameParticle,
-                    centerX + horizontalOffset * (double) antifacingDirection.getStepX(),
-                    centerY + verticalOffset,
-                    centerZ + horizontalOffset * (double) antifacingDirection.getStepZ(),
-                    0.0F,
-                    0.0F,
-                    0.0F
-            );
+        if (random.nextDouble() <= FIREFLY_CHANCE) {
+            double fireflyX = pos.getX() + random.nextDouble() * 10.0F - 5.0F;
+            double fireflyY = pos.getY() + random.nextDouble() * 5.0F;
+            double fireflyZ = pos.getZ() + random.nextDouble() * 10.0F - 5.0F;
+            level.addParticle(this.flameParticle, fireflyX, fireflyY, fireflyZ, 0.0F, 0.0F, 0.0F);
         }
     }
 }

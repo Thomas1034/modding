@@ -56,8 +56,9 @@ public class FlammablesRegistry {
         flammables.registerFlammability(BlockRegistry.WILD_COFFEE, 60, 100);
         flammables.registerFlammability(BlockRegistry.COFFEE_CROP, 60, 100);
         flammables.registerFlammability(BlockRegistry.FRAME_BLOCK, 60, 100);
-        flammables.registerFlammability(BlockRegistry.CHARRED_FRAME_BLOCK, 60, 100);
         flammables.registerFlammability(BlockRegistry.PAPER_FRAME, 60, 100);
+        flammables.registerFlammability(BlockRegistry.POISON_IVY_BLOCK, 30, 60);
+        flammables.registerFlammability(BlockRegistry.PUTRID_FERTILIZER, 30, 60);
         flammables.registerFlammability(BlockRegistry.BLASTING_BUNCH, 60, 100);
         flammables.registerFlammability(BlockRegistry.MANGO_LEAVES, 60, 100);
     }

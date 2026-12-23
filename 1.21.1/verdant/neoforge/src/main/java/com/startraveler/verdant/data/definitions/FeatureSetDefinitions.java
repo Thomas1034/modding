@@ -20,20 +20,18 @@ import java.util.List;
 public class FeatureSetDefinitions {
 
     public static FeatureSet aboveGround(BootstrapContext<FeatureSet> bootstrap) {
-
         List<FeatureSet.Entry> entries = new ArrayList<>();
         HolderGetter<ConfiguredFeature<?, ?>> registry = bootstrap.lookup(Registries.CONFIGURED_FEATURE);
 
-        entries.add(configured(registry, Rarity.EXTREMELY_COMMON, VegetationFeatures.GRASS_JUNGLE));
-        entries.add(configured(registry, Rarity.EXTREMELY_COMMON, VegetationFeatures.TALL_GRASS));
-        entries.add(configured(registry, Rarity.EXTREMELY_COMMON, VegetationFeatures.BUSH));
-        entries.add(configured(registry, Rarity.EXTREMELY_COMMON, VegetationFeatures.GRASS));
-        entries.add(configured(registry, Rarity.EXTREMELY_COMMON, VegetationFeatures.LARGE_FERN));
-        entries.add(configured(registry, Rarity.COMMON, VegetationFeatures.GRASS));
+        entries.add(configured(registry, Rarity.OVERWHELMINGLY_COMMON, VegetationFeatures.GRASS_JUNGLE));
+        entries.add(configured(registry, Rarity.OVERWHELMINGLY_COMMON, VegetationFeatures.TALL_GRASS));
+        entries.add(configured(registry, Rarity.OVERWHELMINGLY_COMMON, VegetationFeatures.BUSH));
+        entries.add(configured(registry, Rarity.OVERWHELMINGLY_COMMON, VegetationFeatures.GRASS));
+        entries.add(configured(registry, Rarity.OVERWHELMINGLY_COMMON, VegetationFeatures.LARGE_FERN));
+        entries.add(configured(registry, Rarity.COMMON, VegetationFeatures.VINES));
         entries.add(configured(registry, Rarity.UNCOMMON, JSONFeatures.TALL_BUSHES));
         entries.add(configured(registry, Rarity.UNCOMMON, JSONFeatures.MIXED_BUSHES));
         entries.add(configured(registry, Rarity.UNCOMMON, JSONFeatures.STINKING_BLOSSOM_FLOOR));
-        entries.add(configured(registry, Rarity.UNCOMMON, VegetationFeatures.VINES));
         entries.add(configured(registry, Rarity.VERY_UNCOMMON, JSONFeatures.WILD_CASSAVA));
         entries.add(configured(registry, Rarity.VERY_UNCOMMON, JSONFeatures.WILD_UBE));
         entries.add(configured(registry, Rarity.EXTREMELY_UNCOMMON, JSONFeatures.RUE));

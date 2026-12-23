@@ -92,6 +92,7 @@ public class CreativeModeTabRegistry {
                         output.accept(ItemRegistry.SAP_TORCH.get());
                         output.accept(BlockRegistry.SAP_LANTERN.get());
                         output.accept(BlockRegistry.IMBUED_HEARTWOOD_LOG.get());
+                        output.accept(BlockRegistry.CHARRED_LEAVES.get());
                         output.accept(BlockRegistry.WILTED_STRANGLER_LEAVES.get());
                         output.accept(BlockRegistry.STRANGLER_LEAVES.get());
                         output.accept(BlockRegistry.POISON_STRANGLER_LEAVES.get());
@@ -159,6 +160,7 @@ public class CreativeModeTabRegistry {
                         output.accept(ItemRegistry.YOUNG_ALOE_LEAF.get());
                         output.accept(ItemRegistry.ALOE_LEAF.get());
                         output.accept(ItemRegistry.OLD_ALOE_LEAF.get());
+                        output.accept(BlockRegistry.CHARRED_CLUMP.get());
                         output.accept(ItemRegistry.SAP_GLOB.get());
                         output.accept(BlockRegistry.VERDANT_RESIN_CLUMP.get());
                         output.accept(ItemRegistry.VERDANT_RESIN_BRICK.get());

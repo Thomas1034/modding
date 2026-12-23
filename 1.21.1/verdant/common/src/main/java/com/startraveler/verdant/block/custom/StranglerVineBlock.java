@@ -16,7 +16,6 @@
  */
 package com.startraveler.verdant.block.custom;
 
-import com.startraveler.rootbound.blocktransformer.BlockTransformer;
 import com.startraveler.verdant.registry.BlockRegistry;
 import com.startraveler.verdant.registry.WoodSets;
 import com.startraveler.verdant.util.VerdantTags;
@@ -151,48 +150,30 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
         }
     }
 
-    public static boolean canGrowToFace(Level level, BlockPos pos, Direction direction) {
-        BlockState state = level.getBlockState(pos.relative(direction));
+    public static boolean canGrowToFace(LevelReader level, BlockPos pos, Direction direction) {
+        BlockPos supportPos = pos.relative(direction);
+        BlockState state = level.getBlockState(supportPos);
         if (!canSupportStranglerVine(state)) {
             return false;
         }
-        return state.isFaceSturdy(level, pos, direction.getOpposite());
+        return state.isFaceSturdy(level, supportPos, direction.getOpposite());
     }
 
     protected static boolean canSupportStranglerVine(BlockState state) {
         return (!state.is(VerdantTags.Blocks.DOES_NOT_SUPPORT_STRANGLER_VINES)) && (state.is(VerdantTags.Blocks.SUPPORTS_STRANGLER_VINES));
     }
 
-    // Spreads the vine to a nearby block.
+    // Spreads the vine to every supported site in the nearby cube.
     public void spread(Level level, BlockPos pos) {
-
-        ArrayList<BlockPos> validSites = getGrowthSites(level, pos, 1);
-
-        // Check if any valid sites were found.
-        if (!validSites.isEmpty()) {
-
-            // Pick a random location from the list.
-            BlockPos site = validSites.get(level.getRandom().nextInt(validSites.size()));
-
-            placeVine(level, site);
-        }
-    }
-
-    // Finds all valid growth sites in a 2n+1 cube.
-    public ArrayList<BlockPos> getGrowthSites(Level level, BlockPos pos, int n) {
-        // System.out.println("Finding growth sites.");
-        // Check every location in a 2n+1 cube. If it can spread there, add it to a
-        // list.
-        ArrayList<BlockPos> validSites = new ArrayList<>();
-        for (int i = -n; i <= n; i++) {
-            for (int j = -n; j <= n; j++) {
-                for (int k = -n; k <= n; k++) {
+        for (int i = -1; i <= 1; i++) {
+            for (int j = -1; j <= 1; j++) {
+                for (int k = -1; k <= 1; k++) {
                     // Get the proper position to check.
                     BlockPos here = pos.offset(i, j, k);
                     // Get the block state at that position.
                     BlockState hereBlockState = level.getBlockState(here);
                     // Check if it is replaceable.
-                    if (!hereBlockState.is(VerdantTags.Blocks.STRANGLER_VINE_REPLACEABLES)) {
+                    if (!hereBlockState.is(VerdantTags.Blocks.STRANGLER_VINE_REPLACEABLES) || hereBlockState.is(VerdantTags.Blocks.TENDRILS)) {
                         continue;
                     }
                     // Ensure it is not already a vine.
@@ -200,21 +181,30 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
                         continue;
                     }
                     // Get the fluid state at that position.
-                    FluidState hereFluidState = level.getFluidState(here);
+                    FluidState hereFluidState = hereBlockState.getFluidState();
                     if (!hereFluidState.is(Fluids.WATER) && !hereFluidState.isEmpty()) {
                         continue;
                     }
 
+                    BlockState vineState = hereBlockState.is(BlockTags.LEAVES)
+                            ? BlockRegistry.LEAFY_STRANGLER_VINE.get().defaultBlockState()
+                            : BlockRegistry.STRANGLER_VINE.get().defaultBlockState();
+                    boolean hasSupport = false;
                     for (Direction d : Direction.values()) {
                         if (canGrowToFace(level, here, d)) {
-                            validSites.add(here);
+                            vineState = vineState.setValue(PROPERTY_FOR_FACE.get(d), MIN_AGE + 1);
+                            hasSupport = true;
                         }
+                    }
+                    if (hasSupport) {
+                        level.setBlockAndUpdate(
+                                here,
+                                vineState.setValue(BlockStateProperties.WATERLOGGED, hereFluidState.is(Fluids.WATER))
+                        );
                     }
                 }
             }
         }
-
-        return validSites;
     }
 
     // Updates the block whenever there is a change next to it.
@@ -228,7 +218,21 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
         IntegerProperty propertyForDirection = PROPERTY_FOR_FACE.get(facing);
 
         int ageForDirection = state.getValue(propertyForDirection);
-        if (ageForDirection > MIN_AGE && !canSupportStranglerVine(state)) {
+        if (ageForDirection > MIN_AGE) {
+            for (Direction direction : Direction.values()) {
+                BlockPos leafPos = currentPos.relative(direction);
+                BlockState leafState = level.getBlockState(leafPos);
+                if (leafState.getBlock() instanceof GradientLeavesBlock) {
+                    tickAccess.scheduleTick(leafPos, leafState.getBlock(), 1);
+                }
+            }
+        }
+        if (ageForDirection > MIN_AGE && ageForDirection < MAX_AGE &&
+                (!canSupportStranglerVine(facingState) || !facingState.isFaceSturdy(
+                        level,
+                        facingPos,
+                        facing.getOpposite()
+                ))) {
             state = state.setValue(propertyForDirection, MIN_AGE);
         }
 
@@ -320,7 +324,6 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
 
 
         BlockState host = level.getBlockState(pos);
-        boolean shouldDecayToAir = false;
 
         // First, check if the host is a log.
         if (!canSupportStranglerVine(host)) {
@@ -340,7 +343,8 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
 
         // Check if this log has neighboring logs or decayed wood.
         if (!host.is(WoodSets.STRANGLER.getLogs()) && !this.hasLogOrVineNeighbors(level, pos)) {
-            shouldDecayToAir = true;
+            level.destroyBlock(pos, false);
+            return;
         }
 
         boolean canConsume = true;
@@ -351,10 +355,11 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
 
             BlockPos neighborPos = pos.relative(d);
             BlockState neighbor = level.getBlockState(neighborPos);
-            BlockState distantNeighbor = level.getBlockState(neighborPos.relative(d));
+            BlockState distantNeighbor = neighbor.is(VerdantTags.Blocks.STRANGLER_VINES)
+                    ? level.getBlockState(neighborPos.relative(d)) : null;
             // If the side is a fully grown vine, it's good to proceed after growing it to a
             // log.
-            if (neighbor.is(VerdantTags.Blocks.STRANGLER_VINES) && !distantNeighbor.is(VerdantTags.Blocks.STRANGLER_VINES)) {
+            if (distantNeighbor != null && !distantNeighbor.is(VerdantTags.Blocks.STRANGLER_VINES)) {
 
                 // If the vines are mature, keep checking.
                 if (neighbor.getValue(PROPERTY_FOR_FACE.get(d.getOpposite())) == MAX_AGE) {
@@ -378,10 +383,14 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
             }
         }
         // If it can consume the log, does so.
-        if (canConsume && !shouldDecayToAir) {
+        if (canConsume) {
+            Direction.Axis hostAxis = host.getOptionalValue(RotatedPillarBlock.AXIS).orElse(Direction.Axis.Y);
 
             for (BlockPos toGrow : positionsToGrow) {
-                level.setBlockAndUpdate(toGrow, this.log.apply(level.getRandom()).defaultBlockState());
+                level.setBlockAndUpdate(
+                        toGrow, this.log.apply(level.getRandom()).defaultBlockState()
+                                .trySetValue(RotatedPillarBlock.AXIS, hostAxis)
+                );
             }
 
             // Add particle and sound effect.
@@ -389,17 +398,15 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
             // Save the host state.
             // If the host is verdant, mature it.
             if (host.is(WoodSets.STRANGLER.getLogs())) {
-                level.setBlockAndUpdate(pos, this.heartwood.apply(level.getRandom()).defaultBlockState());
+                level.setBlockAndUpdate(
+                        pos, this.heartwood.apply(level.getRandom()).defaultBlockState()
+                                .trySetValue(RotatedPillarBlock.AXIS, hostAxis)
+                );
             }
             // Otherwise rot it.
             else {
                 level.setBlockAndUpdate(pos, this.rottenWood.apply(level.getRandom()).defaultBlockState());
             }
-        } else if (shouldDecayToAir) {
-            level.destroyBlock(pos, false);
-
-            // Add particle and sound effect.
-            level.destroyBlock(pos, false);
         }
 
     }
@@ -414,6 +421,9 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
 
         // If it is mature, try to consume the log.
         if (isMature) {
+            if (!(state.getBlock() instanceof StranglerVineBlock)) {
+                return;
+            }
             // Consume the log in every adjacent direction.
             for (Direction d : Direction.values()) {
                 if (state.getValue(PROPERTY_FOR_FACE.get(d)) == MAX_AGE) {
@@ -427,41 +437,50 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
     // Returns true if it has grown to the maximum for the current environment.
     private boolean growInPlace(Level level, BlockPos pos) {
 
-        boolean grownIntoLog = false;
-
         BlockState state = level.getBlockState(pos);
         // Check if the state is indeed a vine.
         if (!(state.getBlock() instanceof StranglerVineBlock)) {
             return false;
         }
 
-        boolean isMature = true;
-        for (Direction d : Direction.values()) {
-            // Save the growth level in this direction.
-            int maturity = state.getValue(PROPERTY_FOR_FACE.get(d));
-            int oppositeMaturity = state.getValue(PROPERTY_FOR_FACE.get(d.getOpposite()));
-            // Check if it can grow
-            if (maturity == MIN_AGE && canGrowToFace(level, pos, d)) {
-                isMature = false;
-                state = state.setValue(PROPERTY_FOR_FACE.get(d), MIN_AGE + 1);
-            } else if (maturity > MIN_AGE && maturity < MAX_AGE) {
-                isMature = false;
-                state = state.setValue(PROPERTY_FOR_FACE.get(d), maturity + 1);
-
-            } else if (maturity == MAX_AGE && oppositeMaturity == MAX_AGE) {
-                // If it's fully grown on both sides, grow to a log.
-                state = this.log.apply(level.getRandom())
-                        .defaultBlockState()
-                        .trySetValue(RotatedPillarBlock.AXIS, d.getAxis());
-                grownIntoLog = true;
+        Direction.Axis logAxis = null;
+        for (Direction direction : Direction.allShuffled(level.getRandom())) {
+            Direction.Axis axis = direction.getAxis();
+            Direction negative = axis.getNegative();
+            if (state.getValue(PROPERTY_FOR_FACE.get(negative)) == MAX_AGE &&
+                    state.getValue(PROPERTY_FOR_FACE.get(negative.getOpposite())) == MAX_AGE) {
+                logAxis = axis;
                 break;
             }
         }
-        if (!isMature || grownIntoLog) {
+        if (logAxis != null) {
+            level.setBlockAndUpdate(pos, this.log.apply(level.getRandom()).defaultBlockState()
+                    .trySetValue(RotatedPillarBlock.AXIS, logAxis));
+            return false;
+        }
+
+        boolean isMature = true;
+        boolean stateChanged = false;
+        for (Direction d : Direction.values()) {
+            // Save the growth level in this direction.
+            int maturity = state.getValue(PROPERTY_FOR_FACE.get(d));
+            // Check if it can grow
+            if (maturity == MIN_AGE && canGrowToFace(level, pos, d)) {
+                isMature = false;
+                stateChanged = true;
+                state = state.setValue(PROPERTY_FOR_FACE.get(d), MIN_AGE + 1);
+            } else if (maturity > MIN_AGE && maturity < MAX_AGE) {
+                if (maturity + 1 < MAX_AGE) {
+                    isMature = false;
+                }
+                stateChanged = true;
+                state = state.setValue(PROPERTY_FOR_FACE.get(d), maturity + 1);
+
+            }
+        }
+        if (stateChanged) {
             level.setBlockAndUpdate(pos, state);
         } else if (state.getValue(DOWN) == MAX_AGE) {
-            // TODO Temporary I hope hope hope
-            // Pending leaf rework.
             boolean clearAbove = true;
             for (int i = 1; i < 4; i++) {
                 // Previously, was not checking how far above; no parameter i.
@@ -472,16 +491,11 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
                 }
             }
             if (clearAbove) {
-                level.setBlockAndUpdate(
-                        pos,
-                        BlockTransformer.copyProperties(state, BlockRegistry.LEAFY_STRANGLER_VINE.get())
-                );
+                BlockState leafyVine = BlockRegistry.LEAFY_STRANGLER_VINE.get().withPropertiesOf(state);
+                if (leafyVine != state) {
+                    level.setBlockAndUpdate(pos, leafyVine);
+                }
                 this.growLeafCluster(level, pos);
-            } else {
-                level.setBlockAndUpdate(
-                        pos,
-                        state
-                );
             }
         }
 
@@ -503,10 +517,19 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
 
                         BlockState localState = level.getBlockState(localPos);
 
+                        if (localState.is(VerdantTags.Blocks.TENDRILS) || localState.is(VerdantTags.Blocks.STRANGLER_LEAVES)) {
+                            continue;
+                        }
+
                         if ((localState.is(BlockTags.REPLACEABLE) || localState.is(VerdantTags.Blocks.STRANGLER_VINE_REPLACEABLES)) && !localState.is(
                                 VerdantTags.Blocks.STRANGLER_VINES)) {
                             Block leaves = this.leaves.apply(level.getRandom());
-                            level.setBlockAndUpdate(localPos, leaves.defaultBlockState());
+                            level.setBlockAndUpdate(
+                                    localPos, leaves.defaultBlockState().setValue(
+                                            BlockStateProperties.WATERLOGGED,
+                                            localState.getFluidState().is(Fluids.WATER)
+                                    )
+                            );
                             level.scheduleTick(localPos, leaves, 1);
                         }
                     }
@@ -516,17 +539,13 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
     }
 
     // Places a Verdant Vine at that block.
-    public void placeVine(Level level, BlockPos pos) {
-        level.setBlockAndUpdate(pos, this.getStateForPlacement(level, pos));
-
-    }
-
-    // Places a Verdant Vine at that block.
     public BlockState getStateForPlacement(Level level, BlockPos pos) {
         // Store the previous block there.
         BlockState replaced = level.getBlockState(pos);
         // Place the vine block there. Leafy if it is replacing leaves.
-        BlockState placed = this.defaultBlockState();
+        BlockState placed = replaced.is(BlockTags.LEAVES)
+                ? BlockRegistry.LEAFY_STRANGLER_VINE.get().defaultBlockState()
+                : this.defaultBlockState();
 
         // Find every direction it can grow there.
         boolean canGrowToAnyFace = false;
@@ -538,10 +557,7 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
             }
         }
         // Water-log if possible
-        placed = placed.setValue(
-                BlockStateProperties.WATERLOGGED,
-                replaced.getOptionalValue(BlockStateProperties.WATERLOGGED).orElse(false)
-        );
+        placed = placed.setValue(BlockStateProperties.WATERLOGGED, replaced.getFluidState().is(Fluids.WATER));
 
         // Update the block.
         return canGrowToAnyFace ? placed : null;
