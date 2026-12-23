@@ -252,7 +252,11 @@ public class VerdantBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(BlockRegistry.RUE.get());
         this.add(BlockRegistry.POTTED_RUE.get(), createPotFlowerItemTable(BlockRegistry.RUE.get()));
 
-        this.requireSilkTouch(BlockRegistry.CHARRED_FRAME_BLOCK.get(), Items.CHARCOAL, List.of(0, 1));
+        this.requireSilkTouch(
+                BlockRegistry.CHARRED_FRAME_BLOCK.get(),
+                BlockRegistry.CHARRED_CLUMP.get(),
+                List.of(0, 4)
+        );
         this.dropSelf(BlockRegistry.FRAME_BLOCK.get());
         this.dropSelf(BlockRegistry.PAPER_FRAME.get());
 

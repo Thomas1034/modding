@@ -22,7 +22,6 @@ import com.startraveler.verdant.registry.BlockRegistry;
 import com.startraveler.verdant.util.VerdantTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -70,8 +69,8 @@ public class StranglerVineFeature extends Feature<NoneFeatureConfiguration> {
     public BlockState getStateForPlacement(WorldGenLevel level, BlockPos pos) {
         // Store the previous block there.
         BlockState replaced = level.getBlockState(pos);
-        // Place the vine block there. Leafy if it is replacing leaves.
-        BlockState placed = replaced.is(BlockTags.LEAVES)
+        // Place the vine block there. Leafy if it is replacing strangler leaves.
+        BlockState placed = replaced.is(VerdantTags.Blocks.STRANGLER_LEAVES)
                 ? BlockRegistry.LEAFY_STRANGLER_VINE.get().defaultBlockState()
                 : BlockRegistry.STRANGLER_VINE.get().defaultBlockState();
 

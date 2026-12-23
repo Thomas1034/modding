@@ -186,7 +186,7 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
                         continue;
                     }
 
-                    BlockState vineState = hereBlockState.is(BlockTags.LEAVES)
+                    BlockState vineState = hereBlockState.is(VerdantTags.Blocks.STRANGLER_LEAVES)
                             ? BlockRegistry.LEAFY_STRANGLER_VINE.get().defaultBlockState()
                             : BlockRegistry.STRANGLER_VINE.get().defaultBlockState();
                     boolean hasSupport = false;
@@ -542,8 +542,8 @@ public class StranglerVineBlock extends Block implements SimpleWaterloggedBlock,
     public BlockState getStateForPlacement(Level level, BlockPos pos) {
         // Store the previous block there.
         BlockState replaced = level.getBlockState(pos);
-        // Place the vine block there. Leafy if it is replacing leaves.
-        BlockState placed = replaced.is(BlockTags.LEAVES)
+        // Place the vine block there. Leafy if it is replacing strangler leaves.
+        BlockState placed = replaced.is(VerdantTags.Blocks.STRANGLER_LEAVES)
                 ? BlockRegistry.LEAFY_STRANGLER_VINE.get().defaultBlockState()
                 : this.defaultBlockState();
 

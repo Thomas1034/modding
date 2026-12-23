@@ -187,7 +187,7 @@ public class StranglerLeavesBlock extends GradientLeavesBlock {
 
     private void tryToGrowVine(Level level, BlockPos below) {
         BlockState state = level.getBlockState(below);
-        if (state.is(VerdantTags.Blocks.TENDRILS) || !(state.is(BlockTags.REPLACEABLE) || state.is(BlockTags.REPLACEABLE_BY_TREES))) {
+        if (state.is(VerdantTags.Blocks.TENDRILS) || state.is(BlockTags.LEAVES) || !(state.is(BlockTags.REPLACEABLE) || state.is(BlockTags.REPLACEABLE_BY_TREES))) {
             return;
         }
         // Now set the block. There's a chance it places a tendril instead.

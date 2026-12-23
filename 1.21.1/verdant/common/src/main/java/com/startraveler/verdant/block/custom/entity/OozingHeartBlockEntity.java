@@ -8,6 +8,7 @@ import com.startraveler.verdant.util.VerdantTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -16,7 +17,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.SpawnData;
 import net.minecraft.world.level.Spawner;
@@ -32,7 +32,9 @@ import org.apache.commons.lang3.mutable.Mutable;
 import org.apache.commons.lang3.mutable.MutableObject;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
+import java.util.List;
 import java.util.Optional;
 
 
@@ -46,32 +48,40 @@ public class OozingHeartBlockEntity extends BlockEntity implements Spawner {
     protected static final int TIME_TO_REGAIN_CHARGE = 300;
     protected static final int TIME_TO_REGAIN_CHARGE_IF_NOT_NATURAL = 600;
     private static final float BALSAM_CHANCE = 1f / 8f;
-    protected final BaseSpawner spawner = new BaseSpawner() {
-        @Override
-        public void setNextSpawnData(@Nullable Level level, @NotNull BlockPos pos, @NotNull SpawnData spawnData) {
-            super.setNextSpawnData(level, pos, spawnData);
-            if (level != null) {
-                BlockState blockstate = level.getBlockState(pos);
-                level.sendBlockUpdated(pos, blockstate, blockstate, 260);
-            }
-        }
-
-        @Override
-        public void broadcastEvent(Level level, @NotNull BlockPos pos, int event) {
-            level.blockEvent(pos, Blocks.SPAWNER, event, 0);
-        }
-    };
+    protected final StatusReturningSpawner spawner;
     protected long lastChangedCharge = 0;
     private int outputSignal = 0;
 
     public OozingHeartBlockEntity(BlockPos pos, BlockState blockState) {
         super(BlockEntityTypeRegistry.OOZING_HEART_BLOCK_ENTITY.get(), pos, blockState);
+        this.spawner = makeSpawner(blockState.getBlock());
         this.spawner.minSpawnDelay = OOZE_FISSURE_MIN_SPAWN_DELAY;
         this.spawner.maxSpawnDelay = OOZE_FISSURE_MAX_SPAWN_DELAY;
         this.spawner.spawnCount = OOZE_FISSURE_SPAWN_COUNT;
         this.spawner.maxNearbyEntities = OOZE_FISSURE_MAX_NEARBY_ENTITIES;
         this.spawner.requiredPlayerRange = OOZE_FISSURE_REQUIRED_PLAYER_RANGE;
         this.spawner.spawnRange = OOZE_FISSURE_SPAWN_RANGE;
+    }
+
+    protected static StatusReturningSpawner makeSpawner(Block block) {
+        return new StatusReturningSpawner(List.of(
+                ParticleTypes.HAPPY_VILLAGER,
+                ParticleTypes.SMOKE
+        )) {
+            @Override
+            public void setNextSpawnData(@Nullable Level level, @NotNull BlockPos pos, @NotNull SpawnData spawnData) {
+                super.setNextSpawnData(level, pos, spawnData);
+                if (level != null) {
+                    BlockState blockstate = level.getBlockState(pos);
+                    level.sendBlockUpdated(pos, blockstate, blockstate, 260);
+                }
+            }
+
+            @Override
+            public void broadcastEvent(@NonNull Level level, @NotNull BlockPos pos, int event) {
+                level.blockEvent(pos, block, event, 0);
+            }
+        };
     }
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, OozingHeartBlockEntity blockEntity) {
@@ -83,21 +93,15 @@ public class OozingHeartBlockEntity extends BlockEntity implements Spawner {
     public static void serverTick(Level level, BlockPos pos, BlockState state, OozingHeartBlockEntity blockEntity) {
         if (level instanceof ServerLevel serverLevel) {
 
-            // Update the oozing heart's state.
-            state = OozingHeartBlockEntity.updateBlockState(level, state, pos);
 
             // Get all the stuff that won't be changing, so we don't have to look it up.
-            int outputSignal = blockEntity.computeAnalogOutputSignal();
+            // Update the oozing heart's state.
+            state = OozingHeartBlockEntity.updateBlockState(level, state, pos);
             int charge = state.getValue(OozingHeartBlock.CHARGE);
             boolean isNatural = state.getValue(OozingHeartBlock.NATURAL);
             boolean isAttached = state.getValue(OozingHeartBlock.ATTACHED);
             long currentTime = serverLevel.getGameTime();
 
-            // Update output signal.
-            if (blockEntity.outputSignal != outputSignal) {
-                blockEntity.outputSignal = outputSignal;
-                level.updateNeighbourForOutputSignal(pos, BlockRegistry.OOZING_HEART.get());
-            }
 
             // If the oozing heart isn't natural, it charges more slowly.
             int rechargeDelay;
@@ -109,11 +113,11 @@ public class OozingHeartBlockEntity extends BlockEntity implements Spawner {
 
             if (isAttached) {
                 if (charge > 0) {
-                    if (blockEntity.spawner.spawnDelay < 0) {
+                    boolean spawned = blockEntity.spawner.serverTickAndReturn(serverLevel, pos);
+                    if (spawned) {
                         state = state.setValue(OozingHeartBlock.CHARGE, charge - 1);
                         blockEntity.lastChangedCharge = currentTime;
                     }
-                    blockEntity.spawner.serverTick(serverLevel, pos);
                 }
 
                 if (currentTime - blockEntity.lastChangedCharge > rechargeDelay) {
@@ -145,6 +149,15 @@ public class OozingHeartBlockEntity extends BlockEntity implements Spawner {
 
             if (blockEntity.spawner.getOrCreateDisplayEntity(level, pos) == null) {
                 blockEntity.setEntityId(EntityTypeRegistry.OOZE.get(), serverLevel.getRandom());
+            }
+
+
+            int outputSignal = blockEntity.computeAnalogOutputSignal();
+
+            // Update output signal.
+            if (blockEntity.outputSignal != outputSignal) {
+                blockEntity.outputSignal = outputSignal;
+                level.updateNeighbourForOutputSignal(pos, BlockRegistry.OOZING_HEART.get());
             }
 
             level.setBlockAndUpdate(pos, state);
