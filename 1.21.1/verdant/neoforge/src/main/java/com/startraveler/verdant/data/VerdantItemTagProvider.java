@@ -51,7 +51,6 @@ public class VerdantItemTagProvider extends RootboundItemTagProvider {
                 .add(BlockRegistry.STRANGLER_VINE.get().asItem(), BlockRegistry.LEAFY_STRANGLER_VINE.get().asItem());
         tag(Tags.Items.FERTILIZERS).add(ItemRegistry.ROTTEN_COMPOST.get(), ItemRegistry.RANCID_SLIME.get());
 
-
         this.tag(VerdantTags.Items.VERDANT_SMALL_FLOWERS).add(
                 BlockRegistry.BLEEDING_HEART.get().asItem(),
                 BlockRegistry.BLUEWEED.get().asItem(),
@@ -60,7 +59,6 @@ public class VerdantItemTagProvider extends RootboundItemTagProvider {
                 BlockRegistry.TIGER_LILY.get().asItem()
         );
         this.tag(ItemTags.SMALL_FLOWERS).addTag(VerdantTags.Items.VERDANT_SMALL_FLOWERS);
-
 
         this.tag(ItemTags.COW_FOOD).add(ItemRegistry.STARCH.get(), ItemRegistry.BITTER_STARCH.get());
         this.tag(ItemTags.PARROT_FOOD).add(ItemRegistry.STARCH.get());
@@ -153,7 +151,7 @@ public class VerdantItemTagProvider extends RootboundItemTagProvider {
 
         this.tag(Tags.Items.SLIME_BALLS).add(ItemRegistry.SAP_GLOB.get());
 
-        this.tag(ItemTags.BREWING_FUEL).add(ItemRegistry.BALSAM.get());
+        this.tag(ItemTags.BREWING_FUEL).add(BlockRegistry.BALSAM_CLUMP.get().asItem());
 
         this.tag(VerdantTags.Items.DART_EFFECT_BINDERS)
                 .add(Items.SLIME_BALL, Items.HONEY_BOTTLE, Items.MAGMA_CREAM, ItemRegistry.SAP_GLOB.get());

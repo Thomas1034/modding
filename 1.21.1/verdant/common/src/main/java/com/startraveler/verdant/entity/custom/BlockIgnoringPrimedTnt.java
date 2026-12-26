@@ -93,7 +93,6 @@ public class BlockIgnoringPrimedTnt extends PrimedTnt {
             Constants.EXPLOSION_DAMAGE_MULTIPLIER.set(Constants.DEFAULT_EXPLOSION_DAMAGE_MULTIPLIER);
         }
 
-
     }
 
 }

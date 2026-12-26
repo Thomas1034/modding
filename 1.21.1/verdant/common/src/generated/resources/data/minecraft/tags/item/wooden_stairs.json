@@ -1,11 +1,11 @@
 {
   "values": [
-    "verdant:mango_stairs",
-    "verdant:mango_mosaic_stairs",
     "verdant:charred_stairs",
     "verdant:charred_mosaic_stairs",
-    "verdant:dead_stairs",
     "verdant:strangler_stairs",
+    "verdant:mango_stairs",
+    "verdant:mango_mosaic_stairs",
+    "verdant:dead_stairs",
     "verdant:heartwood_stairs"
   ]
 }

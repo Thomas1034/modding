@@ -58,7 +58,7 @@ public class JSONFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> MULCH = createKey("mulch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> LARGE_MULCH = createKey("large_mulch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MANGO_SAPLING = createKey("mango_sapling");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> OOZING_HEART_POOL = createKey("oozing_heart_pool");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OOZING_HEART_KNEE = createKey("oozing_heart_knee");
 
     public static ResourceKey<ConfiguredFeature<?, ?>> createKey(String name) {
         return ResourceKey.create(

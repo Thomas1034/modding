@@ -1,9 +1,9 @@
 {
   "values": [
-    "verdant:mango_planks",
     "verdant:charred_planks",
-    "verdant:dead_planks",
     "verdant:strangler_planks",
+    "verdant:mango_planks",
+    "verdant:dead_planks",
     "verdant:heartwood_planks"
   ]
 }

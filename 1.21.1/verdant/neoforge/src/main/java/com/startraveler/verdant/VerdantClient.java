@@ -9,6 +9,7 @@ import com.startraveler.verdant.client.item.RopeHangingBlockProperty;
 import com.startraveler.verdant.client.item.RopeHookProperty;
 import com.startraveler.verdant.client.item.RopeLengthProperty;
 import com.startraveler.verdant.client.layer.HumanoidSpikesLayer;
+import com.startraveler.verdant.client.model.BabyHumanoidSpikesModel;
 import com.startraveler.verdant.client.model.HumanoidSpikesModel;
 import com.startraveler.verdant.client.model.PoseCopyingHumanoidModel;
 import com.startraveler.verdant.client.model.SkullSpiderModel;
@@ -23,6 +24,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.LayerDefinitions;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshTransformer;
 import net.minecraft.client.renderer.entity.*;
@@ -168,8 +170,11 @@ public class VerdantClient {
                         LayerDefinitions.OUTER_ARMOR_DEFORMATION
                 )
                 .map(meshDefinition -> LayerDefinition.create(meshDefinition, 64, 32));
-        ArmorModelSet<LayerDefinition> babyArmorSpikesModelSet = armorSpikesModelSet.map(meshDefinition -> meshDefinition.apply(
-                HumanoidModel.BABY_TRANSFORMER));
+        ArmorModelSet<LayerDefinition> babyArmorSpikesModelSet = BabyHumanoidSpikesModel.createArmorMeshSet(
+                        new CubeDeformation(-0.1F, 0.3F, 0.3F),
+                        new CubeDeformation(-0.1F, 0.5F, 0.3F)
+                )
+                .map(meshDefinition -> LayerDefinition.create(meshDefinition, 64, 32));
         VerdantModelLayers.putArmorLayersFrom(
                 VerdantModelLayers.ARMOR_SPIKES,
                 armorSpikesModelSet,

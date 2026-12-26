@@ -745,7 +745,7 @@ public class VerdantRecipeProvider extends RecipeProvider {
                 2
         );
         shapeless(
-                List.of(ItemTags.BREWING_FUEL, ItemRegistry.STABLE_BLASTING_BLOOM.get()),
+                List.of(ItemRegistry.BLASTING_SPORES.get(), ItemRegistry.STABLE_BLASTING_BLOOM.get()),
                 List.of(1, 8),
                 RecipeCategory.COMBAT,
                 ItemRegistry.BLASTING_BLOOM.get(),
@@ -783,7 +783,6 @@ public class VerdantRecipeProvider extends RecipeProvider {
                 Items.BLACK_DYE,
                 1
         );
-
 
         shapeless(
                 List.of(BlockRegistry.CHARRED_CLUMP.get(), ItemRegistry.BLASTING_BLOOM.get()),
@@ -890,25 +889,6 @@ public class VerdantRecipeProvider extends RecipeProvider {
                 RecipeCategory.TOOLS,
                 ItemRegistry.TERRACOTTA_BOMB.get(),
                 3
-        );
-
-
-        shaped(
-                List.of("BCB", "BGB", "BFB"), List.of('B', 'C', 'G', 'F'), List.of(
-                        ItemRegistry.BLASTING_BLOOM.get(),
-                        Items.MOSS_BLOCK,
-                        BlockRegistry.GRUS.get(),
-                        BlockRegistry.PUTRID_FERTILIZER.get()
-                ), RecipeCategory.MISC, ItemRegistry.BLASTING_BLOSSOM_SPROUT.get(), 2
-        );
-
-        shaped(
-                List.of("BCB", "BGB", "BFB"), List.of('B', 'C', 'G', 'F'), List.of(
-                        ItemRegistry.BLASTING_BLOOM.get(),
-                        Items.PALE_MOSS_BLOCK,
-                        BlockRegistry.GRUS.get(),
-                        BlockRegistry.PUTRID_FERTILIZER.get()
-                ), RecipeCategory.MISC, ItemRegistry.BLASTING_BLOSSOM_SPROUT.get(), 2
         );
 
         shaped(

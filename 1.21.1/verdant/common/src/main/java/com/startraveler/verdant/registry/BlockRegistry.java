@@ -1058,7 +1058,8 @@ public class BlockRegistry {
                 "blasting_blossom",
                 () -> new BombFlowerCropBlock(
                         properties(Blocks.MELON, "blasting_blossom").randomTicks(),
-                        _ -> new ItemStack(ItemRegistry.BLASTING_BLOOM.get())
+                        _ -> new ItemStack(ItemRegistry.BLASTING_BLOOM.get()),
+                        random -> random.nextFloat() < 0.25F ? new ItemStack(ItemRegistry.BLASTING_SPORES.get()) : ItemStack.EMPTY
                 )
         );
 

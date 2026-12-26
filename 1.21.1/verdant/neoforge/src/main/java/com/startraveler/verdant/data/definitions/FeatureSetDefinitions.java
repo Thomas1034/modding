@@ -54,7 +54,7 @@ public class FeatureSetDefinitions {
         entries.add(configured(registry, Rarity.EXTREMELY_RARE, JSONFeatures.BLASTING_BLOSSOMS));
         entries.add(configured(registry, Rarity.EXTREMELY_RARE, JSONFeatures.SNAPLEAF));
         entries.add(configured(registry, Rarity.EXTREMELY_RARE, VegetationFeatures.BERRY_BUSH));
-        entries.add(configured(registry, Rarity.EXTREMELY_RARE, JSONFeatures.OOZING_HEART_POOL));
+        entries.add(configured(registry, Rarity.EXTREMELY_RARE, JSONFeatures.OOZING_HEART_KNEE));
 
         return new FeatureSet(entries, FeatureSetRegistry.ABOVE_GROUND);
     }

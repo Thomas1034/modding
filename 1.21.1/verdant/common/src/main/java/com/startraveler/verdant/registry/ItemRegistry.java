@@ -36,6 +36,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Util;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -544,9 +545,13 @@ public class ItemRegistry {
                             .component(DataComponentRegistry.MINING_CUBE_RADIUS.get(), 1), true
             )
     );
-    public static final RegistryObject<Item, Item> BLASTING_BLOSSOM_SPROUT = register(
-            "blasting_blossom_sprout",
-            (properties) -> new BlockItem(BlockRegistry.BLASTING_BLOSSOM.get(), properties)
+    public static final RegistryObject<Item, Item> BLASTING_SPORES = register(
+            "blasting_spores", (properties) -> new BlockItem(
+                    BlockRegistry.BLASTING_BLOSSOM.get(), properties.delayedComponent(
+                    DataComponents.DAMAGE_RESISTANT,
+                    context -> new DamageResistant(context.getOrThrow(DamageTypeTags.IS_EXPLOSION))
+            )
+            )
     );
     public static final RegistryObject<Item, Item> STABLE_BLASTING_BLOOM = register(
             "stable_blasting_bloom",
@@ -700,7 +705,7 @@ public class ItemRegistry {
     public static final RegistryObject<Item, Item> SAP_GLOB = register("sap_glob", Item::new);
 
     public static final RegistryObject<Item, Item> VERDANT_RESIN_BRICK = register("verdant_resin_brick", Item::new);
-    
+
     public static final RegistryObject<Item, Item> JUICE_BOTTLE = register(
             "juice_bottle",
             (properties) -> new Item(properties.food((new FoodProperties.Builder()).nutrition(2)

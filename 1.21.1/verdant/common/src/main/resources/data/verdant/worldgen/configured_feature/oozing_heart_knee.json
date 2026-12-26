@@ -1,0 +1,58 @@
+{
+  "type": "verdant:oozing_heart_knee",
+  "config": {
+    "max_height": 4,
+    "column_height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 0,
+      "max_inclusive": 4
+    },
+    "max_depth": 1,
+    "column_depth": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 0,
+      "max_inclusive": 1
+    },
+    "balsam_clumps": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 4
+    },
+    "width": 2,
+    "depth": 2,
+    "oozing_hearts": 1,
+    "heart_height": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    },
+    "column_state": {
+      "Name": "verdant:heartwood_log",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "cap_state": {
+      "Name": "verdant:heartwood_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "heart_state": {
+      "Name": "verdant:oozing_heart",
+      "Properties": {
+        "axis": "y",
+        "attached": "true",
+        "natural": "true",
+        "charge": "0"
+      }
+    },
+    "clump_state": {
+      "Name": "verdant:balsam_clump"
+    },
+    "can_replace": {
+      "type": "minecraft:matching_block_tag",
+      "tag": "verdant:terrain_altering_features_affect"
+    }
+  }
+}

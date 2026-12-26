@@ -43,9 +43,9 @@ public class FeatureRegistry {
             () -> new StranglerVineFeature(NoneFeatureConfiguration.CODEC)
     );
     @SuppressWarnings("unused")
-    public static final RegistryObject<Feature<?>, Feature<?>> OOZING_HEART_POOL = FEATURES.register(
-            "oozing_heart_pool",
-            () -> new OozingHeartPoolFeature(NoneFeatureConfiguration.CODEC)
+    public static final RegistryObject<Feature<?>, Feature<?>> OOZING_HEART_KNEE = FEATURES.register(
+            "oozing_heart_knee",
+            () -> new OozingHeartKneeFeature(OozingHeartKneeConfiguration.CODEC)
     );
     @SuppressWarnings("unused")
     public static final RegistryObject<Feature<?>, Feature<?>> RANDOM_PATCH = FEATURES.register(

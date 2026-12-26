@@ -1124,7 +1124,7 @@ public class VerdantModelProvider extends ModelProvider {
         basicItem(ItemRegistry.BLASTING_BLOOM.get());
         basicItem(ItemRegistry.TERRACOTTA_GRENADE.get());
         basicItem(ItemRegistry.METAL_GRENADE.get());
-        basicItem(ItemRegistry.BLASTING_BLOSSOM_SPROUT.get());
+        basicItem(ItemRegistry.BLASTING_SPORES.get());
 
         basicItem(ItemRegistry.FRAGILE_FLASK.get());
 

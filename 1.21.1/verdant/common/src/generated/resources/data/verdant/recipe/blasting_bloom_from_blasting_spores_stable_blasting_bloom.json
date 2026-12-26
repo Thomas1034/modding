@@ -3,7 +3,7 @@
   "category": "equipment",
   "group": "verdant:blasting_bloom",
   "ingredients": [
-    "#minecraft:brewing_fuel",
+    "verdant:blasting_spores",
     "verdant:stable_blasting_bloom",
     "verdant:stable_blasting_bloom",
     "verdant:stable_blasting_bloom",

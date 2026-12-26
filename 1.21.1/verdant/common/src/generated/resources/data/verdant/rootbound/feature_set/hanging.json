@@ -12,13 +12,13 @@
     },
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "minecraft:cave_vine",
-      "weight": 1
+      "configured_feature": "verdant:hanging_roots",
+      "weight": 150
     },
     {
       "type": "rootbound:configured_feature",
-      "configured_feature": "verdant:hanging_roots",
-      "weight": 150
+      "configured_feature": "minecraft:cave_vine",
+      "weight": 1
     },
     {
       "type": "rootbound:configured_feature",

@@ -104,8 +104,5 @@ public class DispenserBehaviors {
             return stack;
         }
     }
-
-    ;
-
 }
 

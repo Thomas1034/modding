@@ -30,6 +30,10 @@ public class RootedRenderer extends ZombieRenderer {
             Constants.MOD_ID,
             "textures/entity/zombie/rooted.png"
     );
+    private static final Identifier BABY_ZOMBIE_LOCATION = Identifier.fromNamespaceAndPath(
+            Constants.MOD_ID,
+            "textures/entity/zombie/rooted_baby.png"
+    );
 
     public RootedRenderer(Context context) {
         super(context);
@@ -37,7 +41,7 @@ public class RootedRenderer extends ZombieRenderer {
     }
 
     public @NotNull Identifier getTextureLocation(ZombieRenderState state) {
-        return ZOMBIE_LOCATION;
+        return state.isBaby ? BABY_ZOMBIE_LOCATION : ZOMBIE_LOCATION;
     }
 
 }

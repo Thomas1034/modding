@@ -36,6 +36,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,7 +53,7 @@ public class HoeRemovableItemBlock extends Block {
     // You'll need to collect the plant and hoe the ground underneath it again
     // to collect the roots.
     public HoeRemovableItemBlock(BlockBehaviour.Properties properties, ResourceKey<LootTable> itemLootTable, Function<UseOnContext, BlockState> stateProvider) {
-        this(properties, itemLootTable, stateProvider, (r) -> 1);
+        this(properties, itemLootTable, stateProvider, _ -> 1);
     }
 
     public HoeRemovableItemBlock(BlockBehaviour.Properties properties, ResourceKey<LootTable> itemLootTable, Function<UseOnContext, BlockState> stateProvider, Function<RandomSource, Integer> rolls) {
@@ -63,15 +64,15 @@ public class HoeRemovableItemBlock extends Block {
     }
 
     @Override
-    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+    public @NonNull InteractionResult useItemOn(ItemStack stack, @NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull Player player, @NonNull InteractionHand hand, @NonNull BlockHitResult hitResult) {
 
-        if (stack.is(ItemTags.HOES) && (player.getAbilities().mayBuild || stack.canBreakBlockInAdventureMode(new BlockInWorld(level,
+        if (stack.is(ItemTags.HOES) && (player.getAbilities().mayBuild || stack.canBreakBlockInAdventureMode(new BlockInWorld(
+                level,
                 pos,
                 false
         )))) {
             UseOnContext context = new UseOnContext(player, hand, hitResult);
             BlockState newState = this.stateProvider.apply(context);
-
 
             if (level instanceof ServerLevel serverLevel) {
                 List<ItemStack> loot = new ArrayList<>();

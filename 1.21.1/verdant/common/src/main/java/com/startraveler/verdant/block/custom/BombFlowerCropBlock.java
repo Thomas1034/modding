@@ -136,14 +136,17 @@ public class BombFlowerCropBlock extends Block implements BonemealableBlock {
     );
     private static final int TICKS_PER_STAGE = 4;
     protected final Function<RandomSource, ItemStack> harvest;
+    protected final Function<RandomSource, ItemStack> onExplode;
 
-    public BombFlowerCropBlock(Properties properties, Function<RandomSource, ItemStack> harvest) {
+    public BombFlowerCropBlock(Properties properties, Function<RandomSource, ItemStack> harvest, Function<RandomSource, ItemStack> onExplode) {
         super(properties);
         this.harvest = harvest;
+        this.onExplode = onExplode;
     }
 
-    protected static void explode(Level level, BlockPos pos) {
+    protected void explode(Level level, BlockPos pos) {
         if (level instanceof ServerLevel serverLevel) {
+            // Pop bomb
             Vec3 center = pos.getCenter();
             PrimedTnt bomb = new BlockIgnoringPrimedTnt(level, center.x, center.y, center.z, null);
             bomb.setBlockState(BlockRegistry.BLASTING_BUNCH.get().defaultBlockState());
@@ -153,6 +156,11 @@ public class BombFlowerCropBlock extends Block implements BonemealableBlock {
             bomb.setBoundingBox(bomb.getBoundingBox().deflate(0.25, 0.25, 0.25));
             bomb.refreshDimensions();
             serverLevel.addFreshEntity(bomb);
+            // Pop loot
+            ItemStack toDrop = this.onExplode.apply(serverLevel.getRandom());
+            if (!toDrop.isEmpty()) {
+                Block.popResource(serverLevel, pos, toDrop);
+            }
         }
 
     }

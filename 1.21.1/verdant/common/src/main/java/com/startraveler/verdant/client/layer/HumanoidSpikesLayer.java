@@ -18,17 +18,9 @@ import org.jetbrains.annotations.NotNull;
 
 public class HumanoidSpikesLayer<S extends HumanoidRenderState, M extends HumanoidSpikesModel<S>, A extends HumanoidModel<S>> extends
         HumanoidArmorLayer<S, M, A> {
-    public HumanoidSpikesLayer(RenderLayerParent<S, M> renderer, ArmorModelSet<A> modelSet, EquipmentLayerRenderer equipmentRenderer) {
-        super(renderer, modelSet, equipmentRenderer);
-    }
 
     public HumanoidSpikesLayer(RenderLayerParent<S, M> renderer, ArmorModelSet<A> modelSet, ArmorModelSet<A> babyModelSet, EquipmentLayerRenderer equipmentRenderer) {
         super(renderer, modelSet, babyModelSet, equipmentRenderer);
-    }
-
-    public static boolean shouldRender(ItemStack stack, EquipmentSlot slot) {
-        Equippable equippable = stack.get(DataComponentRegistry.EQUIPPABLE_SPIKES.get());
-        return equippable != null && shouldRender(equippable, slot);
     }
 
     private static boolean shouldRender(Equippable equippable, EquipmentSlot slot) {
@@ -75,7 +67,9 @@ public class HumanoidSpikesLayer<S extends HumanoidRenderState, M extends Humano
         Equippable equippable = item.get(DataComponentRegistry.EQUIPPABLE_SPIKES.get());
         if (equippable != null && shouldRender(equippable, slot)) {
             A a = this.getArmorModel(renderState, slot);
-            EquipmentClientInfo.LayerType layerType = this.usesInnerModel(slot) ? EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS : EquipmentClientInfo.LayerType.HUMANOID;
+            EquipmentClientInfo.LayerType layerType = renderState.isBaby
+                    ? EquipmentClientInfo.LayerType.HUMANOID_BABY
+                    : (this.usesInnerModel(slot) ? EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS : EquipmentClientInfo.LayerType.HUMANOID);
             this.equipmentRenderer.renderLayers(
                     layerType,
                     equippable.assetId().orElseThrow(),
